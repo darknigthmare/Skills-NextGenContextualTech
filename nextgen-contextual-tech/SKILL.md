@@ -53,3 +53,5 @@ metadata:
 - Use scripts/recommend.py with explicitly verified capabilities and blocked prerequisites to shortlist registry entries. Candidates are not approval or runtime evidence; continue discovery beyond the registry.
 
 - Use scripts/report.py PROJECT_ROOT to generate a baseline report matching the audit schema. Enrich it with verified runtime evidence and contextual recommendations; never treat static leads as confirmed implementation.
+
+- Before updating an installed skill, use scripts/plan_update.py OLD_UPSTREAM INSTALLED NEW_UPSTREAM with trusted snapshots. Review conflicts and proposed deletions; the planner never writes files.
