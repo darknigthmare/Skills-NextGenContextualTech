@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use for AAA upgrades, optimization, technology discovery and cross-project reuse.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 # NextGen Contextual Tech
 
@@ -39,3 +39,6 @@ metadata:
 - Consult [modernization](references/modernization.md) for obsolete APIs and migration risks.
 - Use assets/technology-registry.json as a seed for prerequisites and alternatives, never as an exhaustive list. Extend it only with sourced, version-specific evidence; do not mark a technology supported without verification.
 - Run scripts/validate_skill.py after editing this skill; use the official Agent Skills reference validator when available.
+
+- For quality upgrades read [AAA audit](references/aaa-audit.md) and [asset pipeline](references/asset-pipeline.md).
+- For authorized local sibling projects use scripts/scan_projects.py with explicit project roots; do not infer runtime support or copy code solely from matches.
