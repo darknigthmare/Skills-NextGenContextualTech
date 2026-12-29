@@ -78,6 +78,206 @@
       ],
       "maturity": "verify-per-engine",
       "source": "references/dependencies.md"
+    },
+    {
+      "id": "mesh-shaders",
+      "domain": "rendering",
+      "prerequisites": [
+        "mesh-shader-api"
+      ],
+      "alternatives": [
+        "indexed-drawing"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "variable-rate-shading",
+      "domain": "rendering",
+      "prerequisites": [
+        "vrs-api"
+      ],
+      "alternatives": [
+        "dynamic-resolution"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "clustered-shading",
+      "domain": "rendering",
+      "prerequisites": [
+        "light-clustering"
+      ],
+      "alternatives": [
+        "forward-lighting"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "path-tracing",
+      "domain": "rendering",
+      "prerequisites": [
+        "ray-tracing-backend",
+        "denoising"
+      ],
+      "alternatives": [
+        "raster-lighting"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "gpu-particles",
+      "domain": "simulation",
+      "prerequisites": [
+        "compute-support"
+      ],
+      "alternatives": [
+        "cpu-particles"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "motion-matching",
+      "domain": "animation",
+      "prerequisites": [
+        "pose-database",
+        "rig-compatible"
+      ],
+      "alternatives": [
+        "blend-trees"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "texture-streaming",
+      "domain": "assets",
+      "prerequisites": [
+        "mip-chain",
+        "memory-budget"
+      ],
+      "alternatives": [
+        "static-textures"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "crowd-simulation",
+      "domain": "simulation",
+      "prerequisites": [
+        "spatial-index",
+        "navigation"
+      ],
+      "alternatives": [
+        "bounded-agent-count"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "spatial-audio",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend"
+      ],
+      "alternatives": [
+        "stereo-panning"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "foveated-rendering",
+      "domain": "xr",
+      "prerequisites": [
+        "foveation-api"
+      ],
+      "alternatives": [
+        "fixed-resolution"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "predictive-streaming",
+      "domain": "world",
+      "prerequisites": [
+        "world-streaming",
+        "traversal-prediction"
+      ],
+      "alternatives": [
+        "distance-streaming"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "interest-management",
+      "domain": "network",
+      "prerequisites": [
+        "entity-relevance",
+        "network-authority"
+      ],
+      "alternatives": [
+        "bounded-replication"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "sprite-batching",
+      "domain": "2d",
+      "prerequisites": [
+        "compatible-materials"
+      ],
+      "alternatives": [
+        "individual-sprites"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "shader-precache",
+      "domain": "rendering",
+      "prerequisites": [
+        "pipeline-cache-api"
+      ],
+      "alternatives": [
+        "loading-screen-warmup"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "dynamic-resolution",
+      "domain": "rendering",
+      "prerequisites": [
+        "scalable-render-target",
+        "frame-timing"
+      ],
+      "alternatives": [
+        "fixed-resolution"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+    },
+    {
+      "id": "deterministic-replay",
+      "domain": "simulation",
+      "prerequisites": [
+        "deterministic-ticks",
+        "input-recording"
+      ],
+      "alternatives": [
+        "state-recording"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
     }
   ]
 }
