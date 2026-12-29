@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use for AAA upgrades, optimization, technology discovery and cross-project reuse.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 # NextGen Contextual Tech
 
@@ -24,3 +24,10 @@ metadata:
 - Coordinate with Fidelity Followers and existing skills; do not overwrite them.
 - No fake implementations, placeholder success or invented benchmarks.
 - Read [validation and decision protocol](references/validation.md) before implementation.
+
+## Operational resources
+- Read [engine adapters](references/engines.md) and [platform profiles](references/platforms.md) before choosing implementations.
+- Read [technology watch](references/technology-watch.md) for discovery and [reuse protocol](references/reuse.md) for sibling projects.
+- Apply [quality gates](references/quality-gates.md) to every implementation.
+- If Python 3 is available, run scripts/detect_project.py and scripts/audit_technologies.py with the project root as argument. Treat results as static leads only; inspect runtime paths and feature flags.
+- Read [genre profiles](references/genres.md) to avoid irrelevant upgrades.
