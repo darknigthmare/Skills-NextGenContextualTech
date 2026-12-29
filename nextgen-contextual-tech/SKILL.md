@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use for AAA upgrades, optimization, technology discovery and cross-project reuse.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 # NextGen Contextual Tech
 
@@ -42,3 +42,6 @@ metadata:
 
 - For quality upgrades read [AAA audit](references/aaa-audit.md) and [asset pipeline](references/asset-pipeline.md).
 - For authorized local sibling projects use scripts/scan_projects.py with explicit project roots; do not infer runtime support or copy code solely from matches.
+
+- Read [advanced discovery](references/advanced-discovery.md) to broaden investigations beyond rendering.
+- Follow [deployment](references/deployment.md) for installation and upgrades across authorized repositories.
