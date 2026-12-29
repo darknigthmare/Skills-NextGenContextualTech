@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "temporal-upscaling",
+      "domain": "rendering",
+      "prerequisites": [
+        "motion-vectors",
+        "depth",
+        "history-reset"
+      ],
+      "alternatives": [
+        "spatial-upscaling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    },
+    {
+      "id": "gpu-culling",
+      "domain": "rendering",
+      "prerequisites": [
+        "compute-support",
+        "object-bounds"
+      ],
+      "alternatives": [
+        "cpu-culling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    },
+    {
+      "id": "world-streaming",
+      "domain": "world",
+      "prerequisites": [
+        "stable-ids",
+        "asset-lifetime"
+      ],
+      "alternatives": [
+        "scene-loading"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    },
+    {
+      "id": "rollback",
+      "domain": "network",
+      "prerequisites": [
+        "deterministic-ticks",
+        "state-serialization"
+      ],
+      "alternatives": [
+        "snapshot-interpolation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    },
+    {
+      "id": "virtual-texturing",
+      "domain": "assets",
+      "prerequisites": [
+        "page-cache",
+        "feedback"
+      ],
+      "alternatives": [
+        "mip-streaming"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    },
+    {
+      "id": "floating-origin",
+      "domain": "world",
+      "prerequisites": [
+        "coordinate-contract"
+      ],
+      "alternatives": [
+        "local-zones"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/dependencies.md"
+    }
+  ]
+}
