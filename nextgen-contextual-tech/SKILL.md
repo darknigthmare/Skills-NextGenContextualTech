@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use for AAA upgrades, optimization, technology discovery and cross-project reuse.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 # NextGen Contextual Tech
 
@@ -47,3 +47,5 @@ metadata:
 - Follow [deployment](references/deployment.md) for installation and upgrades across authorized repositories.
 
 - Use [discovery matrix](references/discovery-matrix.md) for capability and compatibility checks, [adaptive quality](references/adaptive-quality.md) for dynamic scalability, and [knowledge feedback](references/knowledge-feedback.md) to preserve verified reusable findings.
+
+- Apply [regression guardian](references/regression.md) and run scripts/validate_registry.py after registry changes. External prerequisite identifiers require separate capability verification.
