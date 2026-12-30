@@ -31,6 +31,17 @@ python -m unittest discover -s tests -v
 
 Static matches are not runtime evidence; a recommendation is a candidate, not an assurance of compatibility or performance.
 
+### Combine contextual profiles
+
+The registry includes 85 structured candidate techniques and 14 combinable profiles: open-world, fps-tps, fighting-2d, horde-survival, racing, vr-xr, city-builder-rts, geospatial, web, general-app, multiplayer, temporal-gameplay, mobile, 2d-world.
+
+Example for a browser game with large terrain:
+```bash
+python nextgen-contextual-tech/scripts/recommend.py --profile open-world --profile web --blocked asset-lifetime
+```
+This reports the profile shortlist (including internal prerequisites) and propagates blocked requirements through the dependency graph. Use `--capability NAME` only with evidence for that capability; a profile does not imply hardware support. An explicit `--domain` narrows the returned rows. Review use cases, acceptance tests and alternatives, and verify documentation for the exact engine version. The registry is an investigation seed, not a closed list.
+
+
 ## Updates
 
 Use reviewed old and new repository snapshots. Paths OLD/NEW/INSTALLED refer to the **skill directories**, not repository roots. Stop all concurrent writers, review conflicts and deletions before promotion.
