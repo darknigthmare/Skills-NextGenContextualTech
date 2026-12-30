@@ -20,4 +20,5 @@ jobs:
       - run: python nextgen-contextual-tech/scripts/validate_registry.py
       - run: python nextgen-contextual-tech/scripts/recommend.py --domain rendering
       - run: python nextgen-contextual-tech/scripts/recommend.py --profile open-world --profile web --blocked asset-lifetime
-      - run: python nextgen-contextual-tech/scripts/report.py .
+      - run: python nextgen-contextual-tech/scripts/report.py . --profile web --profile open-world --blocked asset-lifetime
+      - run: python nextgen-contextual-tech/scripts/scan_projects.py .
