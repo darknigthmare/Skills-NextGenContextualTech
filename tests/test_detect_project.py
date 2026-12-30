@@ -25,5 +25,15 @@ class DetectionTests(unittest.TestCase):
             (Path(d) / "package.json").write_text("{")
             self.assertIn("error", module.detect(d)["evidence"][0])
 
+    def test_non_object_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d)/"package.json").write_text("[]")
+            self.assertIn("error", module.detect(d)["evidence"][0])
+
+    def test_oversized_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d)/"package.json").write_text(" "*1000001)
+            self.assertIn("error", module.detect(d)["evidence"][0])
+
 if __name__ == "__main__":
     unittest.main()
