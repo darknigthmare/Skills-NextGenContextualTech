@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "revision": "REPLACE_WITH_CAPTURE_REVISION",
+  "scope": {
+    "scene": "REPLACE_WITH_REPRESENTATIVE_SCENE",
+    "target": "REPLACE_WITH_DEVICE_BUILD_ENGINE_AND_RESOLUTION",
+    "settings": {"quality": "REPLACE_WITH_EXACT_SETTINGS"},
+    "method": "REPLACE_WITH_REPRODUCIBLE_EXPORT_AND_CAPTURE_METHOD"
+  },
+  "source": "REPLACE_WITH_EXACT_SOURCE",
+  "origin": "unknown",
+  "metrics": {
+    "traversable_route_length": {"unit": "m", "value": null},
+    "authored_prop_count": {"unit": "count", "value": null},
+    "supported_enemy_population": {"unit": "count", "value": null}
+  },
+  "sets": {},
+  "views": {}
+}
