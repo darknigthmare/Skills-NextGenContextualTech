@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "scope": {
+    "scene": "REPLACE_WITH_REPRESENTATIVE_SCENE",
+    "target": "REPLACE_WITH_DEVICE_BUILD_ENGINE_AND_RESOLUTION",
+    "settings": {"quality": "REPLACE_WITH_EXACT_SETTINGS"},
+    "method": "REPLACE_WITH_REPRODUCIBLE_EXPORT_AND_CAPTURE_METHOD"
+  },
+  "source": "REPLACE_WITH_EXACT_SOURCE",
+  "expected_origin": "runtime",
+  "before_revision": "REPLACE_WITH_BASE_REVISION",
+  "after_revision": "REPLACE_WITH_CANDIDATE_REVISION",
+  "before": "before.json",
+  "after": "after.json",
+  "metrics": {
+    "traversable_route_length": {"unit": "m", "max_decrease_pct": 0},
+    "authored_prop_count": {"unit": "count", "max_decrease_pct": 0},
+    "supported_enemy_population": {"unit": "count", "max_decrease_pct": 0}
+  },
+  "preserve_sets": ["required_objectives", "enemy_archetypes"],
+  "views": {
+    "representative_checkpoint": {
+      "state": {
+        "camera": "REPLACE_WITH_EXACT_POSE_AND_PROJECTION",
+        "time": "REPLACE_WITH_EXACT_GAME_STATE_AND_FRAME"
+      },
+      "channel_tolerance": 3,
+      "max_changed_pct": 1,
+      "max_tile_changed_pct": 10,
+      "max_mean_delta": 2
+    }
+  },
+  "manual_checks": [
+    "Verify complete playable route and pacing against the approved design.",
+    "Inspect placement, variety, animation, lighting and gameplay equivalence.",
+    "Verify accessibility, saved state and required platform fallbacks."
+  ]
+}
