@@ -1,49 +1,223 @@
-"""Read-only static leads; never treats text matches as runtime evidence."""
+"""Bounded, read-only lexical evidence scan. Never proves runtime activation."""
 import argparse
 import json
+import os
 import re
+import stat
+from collections import Counter
 from pathlib import Path
 
-PATTERNS = {
-    "lod": r"\b(?:LOD|HLOD|InstancedMesh|MultiMesh)\b",
-    "culling": r"\b(?:frustumCulled|occlusionCulling|FrustumCulling)\b",
-    "streaming": r"\b(?:WorldPartition|Addressables|loadChunk|streamingManager)\b",
-    "webgpu": r"\b(?:WebGPURenderer|navigator\.gpu|GPUDevice)\b",
-    "workers": r"\b(?:new Worker|WorkerPool|SharedArrayBuffer)\b",
-    "physics": r"\b(?:XPBD|CCD|RigidBody|RigidBody3D)\b",
+# Preserve v1 report keys; canonical registry keys below provide more precision.
+# Patterns are generic naming/API leads, not a feature-support table.
+SIGNALS = {
+    "lod": r"LOD|HLOD|InstancedMesh|MultiMesh",
+    "culling": r"frustumCulled|occlusionCulling|FrustumCulling",
+    "streaming": r"WorldPartition|Addressables|loadChunk|streamingManager",
+    "webgpu": r"WebGPURenderer|navigator\.gpu|GPUDevice",
+    "workers": r"new\s+Worker|WorkerPool|SharedArrayBuffer",
+    "physics": r"XPBD|CCD|RigidBody|RigidBody3D",
+    "temporal-upscaling": r"TSR|DLSS|FSR2|FSR3|XeSS|TemporalUpscal(?:er|ing)",
+    "gpu-culling": r"GPUCulling|gpu[_-]culling|ComputeCulling|CullComputeShader",
+    "world-streaming": r"WorldPartition|WorldStreaming|world[_-]streaming|loadChunk|ChunkStreamer",
+    "rollback": r"RollbackNetcode|rollbackFrame|RollbackManager|rollback[_-]netcode",
+    "virtual-texturing": r"VirtualTexture|VirtualTexturing|virtual[_-]texturing",
+    "floating-origin": r"FloatingOrigin|OriginRebas(?:ing|e)|floating[_-]origin|originRebase",
+    "mesh-shaders": r"MeshShader|MeshShaders|mesh[_-]shader|DispatchMesh",
+    "variable-rate-shading": r"VariableRateShading|ShadingRateImage|variable[_-]rate[_-]shading",
+    "clustered-shading": r"ClusteredShading|ClusteredLighting|ForwardPlus|clustered[_-]shading",
+    "path-tracing": r"PathTracer|PathTracing|path[_-]tracing|RayPathIntegrator",
+    "gpu-particles": r"GPUParticles[23]D|GPUParticleSystem|GpuParticles|gpu[_-]particles",
+    "motion-matching": r"MotionMatching|PoseSearch|motion[_-]matching",
+    "texture-streaming": r"TextureStreaming|TextureStreamer|MipStreaming|texture[_-]streaming",
+    "crowd-simulation": r"CrowdSimulation|CrowdManager|CrowdAgent|crowd[_-]simulation",
+    "spatial-audio": r"SpatialAudio|PannerNode|spatialBlend|AudioStreamPlayer3D|spatial[_-]audio",
+    "foveated-rendering": r"FoveatedRendering|foveationLevel|foveated[_-]rendering",
+    "predictive-streaming": r"PredictiveStreaming|predictive[_-]streaming|prefetchChunks|predictTraversal",
+    "interest-management": r"InterestManagement|interest[_-]management|ReplicationGraph|relevancyFilter",
+    "sprite-batching": r"SpriteBatch|SpriteBatcher|sprite[_-]batching|SpriteBatching",
+    "shader-precache": r"PSOPrecach(?:e|ing)|ShaderPrecache|ShaderWarmup|PipelineCache|shader[_-]precache",
+    "dynamic-resolution": r"DynamicResolution|dynamic[_-]resolution|renderScale|ScalableBufferManager",
+    "deterministic-replay": r"DeterministicReplay|deterministic[_-]replay|ReplayInputStream|recordInputFrame",
+    "frustum-culling": r"frustumCulled|FrustumCulling|frustum[_-]culling|intersectsFrustum",
+    "occlusion-culling": r"OcclusionCulling|OccluderInstance3D|occlusion[_-]culling|HiZOcclusion",
+    "backface-culling": r"BackfaceCulling|backface[_-]culling|CULL_BACK|CullMode\.Back",
+    "instanced-rendering": r"InstancedMesh|MultiMesh(?:Instance3D|Instance2D)?|DrawMeshInstanced|thinInstanceAdd|instanced[_-]rendering",
+    "hierarchical-lod": r"HLOD|HierarchicalLOD|hierarchical[_-]lod|HLODLayer",
+    "impostors": r"ImpostorAtlas|ImpostorRenderer|impostorBake|ImpostorBillboard",
+    "indirect-drawing": r"DrawIndirect|DrawIndexedIndirect|MultiDrawIndirect|DispatchIndirect|DrawMeshInstancedIndirect",
+    "virtual-geometry": r"VirtualGeometry|VirtualizedGeometry|Nanite|virtual[_-]geometry",
+    "probe-global-illumination": r"LightProbeGrid|IrradianceProbe|ProbeGlobalIllumination|DDGI|LightProbeVolume",
+    "dynamic-global-illumination": r"DynamicGlobalIllumination|Lumen|SDFGI|RadianceCascades|dynamic[_-]global[_-]illumination",
+    "screen-space-reflections": r"ScreenSpaceReflections|SSRPass|screen[_-]space[_-]reflections",
+    "volumetric-lighting": r"VolumetricFog|VolumetricLighting|volumetric[_-]lighting|FroxelGrid",
+    "virtual-shadow-maps": r"VirtualShadowMaps|VirtualShadowMap|virtual[_-]shadow[_-]maps",
+    "terrain-clipmaps": r"TerrainClipmap|GeometryClipmap|terrain[_-]clipmaps",
+    "asynchronous-asset-loading": r"LoadAssetAsync|loadResourceThreaded|ResourceLoader\.load_threaded_request|AsyncAssetLoader|asynchronous[_-]asset[_-]loading",
+    "procedural-persistence": r"ProceduralPersistence|procedural[_-]persistence|persistChunkState|ChunkSaveData",
+    "atmospheric-scattering": r"AtmosphericScattering|RayleighScattering|MieScattering|atmospheric[_-]scattering",
+    "weather-simulation": r"WeatherSimulation|WeatherSystem|WeatherController|weather[_-]simulation",
+    "fft-ocean": r"FFTOcean|OceanFFT|fft[_-]ocean|WaveSpectrum",
+    "shallow-water-simulation": r"ShallowWaterSolver|ShallowWaterSimulation|shallow[_-]water[_-]simulation",
+    "vegetation-instancing": r"VegetationInstancing|FoliageInstancing|vegetation[_-]instancing|InstancedFoliageActor",
+    "spatial-partitioning": r"SpatialHash|SpatialPartition|spatial[_-]partitioning|QuadTree|Octree",
+    "object-pooling": r"ObjectPool|ObjectPooling|object[_-]pooling|EntityPool",
+    "ecs": r"EntityComponentSystem|ComponentSystemGroup|EntityManager|ECSWorld|bevy_ecs",
+    "job-system": r"JobSystem|IJobParallelFor|IJobFor|JobHandle|job[_-]system",
+    "offscreen-simulation": r"OffscreenSimulation|SimulationLOD|offscreen[_-]simulation|simulateInactive",
+    "continuous-collision": r"ContinuousCollisionDetection|continuous_cd|collisionDetectionMode|continuous[_-]collision",
+    "xpbd": r"XPBD|ExtendedPositionBasedDynamics|XPBDSolver",
+    "persistent-destruction": r"PersistentDestruction|persistent[_-]destruction|DestructionSaveData|persistFracture",
+    "utility-ai": r"UtilityAI|UtilityScoring|utility[_-]ai|UtilitySelector",
+    "goap": r"GOAP|GoalOrientedActionPlanning|GOAPPlanner",
+    "hierarchical-navigation": r"HierarchicalNavigation|HPAStar|hierarchical[_-]navigation|HierarchicalPathfinder",
+    "incremental-navmesh": r"IncrementalNavMesh|incremental[_-]navmesh|rebuildNavMeshTile|UpdateNavMeshDataAsync",
+    "inverse-kinematics": r"InverseKinematics|SkeletonIK3D|TwoBoneIKConstraint|IKSolver|inverse[_-]kinematics",
+    "motion-warping": r"MotionWarping|MotionWarpingComponent|motion[_-]warping",
+    "animation-compression": r"AnimationCompression|AnimationCompressionSettings|animation[_-]compression|CompressAnimation",
+    "animation-retargeting": r"AnimationRetargeting|IKRetargeter|retargetAnimation|animation[_-]retargeting",
+    "sprite-atlas": r"SpriteAtlas|TextureAtlas|AtlasTexture|sprite[_-]atlas",
+    "tile-chunk-streaming": r"TileChunkStreamer|tile[_-]chunk[_-]streaming|loadTileChunk|TileChunkManager",
+    "pixel-perfect-rendering": r"PixelPerfectCamera|pixelPerfect|pixel[_-]perfect[_-]rendering|snapToPixel",
+    "audio-occlusion": r"AudioOcclusion|audio[_-]occlusion|SoundOcclusion|occlusionLowPass",
+    "audio-voice-virtualization": r"VoiceVirtualization|VirtualVoice|audio[_-]voice[_-]virtualization|VoicePriority",
+    "hrtf-audio": r"HRTF|hrtf[_-]audio|BinauralRenderer",
+    "client-prediction": r"ClientPrediction|client[_-]prediction|predictInput|ClientSidePrediction",
+    "network-reconciliation": r"NetworkReconciliation|network[_-]reconciliation|reconcileState|ServerReconciliation",
+    "snapshot-interpolation": r"SnapshotInterpolation|snapshot[_-]interpolation|SnapshotBuffer",
+    "webgpu-backend": r"WebGPURenderer|navigator\.gpu|GPUDevice|webgpu[_-]backend",
+    "offscreen-canvas": r"OffscreenCanvas|transferControlToOffscreen|offscreen[_-]canvas",
+    "web-workers": r"new\s+Worker|WorkerPool|SharedWorker|web[_-]workers",
+    "wasm-compute": r"WebAssembly\.(?:instantiate|compile)(?:Streaming)?|wasm[_-]compute|wasm_bindgen",
+    "texture-compression": r"KTX2Loader|BasisTextureLoader|CompressedTexture|TextureCompression|texture[_-]compression",
+    "mesh-compression": r"DRACOLoader|MeshoptDecoder|MeshCompression|mesh[_-]compression",
+    "asset-content-cache": r"ContentAddressedCache|AssetContentCache|asset[_-]content[_-]cache|contentHashCache",
+    "shader-variant-reduction": r"ShaderVariantStripper|ShaderVariantReduction|shader[_-]variant[_-]reduction|StripShaderVariants",
+    "geospatial-tiles": r"Cesium3DTileset|TilesRenderer|geospatial[_-]tiles|3DTileset|tileMatrixSet",
+    "geospatial-coordinate-transforms": r"ECEF|geodeticToCartesian|proj4|geospatial[_-]coordinate[_-]transforms",
+    "terrain-elevation-streaming": r"TerrainElevationStreamer|terrain[_-]elevation[_-]streaming|CesiumTerrainProvider|ElevationTileProvider",
+    "virtualized-lists": r"VirtualizedList|VirtualList|useVirtualizer|virtualized[_-]lists",
+    "input-remapping": r"InputRemapping|PerformInteractiveRebinding|input[_-]remapping|rebindAction",
+    "reduced-motion": r"prefers-reduced-motion|ReducedMotion|reduced[_-]motion",
+    "offline-sync": r"OfflineSync|offline[_-]sync|SyncQueue|BackgroundSync",
+    "frame-pacing-instrumentation": r"FramePacing|frame[_-]pacing[_-]instrumentation|frameTimeHistogram|FrameTimingManager",
+    "visual-regression-testing": r"toHaveScreenshot|VisualRegression|visual[_-]regression[_-]testing|pixelmatch",
 }
-SKIP = {".git", "node_modules", "vendor", "dist", "build", ".venv", "Library"}
-EXT = {".ts", ".tsx", ".js", ".jsx", ".cs", ".cpp", ".h", ".gd", ".rs", ".wgsl", ".glsl"}
+PATTERNS = {key: re.compile(r"\b(?:" + expr + r")\b", re.I) for key, expr in SIGNALS.items()}
+PREFILTER = re.compile(r"\b(?:" + "|".join(dict.fromkeys(SIGNALS.values())) + r")\b", re.I)
+SKIP = {".git", "node_modules", "vendor", "dist", "build", ".venv", "Library",
+        "target", "DerivedDataCache", "Intermediate", "Saved", "Binaries", "__pycache__", "coverage"}
+EXT = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".cs", ".cpp", ".c", ".h", ".hpp",
+       ".gd", ".rs", ".wgsl", ".glsl", ".hlsl", ".usf", ".ush", ".gdshader", ".shader",
+       ".py", ".lua", ".java", ".kt", ".swift", ".json", ".ini", ".toml", ".yaml", ".yml",
+       ".xml", ".godot", ".tscn", ".tres", ".uproject", ".unity", ".prefab", ".css"}
+LOCK_FILES = {"package-lock.json", "pnpm-lock.yaml", "composer.lock", "cargo.lock", "packages-lock.json"}
 
-def audit(root):
+
+def audit(root, *, max_files=20000, max_file_bytes=1_000_000, max_total_bytes=128*1024*1024,
+          max_evidence=30, max_dirs=20000):
     root = Path(root)
+    if not root.is_dir():
+        raise ValueError("root must be a directory")
+    if min(max_files, max_file_bytes, max_total_bytes, max_evidence, max_dirs) < 1:
+        raise ValueError("scan budgets must be positive")
     findings = {key: [] for key in PATTERNS}
-    skipped = 0
-    import os
-    for directory, dirs, files in os.walk(root, followlinks=False):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP and not d.startswith("."))
+    hits = Counter()
+    skipped = Counter()
+    scanned, visited, attempted, byte_count = 0, 0, 0, 0
+    limit = None
+
+    def on_error(_):
+        skipped["unreadable_directory"] += 1
+
+    for directory, dirs, files in os.walk(root, followlinks=False, onerror=on_error):
+        visited += 1
+        if visited > max_dirs:
+            limit = "directory_budget"
+            break
+        allowed = []
+        for name in sorted(dirs):
+            path = Path(directory) / name
+            if name in SKIP or name.startswith(".") or path.is_symlink():
+                skipped["excluded_directory"] += 1
+            elif name == "nextgen-contextual-tech" and (path / "SKILL.md").is_file():
+                skipped["skill_directory"] += 1
+            else:
+                allowed.append(name)
+        dirs[:] = allowed
         for name in sorted(files):
             p = Path(directory) / name
-            if p.suffix not in EXT or p.is_symlink():
+            if name.startswith(".") or name.lower() in LOCK_FILES or p.suffix.lower() not in EXT:
                 continue
+            if attempted >= max_files:
+                limit = "file_budget"
+                break
+            attempted += 1
             try:
-                if p.stat().st_size > 1000000:
-                    skipped += 1
+                meta = p.lstat()
+                if not stat.S_ISREG(meta.st_mode):
+                    skipped["non_regular"] += 1
                     continue
-                lines = p.read_text(encoding="utf-8").splitlines()
+                if meta.st_size > max_file_bytes:
+                    skipped["oversized"] += 1
+                    continue
+                remaining = max_total_bytes - byte_count
+                if remaining <= 0 or meta.st_size > remaining:
+                    limit = "byte_budget"
+                    break
+                with p.open("rb") as stream:
+                    raw = stream.read(min(max_file_bytes + 1, remaining))
+                byte_count += len(raw)
+                if len(raw) == remaining and p.stat().st_size > len(raw):
+                    limit = "byte_budget"
+                    break
+                if len(raw) > max_file_bytes:
+                    skipped["oversized"] += 1
+                    continue
+                if b"\x00" in raw:
+                    skipped["binary"] += 1
+                    continue
+                lines = raw.decode("utf-8-sig").splitlines()
             except (OSError, UnicodeError):
-                skipped += 1
+                skipped["unreadable"] += 1
                 continue
+            scanned += 1
+            rel = p.relative_to(root).as_posix()
             for i, line in enumerate(lines, 1):
+                if not PREFILTER.search(line):
+                    continue
                 for key, pattern in PATTERNS.items():
-                    if len(findings[key]) < 30 and re.search(pattern, line, re.I):
-                        findings[key].append({"file": str(p.relative_to(root)), "line": i})
-    return {"findings": [{"technology": k, "status": "static_lead" if v else "not_detected", "evidence": v} for k,v in findings.items()], "skipped_files": skipped, "runtime_verified": False}
+                    if pattern.search(line):
+                        hits[key] += 1
+                        if len(findings[key]) < max_evidence:
+                            findings[key].append({"file": rel, "line": i})
+        if limit:
+            break
+
+    file_skips = sum(v for k, v in skipped.items() if k not in {
+        "excluded_directory", "skill_directory", "unreadable_directory"})
+    incomplete = bool(limit or file_skips or skipped["unreadable_directory"])
+    return {
+        "findings": [
+            {"technology": key, "status": "static_lead" if evidence else "unknown" if incomplete else "not_detected",
+             "evidence": evidence, "match_lines": hits[key], "evidence_truncated": hits[key] > len(evidence)}
+            for key, evidence in findings.items()
+        ],
+        "skipped_files": file_skips,
+        "coverage": {"rules": len(PATTERNS), "scanned_files": scanned, "attempted_files": attempted,
+                     "visited_directories": min(visited, max_dirs), "bytes_read": byte_count,
+                     "skipped": dict(skipped), "limit": limit, "incomplete": incomplete,
+                     "scope": "Lexical signals in selected UTF-8 code/config files; not exhaustive."},
+        "runtime_verified": False
+    }
+
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("root", type=Path)
-    a = p.parse_args()
-    if not a.root.is_dir():
-        p.error("root must be a directory")
-    print(json.dumps(audit(a.root), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--max-files", type=int, default=20000)
+    parser.add_argument("--max-total-bytes", type=int, default=128*1024*1024)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(audit(args.root, max_files=args.max_files, max_total_bytes=args.max_total_bytes), indent=2))
+    except ValueError as exc:
+        parser.error(str(exc))
