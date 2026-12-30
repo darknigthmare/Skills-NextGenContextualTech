@@ -1,8 +1,8 @@
 ---
 name: nextgen-contextual-tech
-description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use for AAA upgrades, optimization, technology discovery and cross-project reuse.
+description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use when building, auditing or improving games and applications for next-gen or AAA quality, selecting suitable technologies, resolving frame stalls, modernizing engines and reusable systems, or discovering innovations. Do not trigger for unrelated small edits.
 metadata:
-  version: "1.9.0"
+  version: "2.0.0-rc.1"
 ---
 # NextGen Contextual Tech
 
@@ -26,6 +26,8 @@ metadata:
 - Read [validation and decision protocol](references/validation.md) before implementation.
 
 ## Operational resources
+Resolve script paths relative to this skill directory and pass explicit project roots. Load only relevant references. If tools or official documents are unavailable, record the gap and proceed with safe, independent work.
+
 - Read [engine adapters](references/engines.md) and [platform profiles](references/platforms.md) before choosing implementations.
 - Read [technology watch](references/technology-watch.md) for discovery and [reuse protocol](references/reuse.md) for sibling projects.
 - Apply [quality gates](references/quality-gates.md) to every implementation.
@@ -55,3 +57,5 @@ metadata:
 - Use scripts/report.py PROJECT_ROOT to generate a baseline report matching the audit schema. Enrich it with verified runtime evidence and contextual recommendations; never treat static leads as confirmed implementation.
 
 - Before updating an installed skill, use scripts/plan_update.py OLD_UPSTREAM INSTALLED NEW_UPSTREAM with trusted snapshots. Review conflicts and proposed deletions; the planner never writes files.
+
+- For a reviewed update use scripts/stage_update.py OLD INSTALLED NEW OUTPUT to build an independent candidate, then scripts/apply_update.py OLD INSTALLED NEW --apply only on an authorized, quiescent installation. Preserve the reported backup and follow the [deployment](references/deployment.md) recovery procedure.
