@@ -41,6 +41,17 @@ python nextgen-contextual-tech/scripts/recommend.py --profile open-world --profi
 ```
 This reports the profile shortlist (including internal prerequisites) and propagates blocked requirements through the dependency graph. Use `--capability NAME` only with evidence for that capability; a profile does not imply hardware support. An explicit `--domain` narrows the returned rows. Review use cases, acceptance tests and alternatives, and verify documentation for the exact engine version. The registry is an investigation seed, not a closed list.
 
+### Combined static audit
+
+The scanner searches 91 lexical signal categories (85 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:
+```bash
+python nextgen-contextual-tech/scripts/report.py PROJECT --profile open-world --profile web --blocked asset-lifetime
+python nextgen-contextual-tech/scripts/audit_technologies.py PROJECT --max-files 5000 --max-total-bytes 33554432
+python nextgen-contextual-tech/scripts/scan_projects.py PROJECT_A PROJECT_B
+```
+The multi-project output includes shared static signals for distinct project roots. These are inspection leads, not proof of portable modules. No technology is confirmed by name matching. See [static audit scope and limits](nextgen-contextual-tech/references/static-audit.md).
+
+
 
 ## Updates
 
