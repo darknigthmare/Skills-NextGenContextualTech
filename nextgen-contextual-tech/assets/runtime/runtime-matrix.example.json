@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "before_revision": "REPLACE_WITH_BASE_REVISION",
+  "after_revision": "REPLACE_WITH_CANDIDATE_REVISION",
+  "cases": [
+    {
+      "id": "traversal",
+      "config": {
+        "scene": "REPLACE_WITH_REPRESENTATIVE_TRAVERSAL",
+        "hardware": "REPLACE_WITH_EXACT_CPU_GPU_OS_DRIVER",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "settings": {
+          "quality": "REPLACE_WITH_EXACT_SETTINGS",
+          "vsync": "REPLACE_WITH_ACTUAL_MODE",
+          "frame_cap": "REPLACE_WITH_ACTUAL_CAP"
+        },
+        "build_mode": "REPLACE_WITH_BUILD_MODE",
+        "camera_path": "REPLACE_WITH_REPEATABLE_ROUTE",
+        "seed": 123,
+        "clock": "REPLACE_WITH_PROFILER_CLOCK",
+        "measurement_scope": "REPLACE_WITH_FRAME_INTERVAL_OR_ENGINE_FRAME_TIME"
+      },
+      "source": "REPLACE_WITH_EXACT_MEASUREMENT_SOURCE",
+      "budgets": {
+        "min_runs": 3,
+        "min_frames": 120,
+        "gates": [
+          {
+            "metric": "frame_ms.p95",
+            "max_after": 16.67,
+            "max_regression_pct": 5
+          },
+          {
+            "metric": "frame_ms.p99",
+            "max_after": 25,
+            "max_regression_pct": 5
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "checks": [
+        "Check streaming seams and traversal paths",
+        "Check visual continuity and input responsiveness"
+      ]
+    },
+    {
+      "id": "peak-load",
+      "config": {
+        "scene": "REPLACE_WITH_REPRESENTATIVE_PEAK_LOAD",
+        "hardware": "REPLACE_WITH_EXACT_CPU_GPU_OS_DRIVER",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "settings": {
+          "quality": "REPLACE_WITH_EXACT_SETTINGS",
+          "vsync": "REPLACE_WITH_ACTUAL_MODE",
+          "frame_cap": "REPLACE_WITH_ACTUAL_CAP"
+        },
+        "build_mode": "REPLACE_WITH_BUILD_MODE",
+        "camera_path": "REPLACE_WITH_REPEATABLE_ROUTE",
+        "seed": 123,
+        "clock": "REPLACE_WITH_PROFILER_CLOCK",
+        "measurement_scope": "REPLACE_WITH_FRAME_INTERVAL_OR_ENGINE_FRAME_TIME"
+      },
+      "source": "REPLACE_WITH_EXACT_MEASUREMENT_SOURCE",
+      "budgets": {
+        "min_runs": 3,
+        "min_frames": 120,
+        "gates": [
+          {
+            "metric": "frame_ms.p95",
+            "max_after": 16.67,
+            "max_regression_pct": 5
+          },
+          {
+            "metric": "frame_ms.p99",
+            "max_after": 25,
+            "max_regression_pct": 5
+          }
+        ]
+      },
+      "before": [],
+      "after": [],
+      "checks": [
+        "Check gameplay entity behavior and population",
+        "Check acceptable visual quality and no missing assets"
+      ]
+    }
+  ]
+}
