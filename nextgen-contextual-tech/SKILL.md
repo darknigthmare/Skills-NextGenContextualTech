@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use when building, auditing or improving games and applications for next-gen or AAA quality, selecting suitable technologies, resolving frame stalls, modernizing engines and reusable systems, or discovering innovations. Do not trigger for unrelated small edits.
 metadata:
-  version: "2.0.0-rc.4"
+  version: "2.0.0-rc.5"
 ---
 # NextGen Contextual Tech
 
@@ -36,6 +36,7 @@ Resolve script paths relative to this skill directory and pass explicit project 
 
 - Consult [dependencies](references/dependencies.md) before sequencing changes and [runtime verification](references/runtime.md) before claiming activation.
 - Use scripts/compare_benchmarks.py for legacy matching frame-time captures. For repeated runtime trials follow [runtime instrumentation](references/runtime-instrumentation.md): normalize real profiler CSV with scripts/capture_runtime.py, optionally instrument an existing Web loop using the ES module, and evaluate explicit budgets using `scripts/evaluate_runtime.py`. A numerical pass is never proof of feature activation or gameplay equivalence.
+- For native engines consult [native runtime collection](references/native-runtime.md). For multiple representative scenes, devices and quality tiers, follow [scenario matrix](references/scenario-matrix.md) and run scripts/evaluate_matrix.py on an explicit required-case manifest. A missing case cannot pass, and numerical acceptance never replaces manual quality and gameplay checks.
 - Structure audit reports using assets/audit.schema.json; use [activation tests](references/activation-tests.md) when validating agent compatibility.
 
 - Consult [modernization](references/modernization.md) for obsolete APIs and migration risks.
