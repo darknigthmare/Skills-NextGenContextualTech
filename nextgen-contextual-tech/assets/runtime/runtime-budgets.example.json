@@ -1,0 +1,20 @@
+{
+  "min_runs": 3,
+  "min_frames": 120,
+  "gates": [
+    {
+      "metric": "frame_ms.p95",
+      "max_after": 16.67,
+      "max_regression_pct": 5
+    },
+    {
+      "metric": "frame_ms.p99",
+      "max_after": 25,
+      "max_regression_pct": 5
+    },
+    {
+      "metric": "memory_mib.max",
+      "max_after": 2048
+    }
+  ]
+}
