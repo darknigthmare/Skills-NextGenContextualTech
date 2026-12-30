@@ -1,2 +1,5 @@
 # Runtime verification
 Trace initialization, feature flags, scene registration, update/render loops and disposal. Confirm the selected backend and actual quality tier using runtime diagnostics. For each feature collect a reproducible scene, activation evidence, disabled/enabled comparison, observable output and relevant profiler counters. Examples: LOD transitions and draw counts; streaming queue and memory; culling visible/culled counts and false negatives; worker tasks and main-thread time; lighting captures and GPU timings. Do not equate static symbols with activation. If no runtime is available mark unverified and continue independent work.
+
+## Portable measurement tools
+Use the executable capture workflow when the actual project and target scenario can be run. Read [runtime instrumentation](runtime-instrumentation.md) for the normalized CSV/JSON contract, browser loop recorder, repeated-run gates and examples. If the project cannot run, prepare an adapter and label all results unverified; never substitute fixture metrics for real evidence.
