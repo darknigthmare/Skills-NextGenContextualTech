@@ -1,0 +1,18 @@
+{
+  "scene": "REPLACE_WITH_SCENE",
+  "hardware": "REPLACE_WITH_EXACT_CPU_GPU_OS_DRIVER",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "settings": {
+    "quality": "REPLACE_WITH_EXACT_SETTINGS",
+    "vsync": "REPLACE_WITH_ACTUAL_MODE",
+    "frame_cap": "REPLACE_WITH_ACTUAL_CAP"
+  },
+  "build_mode": "REPLACE_WITH_BUILD_MODE",
+  "camera_path": "REPLACE_WITH_REPEATABLE_ROUTE",
+  "seed": 123,
+  "clock": "REPLACE_WITH_PROFILER_CLOCK",
+  "measurement_scope": "REPLACE_WITH_FRAME_INTERVAL_OR_ENGINE_FRAME_TIME"
+}
