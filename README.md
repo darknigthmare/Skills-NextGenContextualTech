@@ -53,6 +53,17 @@ The multi-project output includes shared static signals for distinct project roo
 
 
 
+## Runtime capture and regression gates
+
+Normalize actual engine-profiler CSV or export captures from the standalone JavaScript frame recorder. Use the example config/budget files in `nextgen-contextual-tech/assets/runtime/` as templates, not as measured project data. Compare repeated trials with matching configurations, sources, warmup and unit conversion. Missing metrics, insufficient samples or unknown/synthetic origins cannot pass the evidence gate.
+
+```bash
+python nextgen-contextual-tech/scripts/capture_runtime.py frames.csv --config config.json --capture-id before-01 --source engine-profiler --revision BASE --origin runtime
+python nextgen-contextual-tech/scripts/evaluate_runtime.py --before before-01.json before-02.json before-03.json --after after-01.json after-02.json after-03.json --budgets budgets.json
+node --test tests/test_frame_recorder.mjs
+```
+See [runtime instrumentation](nextgen-contextual-tech/references/runtime-instrumentation.md) for the measurement contract; the scripts cannot authenticate real runtime provenance. They do not automatically launch or instrument native games.
+
 ## Updates
 
 Use reviewed old and new repository snapshots. Paths OLD/NEW/INSTALLED refer to the **skill directories**, not repository roots. Stop all concurrent writers, review conflicts and deletions before promotion.
