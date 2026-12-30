@@ -4,7 +4,7 @@ Portable Agent Skill for context-sensitive AAA engineering, technology discovery
 
 ## Install
 
-Review a pinned version of this repository, then copy the entire `nextgen-contextual-tech/` directory into the supported skill directory of the agent (for example `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, subject to client version and configuration). Do not copy SKILL.md alone. The scripts use Python 3.10+ and the standard library.
+Review a pinned version of this repository, then copy the entire `nextgen-contextual-tech/` directory into the supported skill directory of the agent (for example `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, subject to client version and configuration). Do not copy SKILL.md alone. Core scripts use Python 3.10+ and the standard library; optional PNG comparison requires a compatible Pillow installation.
 
 From this repository:
 ```bash
@@ -74,6 +74,15 @@ python nextgen-contextual-tech/scripts/evaluate_matrix.py measurements/matrix.js
 python -m unittest discover -s tests -p test_godot_recorder.py -v
 ```
 See [native runtime collection](nextgen-contextual-tech/references/native-runtime.md) and [scenario coverage](nextgen-contextual-tech/references/scenario-matrix.md). The numerical tool cannot authenticate provenance, certify full scenario coverage or complete manual gameplay/visual checks.
+
+### Content preservation and matched visuals
+
+Before an optimization, define project-specific content/identity and matched-view thresholds using `nextgen-contextual-tech/assets/quality/contract.example.json` and `snapshot.example.json`. Capture independent before/after inventories and, if relevant, actual runtime screenshots with matched camera, settings and simulation state. Do not reduce level size, population, objectives, variety or interactions to improve frame-time scores. Optional PNG comparison uses Pillow and reports full-image changes plus the worst local tile; it does not certify art quality or gameplay.
+```bash
+python nextgen-contextual-tech/scripts/evaluate_quality.py measurements/contract.json
+python -m unittest discover -s tests -p test_quality.py -v
+```
+See [content preservation and visual regression](nextgen-contextual-tech/references/quality-contract.md). A numeric pass still requires manual review; the tool never verifies the provenance or completeness of a supplied inventory.
 
 ## Updates
 
