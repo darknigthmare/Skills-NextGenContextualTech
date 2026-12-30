@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "id": "temporal-upscaling",
@@ -13,7 +13,9 @@
         "spatial-upscaling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "GPU-bound scenes with temporal history",
+      "validation": "Inspect ghosting, disocclusion, stability and frame time"
     },
     {
       "id": "gpu-culling",
@@ -26,7 +28,9 @@
         "cpu-culling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "Scenes with many visibility tests or CPU submission pressure",
+      "validation": "Compare visible object lists including fast camera movement and GPU timing"
     },
     {
       "id": "world-streaming",
@@ -39,7 +43,9 @@
         "scene-loading"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "Large levels exceeding continuous residency budgets",
+      "validation": "Measure traversal stalls, memory bounds and persistence"
     },
     {
       "id": "rollback",
@@ -52,7 +58,9 @@
         "snapshot-interpolation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "Latency-sensitive deterministic multiplayer",
+      "validation": "Test prediction correction, state hashes and replay under packet loss"
     },
     {
       "id": "virtual-texturing",
@@ -65,7 +73,9 @@
         "mip-streaming"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "Large texture sets with sparse visible working sets",
+      "validation": "Measure cache misses, texture pop-in and memory"
     },
     {
       "id": "floating-origin",
@@ -77,7 +87,9 @@
         "local-zones"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md"
+      "source": "references/dependencies.md",
+      "use_when": "World distances where numerical precision degrades",
+      "validation": "Test transforms, network coordinates and transitions"
     },
     {
       "id": "mesh-shaders",
@@ -89,7 +101,9 @@
         "indexed-drawing"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "High geometry submission costs on supported hardware",
+      "validation": "Compare geometry throughput and conventional path"
     },
     {
       "id": "variable-rate-shading",
@@ -101,7 +115,9 @@
         "dynamic-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "GPU shading bottleneck with appropriate spatial quality regions",
+      "validation": "Inspect boundaries, motion and readability"
     },
     {
       "id": "clustered-shading",
@@ -113,7 +129,9 @@
         "forward-lighting"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Many lights affecting simultaneous objects",
+      "validation": "Check cluster overflow, transparency and GPU timing"
     },
     {
       "id": "path-tracing",
@@ -126,7 +144,9 @@
         "raster-lighting"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Optional high-quality lighting or reference/offline renders",
+      "validation": "Measure temporal convergence, noise and hardware cost"
     },
     {
       "id": "gpu-particles",
@@ -138,7 +158,9 @@
         "cpu-particles"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Large visual particle workloads",
+      "validation": "Compare simulation and rendering budgets, preserve gameplay collisions separately"
     },
     {
       "id": "motion-matching",
@@ -151,7 +173,9 @@
         "blend-trees"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Characters requiring varied fluid locomotion",
+      "validation": "Inspect transitions, data coverage and foot sliding"
     },
     {
       "id": "texture-streaming",
@@ -164,7 +188,9 @@
         "static-textures"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Texture working sets beyond residency budget",
+      "validation": "Measure mip transitions, transfer stalls and memory"
     },
     {
       "id": "crowd-simulation",
@@ -177,7 +203,9 @@
         "bounded-agent-count"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Scenes with many active agents",
+      "validation": "Test peak population, avoidance, update cost and transitions"
     },
     {
       "id": "spatial-audio",
@@ -189,7 +217,9 @@
         "stereo-panning"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Games with location-dependent sound cues",
+      "validation": "Test directionality, mixing and accessibility alternatives"
     },
     {
       "id": "foveated-rendering",
@@ -201,7 +231,9 @@
         "fixed-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Supported XR devices with constrained stereo render budgets",
+      "validation": "Test comfort, clarity and actual device support"
     },
     {
       "id": "predictive-streaming",
@@ -214,7 +246,9 @@
         "distance-streaming"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Fast traversal with identifiable likely destinations",
+      "validation": "Test cancellation, unexpected turns and frame stalls"
     },
     {
       "id": "interest-management",
@@ -227,7 +261,9 @@
         "bounded-replication"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Network simulations with many distributed entities",
+      "validation": "Test relevant entities, bandwidth and authority"
     },
     {
       "id": "sprite-batching",
@@ -239,7 +275,9 @@
         "individual-sprites"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "2D scenes with repeated compatible materials",
+      "validation": "Measure draw calls, order and transparency"
     },
     {
       "id": "shader-precache",
@@ -251,7 +289,9 @@
         "loading-screen-warmup"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Runtime stalls caused by pipeline compilation",
+      "validation": "Compare cold-start and traversal stalls and disk budget"
     },
     {
       "id": "dynamic-resolution",
@@ -264,7 +304,9 @@
         "fixed-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "GPU-limited workload that varies over time",
+      "validation": "Measure hysteresis, visual quality and frame pacing"
     },
     {
       "id": "deterministic-replay",
@@ -277,7 +319,1099 @@
         "state-recording"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md"
+      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "use_when": "Replays or debugging where state reproducibility matters",
+      "validation": "Verify state hashes and playback across supported versions"
+    },
+    {
+      "id": "frustum-culling",
+      "domain": "rendering",
+      "prerequisites": [
+        "object-bounds",
+        "camera-frustum"
+      ],
+      "alternatives": [
+        "distance-culling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Scenes with many objects outside view",
+      "validation": "Compare visible lists and CPU/GPU frame time across camera paths"
+    },
+    {
+      "id": "occlusion-culling",
+      "domain": "rendering",
+      "prerequisites": [
+        "object-bounds",
+        "occluder-data"
+      ],
+      "alternatives": [
+        "frustum-culling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Dense urban or interior levels",
+      "validation": "Test fast camera changes and false-negative visibility"
+    },
+    {
+      "id": "backface-culling",
+      "domain": "rendering",
+      "prerequisites": [
+        "consistent-winding",
+        "material-sidedness"
+      ],
+      "alternatives": [
+        "double-sided-rendering"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Opaque closed meshes",
+      "validation": "Verify mirrored transforms and intentionally two-sided materials"
+    },
+    {
+      "id": "instanced-rendering",
+      "domain": "rendering",
+      "prerequisites": [
+        "shared-geometry",
+        "compatible-materials"
+      ],
+      "alternatives": [
+        "mesh-merging"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md; https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html",
+      "use_when": "Repeated props vegetation and crowds",
+      "validation": "Measure draw calls and culling granularity"
+    },
+    {
+      "id": "hierarchical-lod",
+      "domain": "rendering",
+      "prerequisites": [
+        "lod-meshes",
+        "stable-ids"
+      ],
+      "alternatives": [
+        "distance-lod"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md; https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine",
+      "use_when": "Large scenes with extensive distant geometry",
+      "validation": "Test silhouette transitions and proxy memory"
+    },
+    {
+      "id": "impostors",
+      "domain": "rendering",
+      "prerequisites": [
+        "impostor-bakes",
+        "view-selection"
+      ],
+      "alternatives": [
+        "distance-lod"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Distant vegetation or repeated props",
+      "validation": "Inspect angle transitions and lighting mismatch"
+    },
+    {
+      "id": "indirect-drawing",
+      "domain": "rendering",
+      "prerequisites": [
+        "indirect-draw-api",
+        "object-bounds"
+      ],
+      "alternatives": [
+        "instanced-rendering"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Draw-call-bound scenes",
+      "validation": "Compare CPU submission and GPU synchronization cost"
+    },
+    {
+      "id": "virtual-geometry",
+      "domain": "rendering",
+      "prerequisites": [
+        "geometry-streaming-backend",
+        "mesh-data-pipeline"
+      ],
+      "alternatives": [
+        "hierarchical-lod"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Dense meshes on capable systems",
+      "validation": "Measure memory residency and compatibility across materials"
+    },
+    {
+      "id": "probe-global-illumination",
+      "domain": "rendering",
+      "prerequisites": [
+        "probe-placement",
+        "light-data"
+      ],
+      "alternatives": [
+        "baked-lightmaps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Scenes needing indirect light with bounded cost",
+      "validation": "Check leakage and changing light response"
+    },
+    {
+      "id": "dynamic-global-illumination",
+      "domain": "rendering",
+      "prerequisites": [
+        "lighting-backend",
+        "light-data"
+      ],
+      "alternatives": [
+        "probe-global-illumination"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Dynamic lighting or environments",
+      "validation": "Compare temporal stability and GPU frame time"
+    },
+    {
+      "id": "screen-space-reflections",
+      "domain": "rendering",
+      "prerequisites": [
+        "depth",
+        "screen-color"
+      ],
+      "alternatives": [
+        "reflection-probes"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Visible glossy surfaces",
+      "validation": "Inspect offscreen gaps and roughness artifacts"
+    },
+    {
+      "id": "volumetric-lighting",
+      "domain": "rendering",
+      "prerequisites": [
+        "volumetric-backend",
+        "light-data"
+      ],
+      "alternatives": [
+        "height-fog"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Atmospheric beams and fog",
+      "validation": "Check sampling noise and fill-rate"
+    },
+    {
+      "id": "virtual-shadow-maps",
+      "domain": "rendering",
+      "prerequisites": [
+        "shadow-page-cache",
+        "shadow-backend"
+      ],
+      "alternatives": [
+        "cascaded-shadow-maps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Detailed shadows in dense scenes",
+      "validation": "Measure cache invalidation and moving casters"
+    },
+    {
+      "id": "terrain-clipmaps",
+      "domain": "world",
+      "prerequisites": [
+        "heightfield-data",
+        "lod-transition"
+      ],
+      "alternatives": [
+        "chunked-terrain"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large continuous terrains",
+      "validation": "Test seams and memory during travel"
+    },
+    {
+      "id": "asynchronous-asset-loading",
+      "domain": "world",
+      "prerequisites": [
+        "async-io",
+        "asset-lifetime"
+      ],
+      "alternatives": [
+        "staged-loading"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Loading stalls during traversal",
+      "validation": "Measure blocking waits and cancellation"
+    },
+    {
+      "id": "procedural-persistence",
+      "domain": "world",
+      "prerequisites": [
+        "stable-ids",
+        "seeded-generation",
+        "save-schema"
+      ],
+      "alternatives": [
+        "authored-world-state"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Procedural worlds with revisitable locations",
+      "validation": "Verify deterministic regeneration and changed-state save roundtrip"
+    },
+    {
+      "id": "atmospheric-scattering",
+      "domain": "world",
+      "prerequisites": [
+        "atmosphere-parameters",
+        "light-data"
+      ],
+      "alternatives": [
+        "skybox"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Planetary or outdoor environments",
+      "validation": "Test horizon color continuity and altitude transitions"
+    },
+    {
+      "id": "weather-simulation",
+      "domain": "world",
+      "prerequisites": [
+        "weather-state",
+        "time-system"
+      ],
+      "alternatives": [
+        "authored-weather"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Outdoor worlds affected by weather",
+      "validation": "Verify transitions and persistent localized state"
+    },
+    {
+      "id": "fft-ocean",
+      "domain": "world",
+      "prerequisites": [
+        "water-spectrum",
+        "wave-simulation-backend"
+      ],
+      "alternatives": [
+        "analytic-waves"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large ocean surfaces",
+      "validation": "Test continuity, spectral artifacts and GPU cost"
+    },
+    {
+      "id": "shallow-water-simulation",
+      "domain": "simulation",
+      "prerequisites": [
+        "fluid-grid",
+        "stable-timestep"
+      ],
+      "alternatives": [
+        "flow-maps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Localized water interaction",
+      "validation": "Test stability and conservation under bounded inputs"
+    },
+    {
+      "id": "vegetation-instancing",
+      "domain": "world",
+      "prerequisites": [
+        "instanced-rendering",
+        "vegetation-data"
+      ],
+      "alternatives": [
+        "static-vegetation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large foliage populations",
+      "validation": "Test wind bounds, cell culling and draw counts"
+    },
+    {
+      "id": "spatial-partitioning",
+      "domain": "simulation",
+      "prerequisites": [
+        "object-bounds",
+        "query-contract"
+      ],
+      "alternatives": [
+        "linear-search"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Numerous entity queries",
+      "validation": "Measure query cost and missed overlaps"
+    },
+    {
+      "id": "object-pooling",
+      "domain": "simulation",
+      "prerequisites": [
+        "lifecycle-contract",
+        "reset-contract"
+      ],
+      "alternatives": [
+        "ordinary-allocation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Frequent short-lived entities",
+      "validation": "Check stale state, memory cap and allocation spikes"
+    },
+    {
+      "id": "ecs",
+      "domain": "simulation",
+      "prerequisites": [
+        "component-contract",
+        "system-order"
+      ],
+      "alternatives": [
+        "object-oriented-update"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large repeated entity updates",
+      "validation": "Profile representative workload and serialization compatibility"
+    },
+    {
+      "id": "job-system",
+      "domain": "simulation",
+      "prerequisites": [
+        "task-dependencies",
+        "thread-safety"
+      ],
+      "alternatives": [
+        "serial-update"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Independent expensive CPU tasks",
+      "validation": "Measure main-thread savings and races"
+    },
+    {
+      "id": "offscreen-simulation",
+      "domain": "simulation",
+      "prerequisites": [
+        "simulation-lod",
+        "state-reconciliation"
+      ],
+      "alternatives": [
+        "fixed-update-budget"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large persistent populations beyond camera range",
+      "validation": "Check continuity on activation and bounded tick costs"
+    },
+    {
+      "id": "continuous-collision",
+      "domain": "simulation",
+      "prerequisites": [
+        "physics-backend",
+        "collision-shapes"
+      ],
+      "alternatives": [
+        "substeps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Fast moving objects or thin obstacles",
+      "validation": "Test tunneling and timestep stability"
+    },
+    {
+      "id": "xpbd",
+      "domain": "simulation",
+      "prerequisites": [
+        "constraint-solver",
+        "stable-timestep"
+      ],
+      "alternatives": [
+        "iterative-constraints"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Compliant deformable or constraint systems",
+      "validation": "Test timestep and iteration sensitivity"
+    },
+    {
+      "id": "persistent-destruction",
+      "domain": "simulation",
+      "prerequisites": [
+        "fracture-assets",
+        "stable-ids",
+        "save-schema"
+      ],
+      "alternatives": [
+        "authored-damage-states"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Destructible environments that persist",
+      "validation": "Test physics budgets and reload consistency"
+    },
+    {
+      "id": "utility-ai",
+      "domain": "ai",
+      "prerequisites": [
+        "behavior-scoring",
+        "decision-budget"
+      ],
+      "alternatives": [
+        "state-machines"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Agents with competing contextual goals",
+      "validation": "Inspect scoring and decision oscillation"
+    },
+    {
+      "id": "goap",
+      "domain": "ai",
+      "prerequisites": [
+        "action-model",
+        "goal-model",
+        "decision-budget"
+      ],
+      "alternatives": [
+        "behavior-trees"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Agents with composable actions",
+      "validation": "Test unreachable goals and bounded planning cost"
+    },
+    {
+      "id": "hierarchical-navigation",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "spatial-partitioning"
+      ],
+      "alternatives": [
+        "local-pathfinding"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large worlds and long routes",
+      "validation": "Measure path latency and route validity"
+    },
+    {
+      "id": "incremental-navmesh",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "dynamic-obstacles"
+      ],
+      "alternatives": [
+        "periodic-rebuild"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Levels changed by construction or destruction",
+      "validation": "Test stale paths and rebuild stalls"
+    },
+    {
+      "id": "inverse-kinematics",
+      "domain": "animation",
+      "prerequisites": [
+        "rig-compatible",
+        "ik-solver"
+      ],
+      "alternatives": [
+        "authored-animations"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Foot placement or object interactions",
+      "validation": "Inspect reach limits and foot sliding"
+    },
+    {
+      "id": "motion-warping",
+      "domain": "animation",
+      "prerequisites": [
+        "root-motion",
+        "rig-compatible"
+      ],
+      "alternatives": [
+        "authored-variants"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Contextual movement and traversal",
+      "validation": "Check endpoint accuracy and pose continuity"
+    },
+    {
+      "id": "animation-compression",
+      "domain": "animation",
+      "prerequisites": [
+        "animation-clips",
+        "error-budget"
+      ],
+      "alternatives": [
+        "uncompressed-clips"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large animation libraries",
+      "validation": "Measure pose error and decode time"
+    },
+    {
+      "id": "animation-retargeting",
+      "domain": "animation",
+      "prerequisites": [
+        "rig-compatible",
+        "joint-mapping"
+      ],
+      "alternatives": [
+        "dedicated-animations"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Multiple original character rigs",
+      "validation": "Inspect joint limits and silhouette correctness"
+    },
+    {
+      "id": "sprite-atlas",
+      "domain": "2d",
+      "prerequisites": [
+        "sprite-assets",
+        "atlas-packing"
+      ],
+      "alternatives": [
+        "individual-textures"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Many sprites sharing textures",
+      "validation": "Test bleeding, padding and draw calls"
+    },
+    {
+      "id": "tile-chunk-streaming",
+      "domain": "2d",
+      "prerequisites": [
+        "tilemap-data",
+        "asset-lifetime"
+      ],
+      "alternatives": [
+        "complete-tilemap"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large 2D worlds",
+      "validation": "Check seams and loaded chunk budget"
+    },
+    {
+      "id": "pixel-perfect-rendering",
+      "domain": "2d",
+      "prerequisites": [
+        "pixel-grid",
+        "camera-scaling"
+      ],
+      "alternatives": [
+        "filtered-rendering"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Pixel-art presentation",
+      "validation": "Inspect subpixel jitter and integer scaling"
+    },
+    {
+      "id": "audio-occlusion",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend",
+        "acoustic-geometry"
+      ],
+      "alternatives": [
+        "distance-attenuation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Occluded sources in interiors",
+      "validation": "Check intelligibility and CPU cost"
+    },
+    {
+      "id": "audio-voice-virtualization",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend",
+        "voice-priority"
+      ],
+      "alternatives": [
+        "bounded-active-sources"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Crowded soundscapes",
+      "validation": "Test voice reactivation and phase continuity"
+    },
+    {
+      "id": "hrtf-audio",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend",
+        "hrtf-backend"
+      ],
+      "alternatives": [
+        "spatial-audio"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Headphone or XR spatial cues",
+      "validation": "Test localization and user preference overrides"
+    },
+    {
+      "id": "client-prediction",
+      "domain": "network",
+      "prerequisites": [
+        "network-authority",
+        "input-sequences"
+      ],
+      "alternatives": [
+        "snapshot-interpolation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Latency-sensitive network gameplay",
+      "validation": "Simulate jitter and inspect corrections"
+    },
+    {
+      "id": "network-reconciliation",
+      "domain": "network",
+      "prerequisites": [
+        "client-prediction",
+        "state-serialization"
+      ],
+      "alternatives": [
+        "server-only-state"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Predicted authoritative state correction",
+      "validation": "Test state convergence under packet loss"
+    },
+    {
+      "id": "snapshot-interpolation",
+      "domain": "network",
+      "prerequisites": [
+        "network-timestamps",
+        "state-serialization"
+      ],
+      "alternatives": [
+        "direct-replication"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Remote entity movement",
+      "validation": "Test jitter, buffering and latency"
+    },
+    {
+      "id": "webgpu-backend",
+      "domain": "web",
+      "prerequisites": [
+        "webgpu-api",
+        "renderer-backend"
+      ],
+      "alternatives": [
+        "webgl2-backend"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Browser projects needing supported modern GPU APIs",
+      "validation": "Feature detect, test device loss and fallback"
+    },
+    {
+      "id": "offscreen-canvas",
+      "domain": "web",
+      "prerequisites": [
+        "offscreen-canvas-api",
+        "worker-context"
+      ],
+      "alternatives": [
+        "main-thread-canvas"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md; https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas",
+      "use_when": "Canvas work blocking UI",
+      "validation": "Measure responsiveness and worker transfer costs"
+    },
+    {
+      "id": "web-workers",
+      "domain": "web",
+      "prerequisites": [
+        "worker-api",
+        "message-contract"
+      ],
+      "alternatives": [
+        "main-thread-tasks"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Long independent browser tasks",
+      "validation": "Test cancellation and transfer overhead"
+    },
+    {
+      "id": "wasm-compute",
+      "domain": "web",
+      "prerequisites": [
+        "wasm-runtime",
+        "interop-contract"
+      ],
+      "alternatives": [
+        "javascript-compute"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Measured hot compute paths in browser",
+      "validation": "Measure crossing overhead and download cost"
+    },
+    {
+      "id": "texture-compression",
+      "domain": "assets",
+      "prerequisites": [
+        "texture-format-support",
+        "color-space-contract"
+      ],
+      "alternatives": [
+        "uncompressed-textures"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Texture-heavy assets",
+      "validation": "Inspect visual error, decode and VRAM"
+    },
+    {
+      "id": "mesh-compression",
+      "domain": "assets",
+      "prerequisites": [
+        "geometry-decoder",
+        "error-budget"
+      ],
+      "alternatives": [
+        "uncompressed-geometry"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Large geometry transfers",
+      "validation": "Verify geometric error and decode latency"
+    },
+    {
+      "id": "asset-content-cache",
+      "domain": "assets",
+      "prerequisites": [
+        "content-hashes",
+        "cache-invalidation"
+      ],
+      "alternatives": [
+        "versioned-files"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Repeated large asset imports or transfers",
+      "validation": "Test stale keys and reproducible builds"
+    },
+    {
+      "id": "shader-variant-reduction",
+      "domain": "assets",
+      "prerequisites": [
+        "shader-inventory",
+        "material-coverage"
+      ],
+      "alternatives": [
+        "full-variant-set"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Long shader compilation or large builds",
+      "validation": "Test every required material permutation"
+    },
+    {
+      "id": "geospatial-tiles",
+      "domain": "geospatial",
+      "prerequisites": [
+        "coordinate-contract",
+        "tile-data",
+        "attribution"
+      ],
+      "alternatives": [
+        "local-map-segments"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md; https://www.ogc.org/standards/3DTiles/",
+      "use_when": "Large real-world spatial datasets",
+      "validation": "Validate tile bounds, precision and source attribution"
+    },
+    {
+      "id": "geospatial-coordinate-transforms",
+      "domain": "geospatial",
+      "prerequisites": [
+        "coordinate-contract",
+        "reference-system"
+      ],
+      "alternatives": [
+        "local-coordinates"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Real-world maps or planetary geodesy",
+      "validation": "Compare known control points and roundtrip error"
+    },
+    {
+      "id": "terrain-elevation-streaming",
+      "domain": "geospatial",
+      "prerequisites": [
+        "geospatial-tiles",
+        "heightfield-data"
+      ],
+      "alternatives": [
+        "local-elevation-grid"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Region-scale elevation models",
+      "validation": "Test seams and height datum consistency"
+    },
+    {
+      "id": "virtualized-lists",
+      "domain": "ux",
+      "prerequisites": [
+        "stable-ids",
+        "viewport-contract"
+      ],
+      "alternatives": [
+        "paginated-lists"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Long inventories or large application lists",
+      "validation": "Test focus navigation and scroll performance"
+    },
+    {
+      "id": "input-remapping",
+      "domain": "ux",
+      "prerequisites": [
+        "input-action-map",
+        "persistence"
+      ],
+      "alternatives": [
+        "fixed-bindings"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Complex controls or accessibility needs",
+      "validation": "Verify alternate devices and conflict resolution"
+    },
+    {
+      "id": "reduced-motion",
+      "domain": "ux",
+      "prerequisites": [
+        "accessibility-preferences",
+        "effect-controls"
+      ],
+      "alternatives": [
+        "static-ui"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Motion-heavy interfaces",
+      "validation": "Verify settings and removal of nonessential motion"
+    },
+    {
+      "id": "offline-sync",
+      "domain": "application",
+      "prerequisites": [
+        "local-data-store",
+        "conflict-policy"
+      ],
+      "alternatives": [
+        "online-only"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Apps with unreliable connectivity",
+      "validation": "Test reconnect and duplicate-write handling"
+    },
+    {
+      "id": "frame-pacing-instrumentation",
+      "domain": "production",
+      "prerequisites": [
+        "frame-timing",
+        "measurement-scenario"
+      ],
+      "alternatives": [
+        "manual-profiling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Inconsistent frame delivery",
+      "validation": "Record percentiles and distinguish CPU/GPU stalls"
+    },
+    {
+      "id": "visual-regression-testing",
+      "domain": "production",
+      "prerequisites": [
+        "capture-scenarios",
+        "reference-images"
+      ],
+      "alternatives": [
+        "manual-visual-review"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "references/catalog.md; references/expanded-registry.md",
+      "use_when": "Repeatable graphics and UI changes",
+      "validation": "Calibrate tolerance and inspect intentional differences"
     }
-  ]
+  ],
+  "profiles": {
+    "open-world": [
+      "world-streaming",
+      "hierarchical-lod",
+      "frustum-culling",
+      "occlusion-culling",
+      "predictive-streaming",
+      "terrain-clipmaps",
+      "procedural-persistence",
+      "asynchronous-asset-loading",
+      "texture-streaming",
+      "floating-origin",
+      "offscreen-simulation",
+      "vegetation-instancing",
+      "atmospheric-scattering",
+      "weather-simulation",
+      "dynamic-global-illumination"
+    ],
+    "fps-tps": [
+      "frustum-culling",
+      "occlusion-culling",
+      "inverse-kinematics",
+      "motion-warping",
+      "continuous-collision",
+      "spatial-audio",
+      "audio-occlusion",
+      "utility-ai",
+      "frame-pacing-instrumentation",
+      "shader-precache"
+    ],
+    "fighting-2d": [
+      "sprite-batching",
+      "sprite-atlas",
+      "pixel-perfect-rendering",
+      "rollback",
+      "deterministic-replay",
+      "animation-compression",
+      "input-remapping",
+      "frame-pacing-instrumentation"
+    ],
+    "horde-survival": [
+      "crowd-simulation",
+      "spatial-partitioning",
+      "object-pooling",
+      "offscreen-simulation",
+      "instanced-rendering",
+      "job-system",
+      "ecs",
+      "hierarchical-navigation",
+      "audio-voice-virtualization"
+    ],
+    "racing": [
+      "predictive-streaming",
+      "continuous-collision",
+      "frame-pacing-instrumentation",
+      "dynamic-resolution",
+      "deterministic-replay",
+      "motion-matching",
+      "audio-voice-virtualization"
+    ],
+    "vr-xr": [
+      "foveated-rendering",
+      "variable-rate-shading",
+      "frame-pacing-instrumentation",
+      "dynamic-resolution",
+      "hrtf-audio",
+      "inverse-kinematics",
+      "reduced-motion",
+      "input-remapping"
+    ],
+    "city-builder-rts": [
+      "ecs",
+      "job-system",
+      "hierarchical-navigation",
+      "incremental-navmesh",
+      "offscreen-simulation",
+      "crowd-simulation",
+      "procedural-persistence",
+      "instanced-rendering",
+      "virtualized-lists"
+    ],
+    "geospatial": [
+      "geospatial-tiles",
+      "geospatial-coordinate-transforms",
+      "terrain-elevation-streaming",
+      "floating-origin",
+      "terrain-clipmaps",
+      "world-streaming",
+      "texture-compression"
+    ],
+    "web": [
+      "webgpu-backend",
+      "offscreen-canvas",
+      "web-workers",
+      "wasm-compute",
+      "texture-compression",
+      "mesh-compression",
+      "asset-content-cache",
+      "frame-pacing-instrumentation"
+    ],
+    "general-app": [
+      "virtualized-lists",
+      "offline-sync",
+      "reduced-motion",
+      "input-remapping",
+      "visual-regression-testing"
+    ],
+    "multiplayer": [
+      "interest-management",
+      "client-prediction",
+      "network-reconciliation",
+      "snapshot-interpolation",
+      "rollback",
+      "deterministic-replay"
+    ],
+    "temporal-gameplay": [
+      "deterministic-replay",
+      "procedural-persistence",
+      "asynchronous-asset-loading",
+      "predictive-streaming",
+      "object-pooling",
+      "frame-pacing-instrumentation"
+    ],
+    "mobile": [
+      "sprite-batching",
+      "texture-compression",
+      "mesh-compression",
+      "instanced-rendering",
+      "dynamic-resolution",
+      "shader-variant-reduction",
+      "frame-pacing-instrumentation"
+    ],
+    "2d-world": [
+      "sprite-atlas",
+      "sprite-batching",
+      "tile-chunk-streaming",
+      "pixel-perfect-rendering",
+      "object-pooling",
+      "audio-voice-virtualization"
+    ]
+  }
 }
