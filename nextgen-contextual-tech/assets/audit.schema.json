@@ -49,6 +49,150 @@
           },
           "fallback": {
             "type": "string"
+          },
+          "match_lines": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence_truncated": {
+            "type": "boolean"
+          },
+          "in_context_shortlist": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "runtime_verified": {
+      "type": "boolean"
+    },
+    "skipped_files": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "rules",
+        "scanned_files",
+        "attempted_files",
+        "visited_directories",
+        "bytes_read",
+        "skipped",
+        "limit",
+        "incomplete",
+        "scope"
+      ],
+      "properties": {
+        "rules": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scanned_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attempted_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "visited_directories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes_read": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "limit": {
+          "enum": [
+            null,
+            "file_budget",
+            "directory_budget",
+            "byte_budget"
+          ]
+        },
+        "incomplete": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "project_detection": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "declared_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "technology",
+          "status",
+          "audit_status",
+          "runtime_verified"
+        ],
+        "properties": {
+          "technology": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "investigate",
+              "blocked"
+            ]
+          },
+          "audit_status": {
+            "enum": [
+              "unknown",
+              "not_detected",
+              "static_lead"
+            ]
+          },
+          "runtime_verified": {
+            "type": "boolean"
+          },
+          "static_match_lines": {
+            "type": "integer",
+            "minimum": 0
           }
         }
       }
