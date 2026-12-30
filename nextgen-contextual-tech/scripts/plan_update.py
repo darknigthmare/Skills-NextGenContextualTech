@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import stat
 from pathlib import Path
 
 def inventory(root):
@@ -12,7 +13,12 @@ def inventory(root):
     for p in root.rglob("*"):
         if p.is_symlink():
             raise ValueError("symlink not supported: " + str(p))
-        if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
+        mode = p.lstat().st_mode
+        if stat.S_ISDIR(mode):
+            continue
+        if not stat.S_ISREG(mode):
+            raise ValueError("special file not supported: " + str(p))
+        if "__pycache__" not in p.relative_to(root).parts and p.suffix != ".pyc":
             result[p.relative_to(root).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return result
 
