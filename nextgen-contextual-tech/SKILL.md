@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use when building, auditing or improving games and applications for next-gen or AAA quality, selecting suitable technologies, resolving frame stalls, modernizing engines and reusable systems, or discovering innovations. Do not trigger for unrelated small edits.
 metadata:
-  version: "2.0.0-rc.5"
+  version: "2.0.0-rc.6"
 ---
 # NextGen Contextual Tech
 
@@ -43,7 +43,7 @@ Resolve script paths relative to this skill directory and pass explicit project 
 - Use assets/technology-registry.json as a seed for prerequisites and alternatives, never as an exhaustive list. Extend it only with sourced, version-specific evidence; do not mark a technology supported without verification.
 - Run scripts/validate_skill.py after editing this skill; use the official Agent Skills reference validator when available.
 
-- For quality upgrades read [AAA audit](references/aaa-audit.md) and [asset pipeline](references/asset-pipeline.md).
+- For quality upgrades read [AAA audit](references/aaa-audit.md) and [asset pipeline](references/asset-pipeline.md). Define [quality contracts](references/quality-contract.md) before optimizations that may reduce content; use scripts/evaluate_quality.py for measured counts, stable content IDs and optional matched PNG differences. Coordinate with LevelDesignMaster when installed. Neither pixel nor content count gates establish commercial quality; review actual traversal, placement, gameplay, accessibility and temporal behavior.
 - For authorized local sibling projects use scripts/scan_projects.py with explicit project roots; do not infer runtime support or copy code solely from matches.
 
 - Read [advanced discovery](references/advanced-discovery.md) to broaden investigations beyond rendering.
