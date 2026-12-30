@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use when building, auditing or improving games and applications for next-gen or AAA quality, selecting suitable technologies, resolving frame stalls, modernizing engines and reusable systems, or discovering innovations. Do not trigger for unrelated small edits.
 metadata:
-  version: "2.0.0-rc.1"
+  version: "2.0.0-rc.2"
 ---
 # NextGen Contextual Tech
 
@@ -52,7 +52,7 @@ Resolve script paths relative to this skill directory and pass explicit project 
 
 - Apply [regression guardian](references/regression.md) and run scripts/validate_registry.py after registry changes. External prerequisite identifiers require separate capability verification.
 
-- Use scripts/recommend.py with explicitly verified capabilities and blocked prerequisites to shortlist registry entries. Candidates are not approval or runtime evidence; continue discovery beyond the registry.
+- Use scripts/recommend.py with one or more matching project profiles, verified capabilities and explicitly blocked prerequisites. Read [expanded registry](references/expanded-registry.md) to interpret the shortlist, internal dependency order and unresolved checks. Candidates are not approval or runtime evidence; continue discovery beyond the registry.
 
 - Use scripts/report.py PROJECT_ROOT to generate a baseline report matching the audit schema. Enrich it with verified runtime evidence and contextual recommendations; never treat static leads as confirmed implementation.
 
