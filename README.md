@@ -64,6 +64,17 @@ node --test tests/test_frame_recorder.mjs
 ```
 See [runtime instrumentation](nextgen-contextual-tech/references/runtime-instrumentation.md) for the measurement contract; the scripts cannot authenticate real runtime provenance. They do not automatically launch or instrument native games.
 
+### Native Godot and multi-scenario gates
+
+The Godot 4.x opt-in interval recorder is in `nextgen-contextual-tech/assets/runtime/godot/`. It requires an explicit existing-loop integration and measures callback intervals, not GPU work. Its native headless smoke test skips if Godot 4.x is not installed. Unity and Unreal collection guidance uses version-appropriate profiler exports; those engines are not tested by this release.
+
+Copy `nextgen-contextual-tech/assets/runtime/runtime-matrix.example.json` into a measurement directory, specify required scene/device configurations and project-specific budgets, and list the normalized capture files. Empty capture lists deliberately remain insufficient. Each case must meet its own absolute p95/p99 gates and repeated-trial minimums; no average across cases can hide a regression.
+```bash
+python nextgen-contextual-tech/scripts/evaluate_matrix.py measurements/matrix.json
+python -m unittest discover -s tests -p test_godot_recorder.py -v
+```
+See [native runtime collection](nextgen-contextual-tech/references/native-runtime.md) and [scenario coverage](nextgen-contextual-tech/references/scenario-matrix.md). The numerical tool cannot authenticate provenance, certify full scenario coverage or complete manual gameplay/visual checks.
+
 ## Updates
 
 Use reviewed old and new repository snapshots. Paths OLD/NEW/INSTALLED refer to the **skill directories**, not repository roots. Stop all concurrent writers, review conflicts and deletions before promotion.
