@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NextGen runtime capture v1",
+  "type": "object",
+  "required": [
+    "version",
+    "capture_id",
+    "source",
+    "revision",
+    "origin",
+    "config",
+    "warmup_frames",
+    "invalidated_intervals",
+    "frames"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "capture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "enum": [
+        "runtime",
+        "synthetic",
+        "unknown"
+      ]
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "scene",
+        "hardware",
+        "resolution",
+        "settings",
+        "build_mode",
+        "camera_path",
+        "seed",
+        "clock",
+        "measurement_scope"
+      ],
+      "properties": {
+        "scene": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardware": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "camera_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clock": {
+          "type": "string",
+          "minLength": 1
+        },
+        "measurement_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "settings": {
+          "type": "object"
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        }
+      }
+    },
+    "warmup_frames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invalidated_intervals": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "normalization": {
+      "type": "object",
+      "required": [
+        "columns",
+        "scales"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "frame_ms",
+              "cpu_ms",
+              "gpu_ms",
+              "memory_mib",
+              "draw_calls",
+              "triangles",
+              "active_entities",
+              "load_ms"
+            ]
+          }
+        },
+        "scales": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "frame_ms",
+              "cpu_ms",
+              "gpu_ms",
+              "memory_mib",
+              "draw_calls",
+              "triangles",
+              "active_entities",
+              "load_ms"
+            ]
+          },
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000000000000.0
+          }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000000,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame_ms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "frame_ms": {
+            "type": "number",
+            "maximum": 1000000000000.0,
+            "exclusiveMinimum": 0
+          },
+          "cpu_ms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "gpu_ms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_mib": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "draw_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "triangles": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "active_entities": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load_ms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000.0,
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
