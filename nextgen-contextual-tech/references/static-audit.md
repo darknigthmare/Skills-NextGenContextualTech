@@ -1,5 +1,5 @@
 # Static audit and contextual report
-Use the lexical scanner as an investigation accelerator, not a feature detector. It searches 85 canonical registry identifiers through curated generic symbol/API/name patterns plus six legacy categories. Patterns are not version-specific support checks; a match in a declaration, comment, test, disabled flag or configuration is not runtime activation. Conversely a custom implementation may not use any of these names. Inspect real code paths and runtime before assigning stronger statuses.
+Use the lexical scanner as an investigation accelerator, not a feature detector. It searches 205 canonical registry identifiers through curated generic symbol/API/name patterns plus six legacy categories. Patterns are not version-specific support checks; a match in a declaration, comment, test, disabled flag or configuration is not runtime activation. Conversely a custom implementation may not use any of these names. Inspect real code paths and runtime before assigning stronger statuses.
 
 Run the scanner or combined report from the reviewed skill directory:
 ```bash
@@ -15,6 +15,8 @@ Interpret coverage and statuses:
 - not_detected: no match for that rule within the selected readable scope; not evidence that the feature is missing.
 - unknown: rule not available or the scan was incomplete and gave no match. Review coverage.limit and coverage.skipped before drawing conclusions.
 
-The combined report keeps the full audit, even when profiles narrow the recommendation shortlist. A recommendation's audit_status and status describe different things: static evidence and explicitly declared capability requirements. Never pass --capability based solely on a lexical match or dependency declaration. If requirements are unknown, the status remains investigate. If blocked requirements occur anywhere in the dependency chain, the status remains blocked even when a symbol exists.
+The full combined report keeps the full audit, even when profiles narrow the recommendation shortlist. A recommendation's audit_status and status describe different things: static evidence and explicitly declared capability requirements. Never pass --capability based solely on a lexical match or dependency declaration. If requirements are unknown, the status remains investigate. If blocked requirements occur anywhere in the dependency chain, the status remains blocked even when a symbol exists.
 
 For cross-project reuse, scan_projects reports shared_static_leads for distinct supplied roots. It does not compare implementation bodies, Git history, licenses or interfaces. Treat overlap as a lead to inspect, then follow the reuse protocol and test a shared interface. No project files are copied or modified by these tools. Reports can reveal relative source paths and project locations: review before sharing externally.
+
+For profile inference, compact reports and skill coordination, read [context routing](context-routing.md). For exact duplicate grouping and revision evidence use the [reuse index](reuse-index.md).

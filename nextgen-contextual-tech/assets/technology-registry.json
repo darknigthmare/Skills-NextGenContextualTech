@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "id": "temporal-upscaling",
@@ -13,7 +13,7 @@
         "spatial-upscaling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
       "use_when": "GPU-bound scenes with temporal history",
       "validation": "Inspect ghosting, disocclusion, stability and frame time"
     },
@@ -28,7 +28,7 @@
         "cpu-culling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html",
       "use_when": "Scenes with many visibility tests or CPU submission pressure",
       "validation": "Compare visible object lists including fast camera movement and GPU timing"
     },
@@ -43,7 +43,7 @@
         "scene-loading"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine",
       "use_when": "Large levels exceeding continuous residency budgets",
       "validation": "Measure traversal stalls, memory bounds and persistence"
     },
@@ -58,7 +58,7 @@
         "snapshot-interpolation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://github.com/pond3r/ggpo",
       "use_when": "Latency-sensitive deterministic multiplayer",
       "validation": "Test prediction correction, state hashes and replay under packet loss"
     },
@@ -73,7 +73,7 @@
         "mip-streaming"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
       "use_when": "Large texture sets with sparse visible working sets",
       "validation": "Measure cache misses, texture pop-in and memory"
     },
@@ -87,7 +87,7 @@
         "local-zones"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/dependencies.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/physics/large_world_coordinates.html",
       "use_when": "World distances where numerical precision degrades",
       "validation": "Test transforms, network coordinates and transitions"
     },
@@ -101,7 +101,7 @@
         "indexed-drawing"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "High geometry submission costs on supported hardware",
       "validation": "Compare geometry throughput and conventional path"
     },
@@ -115,7 +115,7 @@
         "dynamic-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "GPU shading bottleneck with appropriate spatial quality regions",
       "validation": "Inspect boundaries, motion and readability"
     },
@@ -129,7 +129,7 @@
         "forward-lighting"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://research.chalmers.se/en/publication/161725",
       "use_when": "Many lights affecting simultaneous objects",
       "validation": "Check cluster overflow, transparency and GPU timing"
     },
@@ -144,7 +144,7 @@
         "raster-lighting"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine",
       "use_when": "Optional high-quality lighting or reference/offline renders",
       "validation": "Measure temporal convergence, noise and hardware cost"
     },
@@ -158,7 +158,7 @@
         "cpu-particles"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/particles/process_material_properties.html",
       "use_when": "Large visual particle workloads",
       "validation": "Compare simulation and rendering budgets, preserve gameplay collisions separately"
     },
@@ -173,7 +173,7 @@
         "blend-trees"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/community/learning/tutorials/npax/unreal-engine-debuter-avec-la-correspondance-des-mouvements",
       "use_when": "Characters requiring varied fluid locomotion",
       "validation": "Inspect transitions, data coverage and foot sliding"
     },
@@ -188,7 +188,7 @@
         "static-textures"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/texture-streaming-in-unreal-engine",
       "use_when": "Texture working sets beyond residency budget",
       "validation": "Measure mip transitions, transfer stalls and memory"
     },
@@ -203,7 +203,7 @@
         "bounded-agent-count"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf#page=3",
       "use_when": "Scenes with many active agents",
       "validation": "Test peak population, avoidance, update cost and transitions"
     },
@@ -217,7 +217,7 @@
         "stereo-panning"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
       "use_when": "Games with location-dependent sound cues",
       "validation": "Test directionality, mixing and accessibility alternatives"
     },
@@ -231,7 +231,7 @@
         "fixed-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/xr/openxr_settings.html",
       "use_when": "Supported XR devices with constrained stereo render budgets",
       "validation": "Test comfort, clarity and actual device support"
     },
@@ -246,7 +246,7 @@
         "distance-streaming"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine",
       "use_when": "Fast traversal with identifiable likely destinations",
       "validation": "Test cancellation, unexpected turns and frame stalls"
     },
@@ -261,7 +261,7 @@
         "bounded-replication"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replication-graph-in-unreal-engine",
       "use_when": "Network simulations with many distributed entities",
       "validation": "Test relevant entities, bandwidth and authority"
     },
@@ -275,7 +275,7 @@
         "individual-sprites"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.monogame.net/articles/tutorials/building_2d_games/06_working_with_textures/",
       "use_when": "2D scenes with repeated compatible materials",
       "validation": "Measure draw calls, order and transparency"
     },
@@ -289,7 +289,7 @@
         "loading-screen-warmup"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "Runtime stalls caused by pipeline compilation",
       "validation": "Compare cold-start and traversal stalls and disk budget"
     },
@@ -304,7 +304,7 @@
         "fixed-resolution"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine",
       "use_when": "GPU-limited workload that varies over time",
       "validation": "Measure hysteresis, visual quality and frame pacing"
     },
@@ -319,7 +319,7 @@
         "state-recording"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/advanced-discovery.md; references/discovery-matrix.md",
+      "source": "https://github.com/xpTURN/Klotho/blob/main/Docs/Replay.md",
       "use_when": "Replays or debugging where state reproducibility matters",
       "validation": "Verify state hashes and playback across supported versions"
     },
@@ -334,7 +334,7 @@
         "distance-culling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine",
       "use_when": "Scenes with many objects outside view",
       "validation": "Compare visible lists and CPU/GPU frame time across camera paths"
     },
@@ -349,7 +349,7 @@
         "frustum-culling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine",
       "use_when": "Dense urban or interior levels",
       "validation": "Test fast camera changes and false-negative visibility"
     },
@@ -364,7 +364,7 @@
         "double-sided-rendering"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.vulkan.org/spec/latest/chapters/primsrast.html",
       "use_when": "Opaque closed meshes",
       "validation": "Verify mirrored transforms and intentionally two-sided materials"
     },
@@ -379,7 +379,7 @@
         "mesh-merging"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md; https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html",
       "use_when": "Repeated props vegetation and crowds",
       "validation": "Measure draw calls and culling granularity"
     },
@@ -394,7 +394,7 @@
         "distance-lod"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md; https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine",
       "use_when": "Large scenes with extensive distant geometry",
       "validation": "Test silhouette transitions and proxy memory"
     },
@@ -409,7 +409,7 @@
         "distance-lod"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine",
       "use_when": "Distant vegetation or repeated props",
       "validation": "Inspect angle transitions and lighting mismatch"
     },
@@ -424,7 +424,7 @@
         "instanced-rendering"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html",
       "use_when": "Draw-call-bound scenes",
       "validation": "Compare CPU submission and GPU synchronization cost"
     },
@@ -439,7 +439,7 @@
         "hierarchical-lod"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
       "use_when": "Dense meshes on capable systems",
       "validation": "Measure memory residency and compatibility across materials"
     },
@@ -454,7 +454,7 @@
         "baked-lightmaps"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
       "use_when": "Scenes needing indirect light with bounded cost",
       "validation": "Check leakage and changing light response"
     },
@@ -469,7 +469,7 @@
         "probe-global-illumination"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
       "use_when": "Dynamic lighting or environments",
       "validation": "Compare temporal stability and GPU frame time"
     },
@@ -484,7 +484,7 @@
         "reflection-probes"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
       "use_when": "Visible glossy surfaces",
       "validation": "Inspect offscreen gaps and roughness artifacts"
     },
@@ -499,7 +499,7 @@
         "height-fog"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html",
       "use_when": "Atmospheric beams and fog",
       "validation": "Check sampling noise and fill-rate"
     },
@@ -514,7 +514,7 @@
         "cascaded-shadow-maps"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
       "use_when": "Detailed shadows in dense scenes",
       "validation": "Measure cache invalidation and moving casters"
     },
@@ -529,7 +529,7 @@
         "chunked-terrain"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
       "use_when": "Large continuous terrains",
       "validation": "Test seams and memory during travel"
     },
@@ -544,7 +544,7 @@
         "staged-loading"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html",
       "use_when": "Loading stalls during traversal",
       "validation": "Measure blocking waits and cancellation"
     },
@@ -560,7 +560,7 @@
         "authored-world-state"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
       "use_when": "Procedural worlds with revisitable locations",
       "validation": "Verify deterministic regeneration and changed-state save roundtrip"
     },
@@ -575,7 +575,7 @@
         "skybox"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
       "use_when": "Planetary or outdoor environments",
       "validation": "Test horizon color continuity and altitude transitions"
     },
@@ -590,7 +590,7 @@
         "authored-weather"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://carla.readthedocs.io/en/latest/python_api/",
       "use_when": "Outdoor worlds affected by weather",
       "validation": "Verify transitions and persistent localized state"
     },
@@ -605,7 +605,7 @@
         "analytic-waves"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://github.com/gasgiant/FFT-Ocean",
       "use_when": "Large ocean surfaces",
       "validation": "Test continuity, spectral artifacts and GPU cost"
     },
@@ -620,7 +620,7 @@
         "flow-maps"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/niagara-fluids-reference-in-unreal-engine",
       "use_when": "Localized water interaction",
       "validation": "Test stability and conservation under bounded inputs"
     },
@@ -635,7 +635,7 @@
         "static-vegetation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine",
       "use_when": "Large foliage populations",
       "validation": "Test wind bounds, cell culling and draw counts"
     },
@@ -650,7 +650,7 @@
         "linear-search"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://box2d.org/documentation/md_collision.html",
       "use_when": "Numerous entity queries",
       "validation": "Measure query cost and missed overlaps"
     },
@@ -665,7 +665,7 @@
         "ordinary-allocation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html",
       "use_when": "Frequent short-lived entities",
       "validation": "Check stale state, memory cap and allocation spikes"
     },
@@ -680,7 +680,7 @@
         "object-oriented-update"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/Packages/com.unity.entities@1.0/manual/index.html",
       "use_when": "Large repeated entity updates",
       "validation": "Profile representative workload and serialization compatibility"
     },
@@ -695,7 +695,7 @@
         "serial-update"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/JobSystem.html",
       "use_when": "Independent expensive CPU tasks",
       "validation": "Measure main-thread savings and races"
     },
@@ -710,7 +710,7 @@
         "fixed-update-budget"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-mass-gameplay-in-unreal-engine",
       "use_when": "Large persistent populations beyond camera range",
       "validation": "Check continuity on activation and bounded tick costs"
     },
@@ -725,7 +725,7 @@
         "substeps"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://box2d.org/documentation/md_simulation.html",
       "use_when": "Fast moving objects or thin obstacles",
       "validation": "Test tunneling and timestep stability"
     },
@@ -740,7 +740,7 @@
         "iterative-constraints"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://matthias-research.github.io/pages/publications/XPBD.pdf",
       "use_when": "Compliant deformable or constraint systems",
       "validation": "Test timestep and iteration sensitivity"
     },
@@ -756,7 +756,7 @@
         "authored-damage-states"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/destruction-overview",
       "use_when": "Destructible environments that persist",
       "validation": "Test physics budgets and reload consistency"
     },
@@ -771,7 +771,7 @@
         "state-machines"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://www.gameaipro.com/GameAIPro3/GameAIPro3_Chapter13_Choosing_Effective_Utility-Based_Considerations.pdf#page=1",
       "use_when": "Agents with competing contextual goals",
       "validation": "Inspect scoring and decision oscillation"
     },
@@ -787,7 +787,7 @@
         "behavior-trees"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://github.com/crashkonijn/GOAP",
       "use_when": "Agents with composable actions",
       "validation": "Test unreachable goals and bounded planning cost"
     },
@@ -802,7 +802,7 @@
         "local-pathfinding"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://cdn.aaai.org/ojs/12397/12397-52-15925-1-2-20201228.pdf#page=1",
       "use_when": "Large worlds and long routes",
       "validation": "Measure path latency and route validity"
     },
@@ -817,7 +817,7 @@
         "periodic-rebuild"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AI.NavMeshBuilder.UpdateNavMeshDataAsync.html",
       "use_when": "Levels changed by construction or destruction",
       "validation": "Test stale paths and rebuild stalls"
     },
@@ -832,7 +832,7 @@
         "authored-animations"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-in-unreal-engine",
       "use_when": "Foot placement or object interactions",
       "validation": "Inspect reach limits and foot sliding"
     },
@@ -847,7 +847,7 @@
         "authored-variants"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/motion-warping-in-unreal-engine",
       "use_when": "Contextual movement and traversal",
       "validation": "Check endpoint accuracy and pose continuity"
     },
@@ -862,7 +862,7 @@
         "uncompressed-clips"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://github.com/nfrechette/acl",
       "use_when": "Large animation libraries",
       "validation": "Measure pose error and decode time"
     },
@@ -877,7 +877,7 @@
         "dedicated-animations"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine",
       "use_when": "Multiple original character rigs",
       "validation": "Inspect joint limits and silhouette correctness"
     },
@@ -892,7 +892,7 @@
         "individual-textures"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/U2D.SpriteAtlas.html",
       "use_when": "Many sprites sharing textures",
       "validation": "Test bleeding, padding and draw calls"
     },
@@ -907,7 +907,7 @@
         "complete-tilemap"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://doc.mapeditor.org/en/stable/reference/tmx-map-format/",
       "use_when": "Large 2D worlds",
       "validation": "Check seams and loaded chunk budget"
     },
@@ -922,7 +922,7 @@
         "filtered-rendering"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.2d.pixel-perfect.html",
       "use_when": "Pixel-art presentation",
       "validation": "Inspect subpixel jitter and integer scaling"
     },
@@ -937,7 +937,7 @@
         "distance-attenuation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
       "use_when": "Occluded sources in interiors",
       "validation": "Check intelligibility and CPU cost"
     },
@@ -952,7 +952,7 @@
         "bounded-active-sources"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-priority.html",
       "use_when": "Crowded soundscapes",
       "validation": "Test voice reactivation and phase continuity"
     },
@@ -967,7 +967,7 @@
         "spatial-audio"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
       "use_when": "Headphone or XR spatial cues",
       "validation": "Test localization and user preference overrides"
     },
@@ -982,7 +982,7 @@
         "snapshot-interpolation"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
       "use_when": "Latency-sensitive network gameplay",
       "validation": "Simulate jitter and inspect corrections"
     },
@@ -997,7 +997,7 @@
         "server-only-state"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html",
       "use_when": "Predicted authoritative state correction",
       "validation": "Test state convergence under packet loss"
     },
@@ -1012,7 +1012,7 @@
         "direct-replication"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://www.gabrielgambetta.com/entity-interpolation.html",
       "use_when": "Remote entity movement",
       "validation": "Test jitter, buffering and latency"
     },
@@ -1027,7 +1027,7 @@
         "webgl2-backend"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API",
       "use_when": "Browser projects needing supported modern GPU APIs",
       "validation": "Feature detect, test device loss and fallback"
     },
@@ -1042,7 +1042,7 @@
         "main-thread-canvas"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md; https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas",
       "use_when": "Canvas work blocking UI",
       "validation": "Measure responsiveness and worker transfer costs"
     },
@@ -1057,7 +1057,7 @@
         "main-thread-tasks"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API",
       "use_when": "Long independent browser tasks",
       "validation": "Test cancellation and transfer overhead"
     },
@@ -1072,7 +1072,7 @@
         "javascript-compute"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Loading_and_running",
       "use_when": "Measured hot compute paths in browser",
       "validation": "Measure crossing overhead and download cost"
     },
@@ -1087,7 +1087,7 @@
         "uncompressed-textures"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "Texture-heavy assets",
       "validation": "Inspect visual error, decode and VRAM"
     },
@@ -1102,7 +1102,7 @@
         "uncompressed-geometry"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Large geometry transfers",
       "validation": "Verify geometric error and decode latency"
     },
@@ -1117,7 +1117,7 @@
         "versioned-files"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.bazel.build/versions/main/remote-caching.html",
       "use_when": "Repeated large asset imports or transfers",
       "validation": "Test stale keys and reproducible builds"
     },
@@ -1132,7 +1132,7 @@
         "full-variant-set"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/shader-variant-stripping.html",
       "use_when": "Long shader compilation or large builds",
       "validation": "Test every required material permutation"
     },
@@ -1148,7 +1148,7 @@
         "local-map-segments"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md; https://www.ogc.org/standards/3DTiles/",
+      "source": "https://docs.ogc.org/cs/22-025r4/22-025r4.pdf",
       "use_when": "Large real-world spatial datasets",
       "validation": "Validate tile bounds, precision and source attribution"
     },
@@ -1163,7 +1163,7 @@
         "local-coordinates"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://proj.org/en/stable/operations/conversions/cart.html",
       "use_when": "Real-world maps or planetary geodesy",
       "validation": "Compare known control points and roundtrip error"
     },
@@ -1178,7 +1178,7 @@
         "local-elevation-grid"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://cesium.com/learn/cesiumjs/ref-doc/CesiumTerrainProvider.html",
       "use_when": "Region-scale elevation models",
       "validation": "Test seams and height datum consistency"
     },
@@ -1193,7 +1193,7 @@
         "paginated-lists"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://reactnative.dev/docs/virtualizedlist",
       "use_when": "Long inventories or large application lists",
       "validation": "Test focus navigation and scroll performance"
     },
@@ -1208,7 +1208,7 @@
         "fixed-bindings"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.10/manual/ActionBindings.html",
       "use_when": "Complex controls or accessibility needs",
       "validation": "Verify alternate devices and conflict resolution"
     },
@@ -1223,7 +1223,7 @@
         "static-ui"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
       "use_when": "Motion-heavy interfaces",
       "validation": "Verify settings and removal of nonessential motion"
     },
@@ -1238,7 +1238,7 @@
         "online-only"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API",
       "use_when": "Apps with unreliable connectivity",
       "validation": "Test reconnect and duplicate-write handling"
     },
@@ -1253,7 +1253,7 @@
         "manual-profiling"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://developer.android.com/games/sdk/frame-pacing",
       "use_when": "Inconsistent frame delivery",
       "validation": "Record percentiles and distinguish CPU/GPU stalls"
     },
@@ -1268,9 +1268,1804 @@
         "manual-visual-review"
       ],
       "maturity": "verify-per-engine",
-      "source": "references/catalog.md; references/expanded-registry.md",
+      "source": "https://playwright.dev/docs/test-snapshots",
       "use_when": "Repeatable graphics and UI changes",
       "validation": "Calibrate tolerance and inspect intentional differences"
+    },
+    {
+      "id": "meshlets",
+      "domain": "assets",
+      "prerequisites": [
+        "mesh-data-pipeline",
+        "object-bounds"
+      ],
+      "alternatives": [
+        "indexed-drawing"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Large meshes need compact, individually cullable clusters",
+      "validation": "Measure cluster occupancy, false culls, index cost and silhouette stability"
+    },
+    {
+      "id": "vertex-remapping",
+      "domain": "assets",
+      "prerequisites": [
+        "vertex-format"
+      ],
+      "alternatives": [
+        "original-index-buffer"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Equivalent imported vertices inflate geometry",
+      "validation": "Check skin weights, seams and split normals survive remapping"
+    },
+    {
+      "id": "vertex-cache-reordering",
+      "domain": "assets",
+      "prerequisites": [
+        "indexed-drawing"
+      ],
+      "alternatives": [
+        "original-index-order"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Repeated vertex shader work dominates indexed meshes",
+      "validation": "Measure post-transform reuse and vertex invocations on target GPUs"
+    },
+    {
+      "id": "overdraw-reordering",
+      "domain": "assets",
+      "prerequisites": [
+        "opaque-geometry",
+        "depth-test"
+      ],
+      "alternatives": [
+        "source-draw-order"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Opaque faces frequently hide one another",
+      "validation": "Compare fragment invocations, vertex locality and alpha exclusion"
+    },
+    {
+      "id": "vertex-fetch-reordering",
+      "domain": "assets",
+      "prerequisites": [
+        "indexed-drawing"
+      ],
+      "alternatives": [
+        "original-vertex-order"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Large vertex buffers saturate memory bandwidth",
+      "validation": "Measure bytes fetched and verify each remapped vertex stream"
+    },
+    {
+      "id": "vertex-quantization",
+      "domain": "assets",
+      "prerequisites": [
+        "vertex-format",
+        "error-budget"
+      ],
+      "alternatives": [
+        "full-precision-vertices"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Geometry downloads or vertex bandwidth exceed budget",
+      "validation": "Check normal and position error, UV seams and shared tile boundaries"
+    },
+    {
+      "id": "degenerate-triangle-filtering",
+      "domain": "assets",
+      "prerequisites": [
+        "indexed-drawing"
+      ],
+      "alternatives": [
+        "authoring-cleanup"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Imported or quantized triangles collapse to zero area",
+      "validation": "Compare primitive count, winding, morph extremes and picking IDs"
+    },
+    {
+      "id": "shadow-index-buffer",
+      "domain": "assets",
+      "prerequisites": [
+        "depth-only-pass"
+      ],
+      "alternatives": [
+        "full-index-buffer"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/zeux/meshoptimizer",
+      "use_when": "Split UVs duplicate vertices in depth-only passes",
+      "validation": "Compare silhouette, skinned depth and alpha-cutout behavior"
+    },
+    {
+      "id": "mesh-distance-lod",
+      "domain": "rendering",
+      "prerequisites": [
+        "lod-meshes",
+        "camera-projection"
+      ],
+      "alternatives": [
+        "full-detail-geometry"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html",
+      "use_when": "Individual distant meshes dominate triangle throughput",
+      "validation": "Inspect screen-space transition error at multiple resolutions and fields of view"
+    },
+    {
+      "id": "terrain-tessellation",
+      "domain": "rendering",
+      "prerequisites": [
+        "tessellation-api",
+        "heightfield-data"
+      ],
+      "alternatives": [
+        "terrain-clipmaps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Camera can approach terrain closer than the base mesh supports",
+      "validation": "Inspect edge factors and cracks across neighboring patches"
+    },
+    {
+      "id": "descriptor-indexing",
+      "domain": "rendering",
+      "prerequisites": [
+        "descriptor-indexing-api",
+        "resource-lifetime"
+      ],
+      "alternatives": [
+        "per-material-bindings"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Large material sets incur frequent descriptor binding",
+      "validation": "Time draw submission and test resource eviction with pending commands"
+    },
+    {
+      "id": "asynchronous-compute",
+      "domain": "rendering",
+      "prerequisites": [
+        "compute-support",
+        "queue-synchronization"
+      ],
+      "alternatives": [
+        "single-queue-compute"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Independent compute can overlap raster work",
+      "validation": "Inspect queue timelines, barriers and total frame latency"
+    },
+    {
+      "id": "tile-local-subpasses",
+      "domain": "rendering",
+      "prerequisites": [
+        "input-attachments",
+        "render-pass-api"
+      ],
+      "alternatives": [
+        "separate-passes"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Mobile bandwidth is dominated by intermediate buffers",
+      "validation": "Compare tile stores, resolves and attachment lifetime"
+    },
+    {
+      "id": "shader-specialization",
+      "domain": "rendering",
+      "prerequisites": [
+        "specialization-constants"
+      ],
+      "alternatives": [
+        "runtime-branching"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Shader branches depend on constant device settings",
+      "validation": "Check pipeline count, warm-up and shader output per permutation"
+    },
+    {
+      "id": "half-precision-shading",
+      "domain": "rendering",
+      "prerequisites": [
+        "fp16-arithmetic",
+        "error-budget"
+      ],
+      "alternatives": [
+        "fp32-arithmetic"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Shader arithmetic is expensive and value ranges are bounded",
+      "validation": "Profile target hardware and inspect highlights, gradients and overflow"
+    },
+    {
+      "id": "gpu-timeline-semaphores",
+      "domain": "rendering",
+      "prerequisites": [
+        "timeline-semaphore-api"
+      ],
+      "alternatives": [
+        "binary-semaphores"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Producer and consumer queues exchange many ordered batches",
+      "validation": "Trace wait values, stalled queues and swapchain recovery"
+    },
+    {
+      "id": "gpu-memory-budgeting",
+      "domain": "rendering",
+      "prerequisites": [
+        "heap-budget-query",
+        "residency-policy"
+      ],
+      "alternatives": [
+        "fixed-allocation-cap"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
+      "use_when": "Resource limits vary during long streaming sessions",
+      "validation": "Measure headroom, pressure response and eviction thrashing"
+    },
+    {
+      "id": "depth-peeling",
+      "domain": "rendering",
+      "prerequisites": [
+        "depth",
+        "transparent-layers"
+      ],
+      "alternatives": [
+        "sorted-transparency"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/api/oit_depth_peeling/README.html",
+      "use_when": "Intersecting translucent surfaces sort incorrectly",
+      "validation": "Compare layered reference, maximum passes and GPU cost"
+    },
+    {
+      "id": "per-pixel-linked-lists",
+      "domain": "rendering",
+      "prerequisites": [
+        "storage-atomics",
+        "fragment-storage"
+      ],
+      "alternatives": [
+        "depth-peeling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/api/oit_linked_lists/README.html",
+      "use_when": "Overlapping particles or glass require order-independent compositing",
+      "validation": "Stress fragment pool overflow, ordering and bandwidth"
+    },
+    {
+      "id": "sparse-textures",
+      "domain": "rendering",
+      "prerequisites": [
+        "sparse-residency-api",
+        "page-cache"
+      ],
+      "alternatives": [
+        "texture-streaming"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.vulkan.org/samples/latest/samples/extensions/sparse_image/README.html",
+      "use_when": "Only small regions of vast textures are sampled",
+      "validation": "Check unbound pages, fallback mips, residency transitions and memory"
+    },
+    {
+      "id": "restir-direct",
+      "domain": "rendering",
+      "prerequisites": [
+        "light-data",
+        "reservoir-history",
+        "visibility-query"
+      ],
+      "alternatives": [
+        "clustered-shading"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/NVIDIA-RTX/RTXDI/blob/main/Doc/Integration.md",
+      "use_when": "Sampling many changing lights dominates direct illumination",
+      "validation": "Compare variance, bias, disocclusion and moving-light latency"
+    },
+    {
+      "id": "restir-indirect",
+      "domain": "rendering",
+      "prerequisites": [
+        "indirect-sampling",
+        "reservoir-history",
+        "visibility-query"
+      ],
+      "alternatives": [
+        "probe-global-illumination"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/NVIDIA-RTX/RTXDI/blob/main/Doc/RestirGI.md",
+      "use_when": "Low-sample indirect lighting is noisy on moving scenes",
+      "validation": "Measure ghost trails, energy drift and temporal stability against reference"
+    },
+    {
+      "id": "ddgi",
+      "domain": "rendering",
+      "prerequisites": [
+        "probe-global-illumination",
+        "ray-query-backend"
+      ],
+      "alternatives": [
+        "baked-lightmaps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
+      "use_when": "Probe lighting must respond to geometry or lighting changes",
+      "validation": "Inspect wall leaks, update latency and irradiance under moving occluders"
+    },
+    {
+      "id": "probe-relocation",
+      "domain": "rendering",
+      "prerequisites": [
+        "ddgi",
+        "probe-clearance"
+      ],
+      "alternatives": [
+        "manual-probe-placement"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
+      "use_when": "Regular probe grids place samples inside solids",
+      "validation": "Inspect probe displacements, dark zones and thin-wall leaks"
+    },
+    {
+      "id": "probe-classification",
+      "domain": "rendering",
+      "prerequisites": [
+        "ddgi",
+        "probe-activity-mask"
+      ],
+      "alternatives": [
+        "all-probes-active"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
+      "use_when": "Inactive irradiance probes consume tracing time",
+      "validation": "Track skipped probes and reactivation latency after geometry changes"
+    },
+    {
+      "id": "radiance-cascades",
+      "domain": "rendering",
+      "prerequisites": [
+        "radiance-intervals",
+        "visibility-sampling"
+      ],
+      "alternatives": [
+        "baked-lightmaps"
+      ],
+      "maturity": "experimental",
+      "source": "https://github.com/Raikiri/RadianceCascadesPaper/blob/main/README.md",
+      "use_when": "Experimental multi-range light transport fits the scene representation",
+      "validation": "Compare cascade seams, angular aliasing and bandwidth to a controlled reference"
+    },
+    {
+      "id": "screen-space-ambient-occlusion",
+      "domain": "rendering",
+      "prerequisites": [
+        "depth",
+        "normals"
+      ],
+      "alternatives": [
+        "baked-occlusion"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use_when": "Small-scale contact shadows lack definition",
+      "validation": "Inspect halos, edge loss, double-darkening and GPU time"
+    },
+    {
+      "id": "screen-space-indirect-lighting",
+      "domain": "rendering",
+      "prerequisites": [
+        "depth",
+        "screen-color",
+        "normals"
+      ],
+      "alternatives": [
+        "probe-global-illumination"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use_when": "Visible nearby surfaces need local color bounce",
+      "validation": "Compare screen-edge disappearance and energy stability in motion"
+    },
+    {
+      "id": "signed-distance-field-gi",
+      "domain": "rendering",
+      "prerequisites": [
+        "distance-field-volume",
+        "light-data"
+      ],
+      "alternatives": [
+        "probe-global-illumination"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use_when": "Large dynamic lighting regions can afford distance-field updates",
+      "validation": "Inspect thin walls, moving regions, leaks and update spikes"
+    },
+    {
+      "id": "cascaded-shadow-maps",
+      "domain": "rendering",
+      "prerequisites": [
+        "shadow-backend",
+        "camera-frustum"
+      ],
+      "alternatives": [
+        "single-shadow-map"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
+      "use_when": "Directional shadow coverage spans widely varying distances",
+      "validation": "Inspect split transitions, shimmering and contact detail during travel"
+    },
+    {
+      "id": "contact-hardening-shadows",
+      "domain": "rendering",
+      "prerequisites": [
+        "shadow-backend",
+        "blocker-search"
+      ],
+      "alternatives": [
+        "fixed-radius-pcf"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
+      "use_when": "Penumbra width should vary with occluder distance",
+      "validation": "Compare near contact, distant softness and sample costs"
+    },
+    {
+      "id": "shadow-atlas",
+      "domain": "rendering",
+      "prerequisites": [
+        "shadow-backend",
+        "atlas-packing"
+      ],
+      "alternatives": [
+        "per-light-targets"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
+      "use_when": "Many local lights require a shared shadow budget",
+      "validation": "Inspect light priority, atlas churn, bleed and page resolution"
+    },
+    {
+      "id": "shadow-distance-fade",
+      "domain": "rendering",
+      "prerequisites": [
+        "shadow-backend",
+        "camera-projection"
+      ],
+      "alternatives": [
+        "fixed-shadow-distance"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
+      "use_when": "Distant local shadows are costly or switch off abruptly",
+      "validation": "Inspect both directions of travel and readable gameplay cues"
+    },
+    {
+      "id": "hdr-tonemapping",
+      "domain": "rendering",
+      "prerequisites": [
+        "linear-hdr-buffer",
+        "display-transform"
+      ],
+      "alternatives": [
+        "authored-ldr"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use_when": "Scene radiance exceeds target display range",
+      "validation": "Check exposure sweeps, clipping, skin and UI readability"
+    },
+    {
+      "id": "selective-bloom",
+      "domain": "rendering",
+      "prerequisites": [
+        "luminance-threshold",
+        "post-process-path"
+      ],
+      "alternatives": [
+        "authored-glow"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
+      "use_when": "Bright effects need a halo without washing out interfaces",
+      "validation": "Inspect threshold response and highlight readability at peak exposure"
+    },
+    {
+      "id": "material-clearcoat",
+      "domain": "rendering",
+      "prerequisites": [
+        "layered-brdf"
+      ],
+      "alternatives": [
+        "single-specular-layer"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
+      "use_when": "Painted vehicles need a distinct coating response",
+      "validation": "Inspect grazing highlights, roughness and normal-map orientation"
+    },
+    {
+      "id": "material-anisotropy",
+      "domain": "rendering",
+      "prerequisites": [
+        "tangent-basis",
+        "anisotropic-brdf"
+      ],
+      "alternatives": [
+        "isotropic-specular"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
+      "use_when": "Brushed surfaces need directional highlights",
+      "validation": "Rotate the asset and inspect tangent seams and lobe orientation"
+    },
+    {
+      "id": "material-transmission",
+      "domain": "rendering",
+      "prerequisites": [
+        "transmission-path"
+      ],
+      "alternatives": [
+        "opaque-glass-proxy"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
+      "use_when": "Transparent surfaces need energy-aware light transmission",
+      "validation": "Compare opaque borders, nested surfaces and mobile fallback"
+    },
+    {
+      "id": "material-variants",
+      "domain": "rendering",
+      "prerequisites": [
+        "variant-mapping",
+        "compatible-materials"
+      ],
+      "alternatives": [
+        "separate-models"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
+      "use_when": "Selectable paint or character options share geometry",
+      "validation": "Check each variant, unsupported clients and material lifetime"
+    },
+    {
+      "id": "material-sheen",
+      "domain": "rendering",
+      "prerequisites": [
+        "sheen-brdf"
+      ],
+      "alternatives": [
+        "authored-fabric-texture"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
+      "use_when": "Cloth and fabric require a fabric-like grazing response",
+      "validation": "Check bright edges, roughness response and target renderer fallback"
+    },
+    {
+      "id": "gerstner-waves",
+      "domain": "water",
+      "prerequisites": [
+        "wave-spectrum",
+        "vertex-displacement"
+      ],
+      "alternatives": [
+        "animated-normals"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models",
+      "use_when": "Large surfaces need controllable analytic wave crests",
+      "validation": "Check steepness, seams, silhouette and motion at multiple scales"
+    },
+    {
+      "id": "water-normal-synthesis",
+      "domain": "water",
+      "prerequisites": [
+        "wave-spectrum",
+        "texture-generation"
+      ],
+      "alternatives": [
+        "scrolling-normal-map"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models",
+      "use_when": "Small ripples need more detail than surface geometry provides",
+      "validation": "Inspect shimmering, sampling rate and distant normal stability"
+    },
+    {
+      "id": "water-caustics",
+      "domain": "water",
+      "prerequisites": [
+        "water-surface",
+        "light-data"
+      ],
+      "alternatives": [
+        "projected-caustic-texture"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-2-rendering-water-caustics",
+      "use_when": "Underwater scenery needs refracted light patterns",
+      "validation": "Check receiver depth, moving light direction and projection leakage"
+    },
+    {
+      "id": "flip-fluids",
+      "domain": "water",
+      "prerequisites": [
+        "particle-grid-transfer",
+        "stable-timestep"
+      ],
+      "alternatives": [
+        "shallow-water-simulation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.sidefx.com/docs/houdini/nodes/dop/flipsolver.html",
+      "use_when": "Hero splashes need offline liquid simulation and a bounded playback cache",
+      "validation": "Compare volume loss, splash continuity, bake duration and cache size"
+    },
+    {
+      "id": "whitewater-particles",
+      "domain": "water",
+      "prerequisites": [
+        "liquid-samples",
+        "spray-budget"
+      ],
+      "alternatives": [
+        "foam-texture"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.sidefx.com/docs/houdini/fluid/whitewater",
+      "use_when": "Breaking water needs localized spray, bubbles and foam",
+      "validation": "Check emission thresholds, shoreline continuity and particle lifetime"
+    },
+    {
+      "id": "pontoon-buoyancy",
+      "domain": "water",
+      "prerequisites": [
+        "water-height-query",
+        "physics-backend"
+      ],
+      "alternatives": [
+        "authored-bob"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/water-buoyancy-component-in-unreal-engine?lang=en-US",
+      "use_when": "Floating vehicles need stable responses to sampled waves",
+      "validation": "Test asymmetric loads, turning, rest stability and different tick rates"
+    },
+    {
+      "id": "volumetric-clouds",
+      "domain": "world",
+      "prerequisites": [
+        "cloud-density-field",
+        "volumetric-backend"
+      ],
+      "alternatives": [
+        "skybox"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
+      "use_when": "Flyable skies need cloud volume and parallax",
+      "validation": "Check near entry, horizon banding and frame cost across altitude"
+    },
+    {
+      "id": "cloud-shadow-maps",
+      "domain": "world",
+      "prerequisites": [
+        "cloud-density-field",
+        "light-data"
+      ],
+      "alternatives": [
+        "projected-cloud-mask"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
+      "use_when": "Cloud cover should affect terrain lighting over large distances",
+      "validation": "Inspect horizon drift, moving patch aliasing and shadow map updates"
+    },
+    {
+      "id": "cloud-empty-space-skipping",
+      "domain": "world",
+      "prerequisites": [
+        "volumetric-clouds",
+        "conservative-density"
+      ],
+      "alternatives": [
+        "uniform-ray-steps"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
+      "use_when": "Sparse clouds spend excessive work sampling empty regions",
+      "validation": "Compare silhouettes and coverage with skipping disabled, record sample count"
+    },
+    {
+      "id": "aerial-perspective-lut",
+      "domain": "world",
+      "prerequisites": [
+        "atmospheric-scattering",
+        "lookup-texture"
+      ],
+      "alternatives": [
+        "height-fog"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
+      "use_when": "Long sight lines need depth-dependent atmospheric attenuation",
+      "validation": "Compare horizon gradients, ground-to-orbit transitions and LUT update cost"
+    },
+    {
+      "id": "implicit-tileset-indexing",
+      "domain": "geospatial",
+      "prerequisites": [
+        "geospatial-tiles",
+        "subtree-availability"
+      ],
+      "alternatives": [
+        "explicit-tileset-tree"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.ogc.org/cs/22-025r4/22-025r4.pdf",
+      "use_when": "Tile hierarchy metadata dominates startup or patching",
+      "validation": "Compare availability bits, missing subtrees and traversal requests"
+    },
+    {
+      "id": "geometric-error-refinement",
+      "domain": "geospatial",
+      "prerequisites": [
+        "geospatial-tiles",
+        "camera-projection"
+      ],
+      "alternatives": [
+        "distance-lod"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.ogc.org/cs/22-025r4/22-025r4.pdf",
+      "use_when": "Map detail should adapt to camera, resolution and tile error",
+      "validation": "Inspect tile boundaries, pixel error and request churn during zoom"
+    },
+    {
+      "id": "tile-multiple-contents",
+      "domain": "geospatial",
+      "prerequisites": [
+        "geospatial-tiles",
+        "content-availability"
+      ],
+      "alternatives": [
+        "separate-tilesets"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.ogc.org/cs/22-025r4/22-025r4.pdf",
+      "use_when": "One geographic hierarchy serves distinct optional content layers",
+      "validation": "Disable a layer and confirm unrelated geometry and memory survive"
+    },
+    {
+      "id": "terrain-height-morphing",
+      "domain": "geospatial",
+      "prerequisites": [
+        "heightfield-data",
+        "lod-transition"
+      ],
+      "alternatives": [
+        "terrain-skirts"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
+      "use_when": "Elevation LOD boundaries create visible jumps",
+      "validation": "Measure edge displacement and cracks across zoom reversals"
+    },
+    {
+      "id": "clipmap-incremental-refill",
+      "domain": "geospatial",
+      "prerequisites": [
+        "terrain-clipmaps",
+        "texture-subregion-upload"
+      ],
+      "alternatives": [
+        "full-level-refresh"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
+      "use_when": "Camera motion invalidates small bands of an elevation cache",
+      "validation": "Test wraparound, teleports, frame spikes and bytes uploaded per move"
+    },
+    {
+      "id": "tile-terrain-autoconnection",
+      "domain": "2d",
+      "prerequisites": [
+        "tilemap-data",
+        "terrain-edge-rules"
+      ],
+      "alternatives": [
+        "authored-tiles"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html",
+      "use_when": "Editable tilemaps need consistent road or biome adjacency",
+      "validation": "Enumerate valid neighbors and inspect borders across loaded chunks"
+    },
+    {
+      "id": "tile-alternative-variants",
+      "domain": "2d",
+      "prerequisites": [
+        "tilemap-data",
+        "seeded-generation"
+      ],
+      "alternatives": [
+        "authored-tile-variants"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html",
+      "use_when": "Large repeated surfaces need visually distinct tiles",
+      "validation": "Verify deterministic revisits, collision parity and repetition frequency"
+    },
+    {
+      "id": "sprite-normal-lighting",
+      "domain": "2d",
+      "prerequisites": [
+        "sprite-assets",
+        "normal-map"
+      ],
+      "alternatives": [
+        "baked-sprite-lighting"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html",
+      "use_when": "2D characters need dynamic surface response to lights",
+      "validation": "Check normal orientation, flipped frames and atlas boundaries"
+    },
+    {
+      "id": "polygon-shadow-2d",
+      "domain": "2d",
+      "prerequisites": [
+        "occluder-polygons",
+        "light-data"
+      ],
+      "alternatives": [
+        "baked-sprite-shadows"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html",
+      "use_when": "Directional or point lights should respect 2D silhouettes",
+      "validation": "Verify winding, animated occluders, leaks and fill cost"
+    },
+    {
+      "id": "parallax-scrolling",
+      "domain": "2d",
+      "prerequisites": [
+        "camera-transform",
+        "layered-background"
+      ],
+      "alternatives": [
+        "single-background"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html",
+      "use_when": "Layered backgrounds should convey depth during camera travel",
+      "validation": "Test wrap seams, zoom changes, direction reversals and reduced motion"
+    },
+    {
+      "id": "pose-search",
+      "domain": "animation",
+      "prerequisites": [
+        "pose-database",
+        "rig-compatible"
+      ],
+      "alternatives": [
+        "animation-blend-space"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/community/learning/tutorials/npax/unreal-engine-debuter-avec-la-correspondance-des-mouvements",
+      "use_when": "Large motion databases need nearest pose selection",
+      "validation": "Measure query latency, candidate consistency and foot sliding"
+    },
+    {
+      "id": "trajectory-features",
+      "domain": "animation",
+      "prerequisites": [
+        "trajectory-prediction",
+        "movement-history"
+      ],
+      "alternatives": [
+        "velocity-blending"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Animation/PoseSearch/PoseSearchGenerateTrajectory?application_version=5.4",
+      "use_when": "Locomotion selection should anticipate turns and stops",
+      "validation": "Test abrupt reversals, start-stop responsiveness and history reset"
+    },
+    {
+      "id": "animation-budgeting",
+      "domain": "animation",
+      "prerequisites": [
+        "animation-timing",
+        "significance-policy"
+      ],
+      "alternatives": [
+        "fixed-rate-animation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-budget-allocator-in-unreal-engine",
+      "use_when": "Population spikes exhaust skeletal animation time",
+      "validation": "Check close character fidelity, distant update cadence and event delivery"
+    },
+    {
+      "id": "animation-sharing",
+      "domain": "animation",
+      "prerequisites": [
+        "rig-compatible",
+        "shared-pose-states"
+      ],
+      "alternatives": [
+        "individual-pose-evaluation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/animation-sharing-plugin-in-unreal-engine",
+      "use_when": "Many actors can reuse compatible poses",
+      "validation": "Compare independent state transitions, pose variety and CPU cost"
+    },
+    {
+      "id": "animation-blend-space",
+      "domain": "animation",
+      "prerequisites": [
+        "animation-clips",
+        "blend-parameters"
+      ],
+      "alternatives": [
+        "discrete-clips"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+      "use_when": "Movement should interpolate over speed and direction",
+      "validation": "Sweep parameter boundaries and inspect foot drift and cycles"
+    },
+    {
+      "id": "animation-state-machine",
+      "domain": "animation",
+      "prerequisites": [
+        "animation-clips",
+        "transition-policy"
+      ],
+      "alternatives": [
+        "scripted-clip-selection"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html",
+      "use_when": "Characters need interruptible, predictable animation transitions",
+      "validation": "Exercise interruptions, unreachable states and action completion events"
+    },
+    {
+      "id": "inertial-blending",
+      "domain": "animation",
+      "prerequisites": [
+        "pose-history",
+        "blend-duration"
+      ],
+      "alternatives": [
+        "crossfade"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine",
+      "use_when": "Frequent clip transitions cause pose pops or high blending cost",
+      "validation": "Inspect contact velocity and fast repeated interruptions"
+    },
+    {
+      "id": "layered-bone-blending",
+      "domain": "animation",
+      "prerequisites": [
+        "rig-compatible",
+        "bone-mask"
+      ],
+      "alternatives": [
+        "full-body-variants"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine",
+      "use_when": "Upper and lower body actions must coexist",
+      "validation": "Inspect root ownership, shoulder seams and weapon alignment"
+    },
+    {
+      "id": "skeletal-deformation-2d",
+      "domain": "animation",
+      "prerequisites": [
+        "sprite-assets",
+        "weighted-polygons"
+      ],
+      "alternatives": [
+        "frame-animation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/animation/2d_skeletons.html",
+      "use_when": "Articulated 2D cutouts require mesh deformation",
+      "validation": "Check silhouette, joint weighting, extreme poses and hurtbox timing"
+    },
+    {
+      "id": "particle-ribbon-trails",
+      "domain": "rendering",
+      "prerequisites": [
+        "gpu-particles",
+        "trail-history"
+      ],
+      "alternatives": [
+        "billboard-streaks"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/3d/particles/trails.html",
+      "use_when": "Fast-moving effects need a continuous visible path",
+      "validation": "Check trail width, teleports, lifetime cutoff and fill rate"
+    },
+    {
+      "id": "physics-substepping",
+      "domain": "physics",
+      "prerequisites": [
+        "physics-backend",
+        "fixed-step-clock"
+      ],
+      "alternatives": [
+        "smaller-global-tick"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_simulation.html",
+      "use_when": "Joint chains or high-speed contacts jitter at the chosen outer tick",
+      "validation": "Measure constraint drift, CPU time and collision timing across frame rates"
+    },
+    {
+      "id": "body-sleeping",
+      "domain": "physics",
+      "prerequisites": [
+        "physics-backend",
+        "wake-policy"
+      ],
+      "alternatives": [
+        "active-body-budget"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_simulation.html",
+      "use_when": "Many rigid bodies spend long intervals at rest",
+      "validation": "Inspect wake propagation, moving platforms and resting CPU cost"
+    },
+    {
+      "id": "dynamic-aabb-tree",
+      "domain": "physics",
+      "prerequisites": [
+        "object-bounds",
+        "query-contract"
+      ],
+      "alternatives": [
+        "spatial-partitioning"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_collision.html",
+      "use_when": "Moving objects need broad-phase range or cast queries",
+      "validation": "Compare query results with brute force and profile reinsertion cost"
+    },
+    {
+      "id": "shape-casting",
+      "domain": "physics",
+      "prerequisites": [
+        "collision-shapes",
+        "sweep-query"
+      ],
+      "alternatives": [
+        "discrete-overlap"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_collision.html",
+      "use_when": "Movement previews or camera collision need swept volumes",
+      "validation": "Test start overlaps, glancing contacts, thin walls and corners"
+    },
+    {
+      "id": "soft-body-springs",
+      "domain": "physics",
+      "prerequisites": [
+        "deformable-mesh",
+        "spring-constraints"
+      ],
+      "alternatives": [
+        "baked-deformation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.blender.org/manual/en/5.3/physics/soft_body/settings/edges.html",
+      "use_when": "Flexible surfaces need elastic edge behavior",
+      "validation": "Inspect stretch, numerical stability, damping and playback cost"
+    },
+    {
+      "id": "cloth-pinning",
+      "domain": "physics",
+      "prerequisites": [
+        "cloth-solver",
+        "pin-weights"
+      ],
+      "alternatives": [
+        "skinned-cloth"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.blender.org/manual/en/2.82/physics/cloth/settings/shape.html",
+      "use_when": "Loose clothing must stay attached to moving anchors",
+      "validation": "Check fast turns, attachment drift and blend transitions"
+    },
+    {
+      "id": "hierarchical-fracture",
+      "domain": "physics",
+      "prerequisites": [
+        "fracture-assets",
+        "strain-thresholds"
+      ],
+      "alternatives": [
+        "authored-damage-states"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/destruction-overview",
+      "use_when": "Destructible structures should break progressively",
+      "validation": "Verify partial damage, supports, collision load and staged debris"
+    },
+    {
+      "id": "destruction-fields",
+      "domain": "physics",
+      "prerequisites": [
+        "fracture-assets",
+        "field-evaluation"
+      ],
+      "alternatives": [
+        "authored-impulse"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/destruction-overview",
+      "use_when": "Local impacts should affect a controlled subset of fracture pieces",
+      "validation": "Check influence radius, inactive geometry and event determinism"
+    },
+    {
+      "id": "collision-filtering",
+      "domain": "physics",
+      "prerequisites": [
+        "collision-shapes",
+        "interaction-matrix"
+      ],
+      "alternatives": [
+        "post-contact-filtering"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_simulation.html",
+      "use_when": "Unrelated collision categories consume broad or narrow phase work",
+      "validation": "Exercise every required interaction pair and verify contacts and sensors"
+    },
+    {
+      "id": "physics-body-events",
+      "domain": "physics",
+      "prerequisites": [
+        "physics-backend",
+        "body-identities"
+      ],
+      "alternatives": [
+        "poll-transforms"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://box2d.org/documentation/md_simulation.html",
+      "use_when": "Synchronizing every dormant transform wastes frame time",
+      "validation": "Check moved and newly sleeping bodies, removals and synchronization latency"
+    },
+    {
+      "id": "behavior-trees",
+      "domain": "ai",
+      "prerequisites": [
+        "behavior-tasks",
+        "decision-budget"
+      ],
+      "alternatives": [
+        "utility-ai"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine",
+      "use_when": "Agents need interruptible behavior branches and prioritized tasks",
+      "validation": "Inspect abort paths, stuck tasks and decision time for peak populations"
+    },
+    {
+      "id": "shared-blackboard",
+      "domain": "ai",
+      "prerequisites": [
+        "knowledge-schema",
+        "update-ownership"
+      ],
+      "alternatives": [
+        "agent-local-memory"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide",
+      "use_when": "Several decision tasks need a consistent world-state view",
+      "validation": "Test key invalidation and prevent knowledge leakage across unrelated agents"
+    },
+    {
+      "id": "hierarchical-state-machines",
+      "domain": "ai",
+      "prerequisites": [
+        "state-transitions",
+        "task-lifecycle"
+      ],
+      "alternatives": [
+        "behavior-trees"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-state-tree-in-unreal-engine",
+      "use_when": "Nested behaviors share parent state entry and exit work",
+      "validation": "Trace selection, interruption and cleanup for every reachable transition"
+    },
+    {
+      "id": "environment-queries",
+      "domain": "ai",
+      "prerequisites": [
+        "world-queries",
+        "scoring-policy"
+      ],
+      "alternatives": [
+        "authored-markers"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-quick-start-in-unreal-engine",
+      "use_when": "Agents should choose positions from context and visibility",
+      "validation": "Inspect valid candidates, unreachable choices and query budgets"
+    },
+    {
+      "id": "stimulus-perception",
+      "domain": "ai",
+      "prerequisites": [
+        "sensory-events",
+        "confidence-decay"
+      ],
+      "alternatives": [
+        "scripted-awareness"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine",
+      "use_when": "AI should react to sight, sound and remembered events",
+      "validation": "Check occluders, stimulus expiry and no knowledge outside sensory range"
+    },
+    {
+      "id": "navigation-area-costs",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "area-tags"
+      ],
+      "alternatives": [
+        "uniform-path-cost"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine?lang=en-US",
+      "use_when": "Agents should avoid costly terrain when reasonable routes exist",
+      "validation": "Compare chosen paths with known costs for each agent class"
+    },
+    {
+      "id": "off-mesh-links",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "traversal-actions"
+      ],
+      "alternatives": [
+        "continuous-navmesh"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine?lang=en-US",
+      "use_when": "Traversal connects separate surfaces with context-specific moves",
+      "validation": "Test directionality, availability, queuing and cancellation"
+    },
+    {
+      "id": "reciprocal-avoidance",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "neighbor-query"
+      ],
+      "alternatives": [
+        "local-steering"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/4.4/tutorials/navigation/navigation_using_navigationagents.html",
+      "use_when": "Individual agents collide or oscillate at crossing points",
+      "validation": "Measure crowd throughput, boundary escapes and deadlocks"
+    },
+    {
+      "id": "influence-maps",
+      "domain": "ai",
+      "prerequisites": [
+        "spatial-index",
+        "influence-sources"
+      ],
+      "alternatives": [
+        "environment-queries"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter29_Escaping_the_Grid_Infinite-Resolution_Influence_Mapping.pdf#page=2",
+      "use_when": "Strategic choices depend on spatial distribution of resources or threats",
+      "validation": "Inspect falloff, update latency and disappearance of stale sources"
+    },
+    {
+      "id": "flow-field-pathfinding",
+      "domain": "ai",
+      "prerequisites": [
+        "navigation",
+        "shared-goals"
+      ],
+      "alternatives": [
+        "per-agent-pathfinding"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf#page=3",
+      "use_when": "Many agents share destinations across a large playable area",
+      "validation": "Stress blocked exits, changed costs, group throughput and path length"
+    },
+    {
+      "id": "ambisonic-rendering",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend",
+        "ambisonic-layout"
+      ],
+      "alternatives": [
+        "spatial-audio"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "A directional sound field should rotate with the listener",
+      "validation": "Verify channel order, normalization and listener orientation on target output"
+    },
+    {
+      "id": "acoustic-transmission",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-occlusion",
+        "transmission-materials"
+      ],
+      "alternatives": [
+        "occlusion-lowpass"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "Thin and thick partitions should attenuate sound differently",
+      "validation": "Compare band response across materials and stacked barriers"
+    },
+    {
+      "id": "air-absorption",
+      "domain": "audio",
+      "prerequisites": [
+        "spatial-audio",
+        "distance-units"
+      ],
+      "alternatives": [
+        "distance-attenuation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "Long-distance sound lacks frequency-dependent attenuation",
+      "validation": "Sweep distance and inspect spectral change and cue audibility"
+    },
+    {
+      "id": "source-directivity",
+      "domain": "audio",
+      "prerequisites": [
+        "spatial-audio",
+        "source-orientation"
+      ],
+      "alternatives": [
+        "omnidirectional-source"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "Moving or directional sources need orientation-dependent output",
+      "validation": "Rotate listener and source independently and check continuity"
+    },
+    {
+      "id": "baked-acoustic-reflections",
+      "domain": "audio",
+      "prerequisites": [
+        "acoustic-geometry",
+        "acoustic-probes"
+      ],
+      "alternatives": [
+        "room-presets"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "Static room geometry supports precomputed acoustic response",
+      "validation": "Check probe transitions, memory footprint and missing baked data"
+    },
+    {
+      "id": "acoustic-pathing",
+      "domain": "audio",
+      "prerequisites": [
+        "acoustic-geometry",
+        "acoustic-probes"
+      ],
+      "alternatives": [
+        "audio-occlusion"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://valvesoftware.github.io/steam-audio/doc/capi/guide.html",
+      "use_when": "Occluded sources should remain locatable through connected spaces",
+      "validation": "Check direction and attenuation around corners and changed openings"
+    },
+    {
+      "id": "offline-audio-rendering",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-graph",
+        "fixed-sample-format"
+      ],
+      "alternatives": [
+        "live-audio-capture"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext",
+      "use_when": "DSP graphs need repeatable sample-level regression captures",
+      "validation": "Compare peak, onset, duration and channel mapping against approved references"
+    },
+    {
+      "id": "dynamic-range-compression",
+      "domain": "audio",
+      "prerequisites": [
+        "audio-backend",
+        "mix-bus"
+      ],
+      "alternatives": [
+        "manual-gain-automation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext",
+      "use_when": "Dense effects obscure quiet cues or cause high peaks",
+      "validation": "Compare intelligibility, pumping, clipping and output delay"
+    },
+    {
+      "id": "xr-composition-layers",
+      "domain": "xr",
+      "prerequisites": [
+        "xr-compositor",
+        "layer-support"
+      ],
+      "alternatives": [
+        "scene-ui"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/xr/openxr_composition_layers.html",
+      "use_when": "Cockpit or world-space panels need stable text under motion",
+      "validation": "Inspect stereo depth, occlusion ordering and fallback panels"
+    },
+    {
+      "id": "xr-hand-tracking",
+      "domain": "xr",
+      "prerequisites": [
+        "tracked-hands",
+        "input-action-map"
+      ],
+      "alternatives": [
+        "controller-input"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://docs.godotengine.org/en/stable/tutorials/xr/openxr_hand_tracking.html",
+      "use_when": "Interactions benefit from articulated hand poses",
+      "validation": "Test lost tracking, handedness, gesture thresholds and controller fallback"
+    },
+    {
+      "id": "server-lag-compensation",
+      "domain": "network",
+      "prerequisites": [
+        "network-authority",
+        "state-history",
+        "network-timestamps"
+      ],
+      "alternatives": [
+        "current-state-validation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gabrielgambetta.com/lag-compensation.html",
+      "use_when": "Latency changes the historical state used to evaluate player interactions",
+      "validation": "Test rewind bounds, history exhaustion and high-latency fairness"
+    },
+    {
+      "id": "snapshot-delta-compression",
+      "domain": "network",
+      "prerequisites": [
+        "acknowledged-baseline",
+        "state-serialization"
+      ],
+      "alternatives": [
+        "complete-snapshots"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gafferongames.com/post/snapshot_compression/",
+      "use_when": "Replicated snapshots resend unchanged state",
+      "validation": "Verify baseline loss recovery and compare bytes per active client"
+    },
+    {
+      "id": "rotation-quantization",
+      "domain": "network",
+      "prerequisites": [
+        "rotation-representation",
+        "error-budget"
+      ],
+      "alternatives": [
+        "full-precision-rotation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gafferongames.com/post/snapshot_compression/",
+      "use_when": "Many replicated rotations dominate snapshot size",
+      "validation": "Bound angular error over full turns and check sign discontinuities"
+    },
+    {
+      "id": "replication-priority-accumulator",
+      "domain": "network",
+      "prerequisites": [
+        "entity-relevance",
+        "bandwidth-budget"
+      ],
+      "alternatives": [
+        "round-robin-replication"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/state_synchronization/",
+      "use_when": "State updates must fit a per-client budget without starving objects",
+      "validation": "Measure maximum update age by priority under congestion"
+    },
+    {
+      "id": "network-jitter-buffer",
+      "domain": "network",
+      "prerequisites": [
+        "packet-sequences",
+        "network-timestamps"
+      ],
+      "alternatives": [
+        "immediate-state-application"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/state_synchronization/",
+      "use_when": "Uneven state delivery causes bursts or visible simulation corrections",
+      "validation": "Sweep jitter and loss while recording buffer occupancy and added delay"
+    },
+    {
+      "id": "state-synchronization",
+      "domain": "network",
+      "prerequisites": [
+        "state-serialization",
+        "local-simulation"
+      ],
+      "alternatives": [
+        "snapshot-interpolation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/state_synchronization/",
+      "use_when": "Interactive objects should continue moving between state updates",
+      "validation": "Measure extrapolation drift, correction magnitude and bandwidth"
+    },
+    {
+      "id": "reliable-ordered-channel",
+      "domain": "network",
+      "prerequisites": [
+        "packet-acknowledgments",
+        "message-sequences"
+      ],
+      "alternatives": [
+        "managed-reliable-transport"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://www.gafferongames.com/post/reliable_ordered_messages/",
+      "use_when": "Critical gameplay events must arrive once and in sequence",
+      "validation": "Inject duplicate, reordered and lost packets and inspect queue bounds"
+    },
+    {
+      "id": "packet-fragment-reassembly",
+      "domain": "network",
+      "prerequisites": [
+        "bounded-packet-size",
+        "reassembly-budget"
+      ],
+      "alternatives": [
+        "smaller-state-messages"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/packet_fragmentation_and_reassembly/",
+      "use_when": "Occasional payloads exceed the selected transport packet budget",
+      "validation": "Check missing fragments, timeout cleanup, memory limits and retries"
+    },
+    {
+      "id": "deterministic-lockstep",
+      "domain": "network",
+      "prerequisites": [
+        "deterministic-ticks",
+        "synchronized-inputs"
+      ],
+      "alternatives": [
+        "state-synchronization"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/deterministic_lockstep/",
+      "use_when": "A simulation can share input streams instead of full worlds",
+      "validation": "Compare state digests over long cross-platform sessions and stalled peers"
+    },
+    {
+      "id": "input-playout-buffer",
+      "domain": "network",
+      "prerequisites": [
+        "input-sequences",
+        "synchronized-clock"
+      ],
+      "alternatives": [
+        "immediate-input-processing"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/deterministic_lockstep/",
+      "use_when": "Network jitter starves deterministic input consumption",
+      "validation": "Inspect input delay, underruns, recovery and pending command limits"
+    },
+    {
+      "id": "wasm-simd",
+      "domain": "web",
+      "prerequisites": [
+        "wasm-compute",
+        "simd128-support"
+      ],
+      "alternatives": [
+        "scalar-wasm"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/Value_types/v128",
+      "use_when": "Data-parallel math kernels dominate browser CPU time",
+      "validation": "Compare scalar and SIMD outputs, speed, transfer cost and unsupported browsers"
+    },
+    {
+      "id": "wasm-streaming-compilation",
+      "domain": "web",
+      "prerequisites": [
+        "wasm-runtime",
+        "wasm-response-mime"
+      ],
+      "alternatives": [
+        "buffered-compilation"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static",
+      "use_when": "Large modules delay initial interactive startup",
+      "validation": "Compare cold launch and exercise buffered fallback on unsupported servers"
+    },
+    {
+      "id": "shared-worker-memory",
+      "domain": "web",
+      "prerequisites": [
+        "web-workers",
+        "shared-memory-api",
+        "cross-origin-isolation"
+      ],
+      "alternatives": [
+        "transferable-messages"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer",
+      "use_when": "Copies between browser workers dominate processing",
+      "validation": "Verify worker synchronization, isolated deployment and transfer fallback"
+    },
+    {
+      "id": "stream-decompression",
+      "domain": "web",
+      "prerequisites": [
+        "compression-streams-api",
+        "bounded-output"
+      ],
+      "alternatives": [
+        "preexpanded-assets"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Compression_Streams_API",
+      "use_when": "Asset downloads can be decompressed incrementally",
+      "validation": "Measure peak memory, cancellation and truncated stream handling"
+    },
+    {
+      "id": "parallel-shader-compilation",
+      "domain": "web",
+      "prerequisites": [
+        "webgl-context",
+        "parallel-compile-extension"
+      ],
+      "alternatives": [
+        "shader-precache"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "use_when": "Shader link checks stall interactive frames",
+      "validation": "Trace blocking calls, missing-extension behavior and first draw latency"
+    },
+    {
+      "id": "async-gpu-readback",
+      "domain": "web",
+      "prerequisites": [
+        "readback-buffer",
+        "gpu-fence"
+      ],
+      "alternatives": [
+        "deferred-cpu-query"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "use_when": "Picking or captures block rendering during GPU readback",
+      "validation": "Measure stalls, result age and buffer retirement under repeated requests"
+    },
+    {
+      "id": "framebuffer-discard",
+      "domain": "web",
+      "prerequisites": [
+        "webgl-context",
+        "transient-attachments"
+      ],
+      "alternatives": [
+        "preserve-attachments"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices",
+      "use_when": "Mobile render passes store depth or color that is no longer needed",
+      "validation": "Check all later readers and compare device bandwidth"
+    },
+    {
+      "id": "service-worker-cache",
+      "domain": "web",
+      "prerequisites": [
+        "service-worker-api",
+        "cache-invalidation"
+      ],
+      "alternatives": [
+        "http-cache"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "use_when": "Repeat visits and intermittent connectivity need cached app resources",
+      "validation": "Exercise version migration, eviction and offline startup"
+    },
+    {
+      "id": "long-task-observation",
+      "domain": "web",
+      "prerequisites": [
+        "performance-observer",
+        "long-task-support"
+      ],
+      "alternatives": [
+        "manual-profiling"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/PerformanceLongTaskTiming",
+      "use_when": "Main-thread stalls interfere with interaction responsiveness",
+      "validation": "Correlate reported tasks with traces and handle unsupported entries"
+    },
+    {
+      "id": "thermal-headroom-scaling",
+      "domain": "performance",
+      "prerequisites": [
+        "thermal-telemetry",
+        "quality-tiers"
+      ],
+      "alternatives": [
+        "fixed-quality-tier"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.android.com/games/optimize/adpf",
+      "use_when": "Sustained device heat changes available performance",
+      "validation": "Trace steady-state temperature, quality oscillations and recovery on real hardware"
     }
   ],
   "profiles": {
@@ -1289,7 +3084,58 @@
       "vegetation-instancing",
       "atmospheric-scattering",
       "weather-simulation",
-      "dynamic-global-illumination"
+      "dynamic-global-illumination",
+      "meshlets",
+      "degenerate-triangle-filtering",
+      "mesh-distance-lod",
+      "terrain-tessellation",
+      "descriptor-indexing",
+      "gpu-timeline-semaphores",
+      "gpu-memory-budgeting",
+      "sparse-textures",
+      "restir-direct",
+      "restir-indirect",
+      "ddgi",
+      "probe-relocation",
+      "probe-classification",
+      "screen-space-ambient-occlusion",
+      "screen-space-indirect-lighting",
+      "signed-distance-field-gi",
+      "cascaded-shadow-maps",
+      "shadow-atlas",
+      "shadow-distance-fade",
+      "material-clearcoat",
+      "gerstner-waves",
+      "water-normal-synthesis",
+      "water-caustics",
+      "flip-fluids",
+      "whitewater-particles",
+      "pontoon-buoyancy",
+      "volumetric-clouds",
+      "cloud-shadow-maps",
+      "cloud-empty-space-skipping",
+      "aerial-perspective-lut",
+      "terrain-height-morphing",
+      "clipmap-incremental-refill",
+      "animation-budgeting",
+      "hierarchical-fracture",
+      "destruction-fields",
+      "off-mesh-links",
+      "air-absorption",
+      "virtual-shadow-maps",
+      "virtual-geometry",
+      "fft-ocean",
+      "volumetric-lighting",
+      "mesh-shaders",
+      "backface-culling",
+      "virtual-texturing",
+      "gpu-culling",
+      "indirect-drawing",
+      "shallow-water-simulation",
+      "clustered-shading",
+      "path-tracing",
+      "probe-global-illumination",
+      "impostors"
     ],
     "fps-tps": [
       "frustum-culling",
@@ -1301,7 +3147,71 @@
       "audio-occlusion",
       "utility-ai",
       "frame-pacing-instrumentation",
-      "shader-precache"
+      "shader-precache",
+      "meshlets",
+      "overdraw-reordering",
+      "shadow-index-buffer",
+      "descriptor-indexing",
+      "asynchronous-compute",
+      "shader-specialization",
+      "gpu-timeline-semaphores",
+      "depth-peeling",
+      "per-pixel-linked-lists",
+      "restir-direct",
+      "restir-indirect",
+      "ddgi",
+      "probe-relocation",
+      "probe-classification",
+      "radiance-cascades",
+      "screen-space-ambient-occlusion",
+      "screen-space-indirect-lighting",
+      "signed-distance-field-gi",
+      "cascaded-shadow-maps",
+      "contact-hardening-shadows",
+      "hdr-tonemapping",
+      "material-clearcoat",
+      "material-anisotropy",
+      "material-transmission",
+      "material-variants",
+      "material-sheen",
+      "water-caustics",
+      "flip-fluids",
+      "pose-search",
+      "trajectory-features",
+      "animation-blend-space",
+      "animation-state-machine",
+      "inertial-blending",
+      "layered-bone-blending",
+      "particle-ribbon-trails",
+      "physics-substepping",
+      "shape-casting",
+      "soft-body-springs",
+      "cloth-pinning",
+      "hierarchical-fracture",
+      "destruction-fields",
+      "behavior-trees",
+      "environment-queries",
+      "stimulus-perception",
+      "off-mesh-links",
+      "ambisonic-rendering",
+      "acoustic-transmission",
+      "source-directivity",
+      "baked-acoustic-reflections",
+      "acoustic-pathing",
+      "dynamic-range-compression",
+      "virtual-shadow-maps",
+      "virtual-geometry",
+      "persistent-destruction",
+      "volumetric-lighting",
+      "mesh-shaders",
+      "gpu-particles",
+      "temporal-upscaling",
+      "xpbd",
+      "screen-space-reflections",
+      "animation-retargeting",
+      "clustered-shading",
+      "path-tracing",
+      "probe-global-illumination"
     ],
     "fighting-2d": [
       "sprite-batching",
@@ -1311,7 +3221,14 @@
       "deterministic-replay",
       "animation-compression",
       "input-remapping",
-      "frame-pacing-instrumentation"
+      "frame-pacing-instrumentation",
+      "selective-bloom",
+      "sprite-normal-lighting",
+      "polygon-shadow-2d",
+      "parallax-scrolling",
+      "animation-state-machine",
+      "skeletal-deformation-2d",
+      "offline-audio-rendering"
     ],
     "horde-survival": [
       "crowd-simulation",
@@ -1322,7 +3239,30 @@
       "job-system",
       "ecs",
       "hierarchical-navigation",
-      "audio-voice-virtualization"
+      "audio-voice-virtualization",
+      "animation-budgeting",
+      "animation-sharing",
+      "inertial-blending",
+      "layered-bone-blending",
+      "body-sleeping",
+      "dynamic-aabb-tree",
+      "collision-filtering",
+      "physics-body-events",
+      "behavior-trees",
+      "shared-blackboard",
+      "hierarchical-state-machines",
+      "environment-queries",
+      "stimulus-perception",
+      "navigation-area-costs",
+      "reciprocal-avoidance",
+      "influence-maps",
+      "flow-field-pathfinding",
+      "gpu-particles",
+      "gpu-culling",
+      "indirect-drawing",
+      "animation-retargeting",
+      "goap",
+      "impostors"
     ],
     "racing": [
       "predictive-streaming",
@@ -1331,7 +3271,45 @@
       "dynamic-resolution",
       "deterministic-replay",
       "motion-matching",
-      "audio-voice-virtualization"
+      "audio-voice-virtualization",
+      "vertex-cache-reordering",
+      "shadow-index-buffer",
+      "mesh-distance-lod",
+      "asynchronous-compute",
+      "depth-peeling",
+      "per-pixel-linked-lists",
+      "cascaded-shadow-maps",
+      "contact-hardening-shadows",
+      "shadow-distance-fade",
+      "hdr-tonemapping",
+      "selective-bloom",
+      "material-clearcoat",
+      "material-anisotropy",
+      "material-transmission",
+      "material-variants",
+      "gerstner-waves",
+      "water-normal-synthesis",
+      "whitewater-particles",
+      "pontoon-buoyancy",
+      "volumetric-clouds",
+      "cloud-shadow-maps",
+      "cloud-empty-space-skipping",
+      "pose-search",
+      "trajectory-features",
+      "animation-blend-space",
+      "particle-ribbon-trails",
+      "physics-substepping",
+      "shape-casting",
+      "soft-body-springs",
+      "cloth-pinning",
+      "air-absorption",
+      "source-directivity",
+      "fft-ocean",
+      "gpu-particles",
+      "temporal-upscaling",
+      "xpbd",
+      "screen-space-reflections",
+      "shallow-water-simulation"
     ],
     "vr-xr": [
       "foveated-rendering",
@@ -1341,7 +3319,16 @@
       "hrtf-audio",
       "inverse-kinematics",
       "reduced-motion",
-      "input-remapping"
+      "input-remapping",
+      "tile-local-subpasses",
+      "half-precision-shading",
+      "hdr-tonemapping",
+      "ambisonic-rendering",
+      "acoustic-transmission",
+      "baked-acoustic-reflections",
+      "acoustic-pathing",
+      "xr-composition-layers",
+      "xr-hand-tracking"
     ],
     "city-builder-rts": [
       "ecs",
@@ -1352,7 +3339,22 @@
       "crowd-simulation",
       "procedural-persistence",
       "instanced-rendering",
-      "virtualized-lists"
+      "virtualized-lists",
+      "tile-terrain-autoconnection",
+      "tile-alternative-variants",
+      "animation-budgeting",
+      "animation-sharing",
+      "body-sleeping",
+      "dynamic-aabb-tree",
+      "collision-filtering",
+      "physics-body-events",
+      "shared-blackboard",
+      "hierarchical-state-machines",
+      "navigation-area-costs",
+      "reciprocal-avoidance",
+      "influence-maps",
+      "flow-field-pathfinding",
+      "goap"
     ],
     "geospatial": [
       "geospatial-tiles",
@@ -1361,7 +3363,19 @@
       "floating-origin",
       "terrain-clipmaps",
       "world-streaming",
-      "texture-compression"
+      "texture-compression",
+      "vertex-quantization",
+      "mesh-distance-lod",
+      "terrain-tessellation",
+      "gpu-memory-budgeting",
+      "sparse-textures",
+      "aerial-perspective-lut",
+      "implicit-tileset-indexing",
+      "geometric-error-refinement",
+      "tile-multiple-contents",
+      "terrain-height-morphing",
+      "clipmap-incremental-refill",
+      "virtual-texturing"
     ],
     "web": [
       "webgpu-backend",
@@ -1371,14 +3385,34 @@
       "texture-compression",
       "mesh-compression",
       "asset-content-cache",
-      "frame-pacing-instrumentation"
+      "frame-pacing-instrumentation",
+      "vertex-remapping",
+      "vertex-fetch-reordering",
+      "vertex-quantization",
+      "degenerate-triangle-filtering",
+      "material-variants",
+      "material-sheen",
+      "offline-audio-rendering",
+      "wasm-simd",
+      "wasm-streaming-compilation",
+      "shared-worker-memory",
+      "stream-decompression",
+      "parallel-shader-compilation",
+      "async-gpu-readback",
+      "framebuffer-discard",
+      "service-worker-cache",
+      "long-task-observation"
     ],
     "general-app": [
       "virtualized-lists",
       "offline-sync",
       "reduced-motion",
       "input-remapping",
-      "visual-regression-testing"
+      "visual-regression-testing",
+      "offline-audio-rendering",
+      "service-worker-cache",
+      "long-task-observation",
+      "thermal-headroom-scaling"
     ],
     "multiplayer": [
       "interest-management",
@@ -1386,7 +3420,17 @@
       "network-reconciliation",
       "snapshot-interpolation",
       "rollback",
-      "deterministic-replay"
+      "deterministic-replay",
+      "server-lag-compensation",
+      "snapshot-delta-compression",
+      "rotation-quantization",
+      "replication-priority-accumulator",
+      "network-jitter-buffer",
+      "state-synchronization",
+      "reliable-ordered-channel",
+      "packet-fragment-reassembly",
+      "deterministic-lockstep",
+      "input-playout-buffer"
     ],
     "temporal-gameplay": [
       "deterministic-replay",
@@ -1394,7 +3438,13 @@
       "asynchronous-asset-loading",
       "predictive-streaming",
       "object-pooling",
-      "frame-pacing-instrumentation"
+      "frame-pacing-instrumentation",
+      "animation-state-machine",
+      "inertial-blending",
+      "physics-substepping",
+      "body-sleeping",
+      "physics-body-events",
+      "persistent-destruction"
     ],
     "mobile": [
       "sprite-batching",
@@ -1403,7 +3453,19 @@
       "instanced-rendering",
       "dynamic-resolution",
       "shader-variant-reduction",
-      "frame-pacing-instrumentation"
+      "frame-pacing-instrumentation",
+      "vertex-remapping",
+      "vertex-cache-reordering",
+      "overdraw-reordering",
+      "vertex-fetch-reordering",
+      "tile-local-subpasses",
+      "shader-specialization",
+      "half-precision-shading",
+      "gpu-memory-budgeting",
+      "shadow-atlas",
+      "dynamic-range-compression",
+      "thermal-headroom-scaling",
+      "backface-culling"
     ],
     "2d-world": [
       "sprite-atlas",
@@ -1411,7 +3473,17 @@
       "tile-chunk-streaming",
       "pixel-perfect-rendering",
       "object-pooling",
-      "audio-voice-virtualization"
+      "audio-voice-virtualization",
+      "radiance-cascades",
+      "selective-bloom",
+      "tile-terrain-autoconnection",
+      "tile-alternative-variants",
+      "sprite-normal-lighting",
+      "polygon-shadow-2d",
+      "parallax-scrolling",
+      "animation-blend-space",
+      "animation-state-machine",
+      "skeletal-deformation-2d"
     ]
   }
 }

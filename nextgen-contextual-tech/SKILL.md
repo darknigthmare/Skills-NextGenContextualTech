@@ -2,7 +2,7 @@
 name: nextgen-contextual-tech
 description: Audit and implement context-appropriate next-generation rendering, simulation, performance, UX and architecture in games and applications. Use when building, auditing or improving games and applications for next-gen or AAA quality, selecting suitable technologies, resolving frame stalls, modernizing engines and reusable systems, or discovering innovations. Do not trigger for unrelated small edits.
 metadata:
-  version: "2.0.0-rc.6"
+  version: "3.0.0-rc.1"
 ---
 # NextGen Contextual Tech
 
@@ -31,7 +31,7 @@ Resolve script paths relative to this skill directory and pass explicit project 
 - Read [engine adapters](references/engines.md) and [platform profiles](references/platforms.md) before choosing implementations.
 - Read [technology watch](references/technology-watch.md) for discovery and [reuse protocol](references/reuse.md) for sibling projects.
 - Apply [quality gates](references/quality-gates.md) to every implementation.
-- If Python 3 is available, run scripts/detect_project.py and scripts/audit_technologies.py with the project root as argument. Treat results as static leads only; inspect runtime paths and feature flags.
+- Start with `python -B scripts/report.py PROJECT_ROOT --brief` when Python 3.10+ is available. Review the inferred profiles, evidence and collaborators using [context routing](references/context-routing.md). Supply explicit profiles when the project design is clearer than its source signals. Never infer device capabilities from this scan.
 - Read [genre profiles](references/genres.md) to avoid irrelevant upgrades.
 
 - Consult [dependencies](references/dependencies.md) before sequencing changes and [runtime verification](references/runtime.md) before claiming activation.
@@ -45,6 +45,11 @@ Resolve script paths relative to this skill directory and pass explicit project 
 
 - For quality upgrades read [AAA audit](references/aaa-audit.md) and [asset pipeline](references/asset-pipeline.md). Define [quality contracts](references/quality-contract.md) before optimizations that may reduce content; use scripts/evaluate_quality.py for measured counts, stable content IDs and optional matched PNG differences. Coordinate with LevelDesignMaster when installed. Neither pixel nor content count gates establish commercial quality; review actual traversal, placement, gameplay, accessibility and temporal behavior.
 - For authorized local sibling projects use scripts/scan_projects.py with explicit project roots; do not infer runtime support or copy code solely from matches.
+
+- Before rebuilding shared functionality, compare authorized working trees with scripts/reuse_index.py and follow the [reuse index](references/reuse-index.md). Verify source revisions, interfaces, license and tests before extraction.
+- For GLB, glTF, OBJ or textures follow [asset tools](references/asset-tools.md) and run scripts/audit_assets.py. Use scripts/lod_tools.py for projected thresholds and reversible Blender exports on selected static meshes. Preserve authored assets and test actual transition distances.
+- For distant populations and adaptive rendering use the host-driven [runtime controllers](references/runtime-controllers.md). Reconcile authoritative identities, transitions, persistence and thermal recovery. Keep simulation and visual settings independent.
+- For popping, flicker or frozen animations, compare synchronized captures with scripts/evaluate_sequence.py following [sequence review](references/sequence-review.md). Interpret flagged frames with the art and gameplay owners.
 
 - Read [advanced discovery](references/advanced-discovery.md) to broaden investigations beyond rendering.
 - Follow [deployment](references/deployment.md) for installation and upgrades across authorized repositories.

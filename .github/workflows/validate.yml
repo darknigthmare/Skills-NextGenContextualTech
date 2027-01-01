@@ -15,8 +15,8 @@ jobs:
           node-version: '22'
       - run: 'python -m pip install --only-binary=:all: Pillow==13.0.0'
       - run: python -m unittest discover -s tests -v
-      - run: node --test tests/test_frame_recorder.mjs
-      - run: python -m compileall -q nextgen-contextual-tech/scripts
+      - run: node --test tests/*.mjs
+      - run: python -m compileall -q bridge nextgen-contextual-tech/scripts
       - run: python nextgen-contextual-tech/scripts/detect_project.py .
       - run: python nextgen-contextual-tech/scripts/audit_technologies.py .
 
@@ -27,3 +27,12 @@ jobs:
       - run: python nextgen-contextual-tech/scripts/recommend.py --profile open-world --profile web --blocked asset-lifetime
       - run: python nextgen-contextual-tech/scripts/report.py . --profile web --profile open-world --blocked asset-lifetime
       - run: python nextgen-contextual-tech/scripts/scan_projects.py .
+
+      - run: python nextgen-contextual-tech/scripts/report.py . --brief --focus gpu --limit 3
+      - run: python nextgen-contextual-tech/scripts/reuse_index.py . --technology geospatial-tiles
+      - name: Verify the public central snapshot, then read the same revision offline
+        if: github.event_name == 'push' && github.repository == 'darknigthmare/Skills-NextGenContextualTech' && github.ref == 'refs/heads/main'
+        run: |
+          python -I -B bridge/resolve.py --cache "$RUNNER_TEMP/nextgen" --pin "$GITHUB_SHA"
+          python -I -B bridge/resolve.py --cache "$RUNNER_TEMP/nextgen" --offline
+          diff -qr --exclude=__pycache__ nextgen-contextual-tech "$RUNNER_TEMP/nextgen/$GITHUB_SHA/nextgen-contextual-tech"

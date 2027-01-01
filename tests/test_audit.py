@@ -114,3 +114,27 @@ class AuditTests(unittest.TestCase):
             common={row["technology"]:row for row in result["shared_static_leads"]}
             self.assertEqual(common["instanced-rendering"]["project_count"],2)
             self.assertNotIn("lod",common)
+
+    def test_extended_aliases_and_identifier_boundaries(self):
+        from audit_technologies import EXTENDED_ALIASES, PATTERNS, PREFILTER
+        for key, aliases in EXTENDED_ALIASES.items():
+            for value in [key, key.replace("-", "_"), key.replace("-", ""), *aliases.split()]:
+                with self.subTest(technology=key, symbol=value):
+                    self.assertTrue(PATTERNS[key].search(value))
+                    self.assertTrue(PREFILTER.search(value))
+                    self.assertFalse(PATTERNS[key].search("prefix_" + value + "_suffix"))
+
+    def test_materials_and_gpu_sources(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root/"scene.gltf").write_text('{"extensionsUsed":["KHR_materials_clearcoat","KHR_materials_sheen"]}')
+            (root/"pass.comp").write_text("ReSTIRDI() + RTXDI_DIReservoir();")
+            (root/"worker.wat").write_text("(func (param v128))")
+            (root/"field.cpp").write_text("MyInfluenceMapFactory();")
+            result = audit(root)
+            found = {row["technology"]:row for row in result["findings"]}
+            for tech in ("material-clearcoat", "material-sheen", "restir-direct", "wasm-simd"):
+                self.assertEqual(found[tech]["status"], "static_lead")
+                self.assertEqual(found[tech]["match_lines"], 1)
+            self.assertEqual(found["influence-maps"]["status"], "not_detected")
+            self.assertFalse(result["runtime_verified"])

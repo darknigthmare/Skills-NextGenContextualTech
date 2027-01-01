@@ -77,3 +77,39 @@ class ResolverTests(unittest.TestCase):
         git('add',bridge.NAME)
         with self.assertRaises(ValueError):
             bridge.export(self.root,commit(),self.root/'bad')
+
+
+installer_spec = importlib.util.spec_from_file_location('bridge_installer', ROOT/'bridge/install.py')
+installer=importlib.util.module_from_spec(installer_spec)
+installer_spec.loader.exec_module(installer)
+
+
+class InstallBridgeTests(unittest.TestCase):
+    def test_preview_install_repeat(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.assertEqual(list(installer.install(root,installer.CLIENTS).values()),["create"]*2)
+            self.assertFalse(list(root.iterdir()))
+            self.assertEqual(list(installer.install(root,installer.CLIENTS,True).values()),["created"]*2)
+            self.assertEqual(list(installer.install(root,installer.CLIENTS,True).values()),["unchanged"]*2)
+            for client in installer.CLIENTS.values():
+                dest=root/client/"skills"/installer.NAME
+                self.assertEqual((dest/"SKILL.md").read_bytes(),(ROOT/"bridge/SKILL.md").read_bytes())
+
+    def test_local_changes_prevent_both_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            dest=root/".claude"/"skills"/installer.NAME
+            dest.mkdir(parents=True)
+            (dest/"SKILL.md").write_text("custom")
+            with self.assertRaises(ValueError):
+                installer.install(root,installer.CLIENTS,True)
+            self.assertFalse((root/".agents").exists())
+            self.assertEqual((dest/"SKILL.md").read_text(),"custom")
+
+    def test_install_symlink(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/".agents").symlink_to(root)
+            with self.assertRaises(ValueError):
+                installer.install(root,installer.CLIENTS,True)

@@ -2,9 +2,36 @@
 
 Portable Agent Skill for context-sensitive AAA engineering, technology discovery, validation and cross-project reuse.
 
-## Install
+## Start with the shared skill
 
-Review a pinned version of this repository, then copy the entire `nextgen-contextual-tech/` directory into the supported skill directory of the agent (for example `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, subject to client version and configuration). Do not copy SKILL.md alone. Core scripts use Python 3.10+ and the standard library; optional PNG comparison requires a compatible Pillow installation.
+Use the central entry points for Codex and Claude Code to resolve the latest successful validation on main. Each task records one revision. The resolver checks local file integrity for offline use and supports rollback. Review [deployment](nextgen-contextual-tech/references/deployment.md) before installation.
+
+```bash
+python -I -B bridge/install.py PROJECT
+python -I -B bridge/install.py PROJECT --apply
+python -I -B bridge/resolve.py
+```
+
+For a first investigation, run from a reviewed checkout or resolve paths from the selected snapshot.
+
+```bash
+python -B nextgen-contextual-tech/scripts/report.py PROJECT --brief --limit 6
+python -B nextgen-contextual-tech/scripts/report.py PROJECT --profile web --profile racing --focus streaming
+```
+
+The [context guide](nextgen-contextual-tech/references/context-routing.md) covers automatic English/French profile selection, explicit overrides and project skill coordination. If no profile matches, the automatic queue stays empty. Use --all to explore the full registry. Review the project's actual runtime, design scope and target devices before selecting changes.
+
+| Engineering task | Resource |
+| --- | --- |
+| Find reusable modules, check revisions and group exact duplicates | [Local reuse index](nextgen-contextual-tech/references/reuse-index.md) |
+| Inspect models, textures and LODs, generate new Blender proxies | [Asset analysis and export](nextgen-contextual-tech/references/asset-tools.md) |
+| Carry populations across distance bands, restore a session and adapt visual settings | [Optional JavaScript controllers](nextgen-contextual-tech/references/runtime-controllers.md) |
+| Detect potential animation freezes, flashes or abrupt transitions | [Synchronized image sequences](nextgen-contextual-tech/references/sequence-review.md) |
+| Review technology sources, prerequisites and alternatives | [Catalogue v3](nextgen-contextual-tech/references/expanded-registry.md) |
+
+## Standalone installation
+
+Review a pinned version of this repository, then copy the entire `nextgen-contextual-tech/` directory into the supported skill directory of the agent (for example `.agents/skills/` for Codex or `.claude/skills/` for Claude Code, subject to client version and configuration). Do not copy SKILL.md alone. Core scripts use Python 3.10+ and the standard library; image analysis uses optional Pillow. Blender is required for generating proxies. Node is used for testing JavaScript modules. Godot 4 enables the native smoke test.
 
 From this repository:
 ```bash
@@ -33,7 +60,7 @@ Static matches are not runtime evidence; a recommendation is a candidate, not an
 
 ### Combine contextual profiles
 
-The registry includes 85 structured candidate techniques and 14 combinable profiles: open-world, fps-tps, fighting-2d, horde-survival, racing, vr-xr, city-builder-rts, geospatial, web, general-app, multiplayer, temporal-gameplay, mobile, 2d-world.
+The registry includes 205 structured candidate techniques and 14 combinable profiles: open-world, fps-tps, fighting-2d, horde-survival, racing, vr-xr, city-builder-rts, geospatial, web, general-app, multiplayer, temporal-gameplay, mobile, 2d-world.
 
 Example for a browser game with large terrain:
 ```bash
@@ -43,7 +70,7 @@ This reports the profile shortlist (including internal prerequisites) and propag
 
 ### Combined static audit
 
-The scanner searches 91 lexical signal categories (85 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:
+The scanner searches 211 lexical signal categories (205 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:
 ```bash
 python nextgen-contextual-tech/scripts/report.py PROJECT --profile open-world --profile web --blocked asset-lifetime
 python nextgen-contextual-tech/scripts/audit_technologies.py PROJECT --max-files 5000 --max-total-bytes 33554432
@@ -60,7 +87,7 @@ Normalize actual engine-profiler CSV or export captures from the standalone Java
 ```bash
 python nextgen-contextual-tech/scripts/capture_runtime.py frames.csv --config config.json --capture-id before-01 --source engine-profiler --revision BASE --origin runtime
 python nextgen-contextual-tech/scripts/evaluate_runtime.py --before before-01.json before-02.json before-03.json --after after-01.json after-02.json after-03.json --budgets budgets.json
-node --test tests/test_frame_recorder.mjs
+node --test tests/*.mjs
 ```
 See [runtime instrumentation](nextgen-contextual-tech/references/runtime-instrumentation.md) for the measurement contract; the scripts cannot authenticate real runtime provenance. They do not automatically launch or instrument native games.
 

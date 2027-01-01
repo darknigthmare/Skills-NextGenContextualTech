@@ -19,7 +19,8 @@ def validate(root):
         errors.append("Invalid skill name")
     if not desc or not 1 <= len(desc[1].strip()) <= 1024:
         errors.append("Invalid description")
-    for ref in re.findall(r"(?:references|scripts|assets)/[a-zA-Z0-9_.-]+", parts[2]):
+    for ref in re.findall(r"(?:references|scripts|assets)/(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_.-]+", parts[2]):
+        ref=ref.rstrip(".")
         if not (root / ref).is_file():
             errors.append("Missing resource: " + ref)
     return errors

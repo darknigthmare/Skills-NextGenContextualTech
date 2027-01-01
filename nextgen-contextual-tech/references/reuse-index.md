@@ -1,0 +1,19 @@
+# Local cross-project reuse registry
+
+Before implementing a shared capability, select authorized, quiescent local working trees. Run from the installed skill directory and keep the JSON report in a private location outside the scanned sources.
+
+```bash
+python scripts/reuse_index.py /work/terrain /work/maps --target /work/game --technology geospatial-tiles --technology geospatial-coordinate-transforms
+python scripts/reuse_index.py /work/a /work/b --target /work/consumer --allow-license MIT --allow-license Apache-2.0 --blocked compute-support
+```
+
+Omit the technology filter to examine all canonical scanner signals. The target is compared with the sources and excluded from the donor list. Repeated paths resolve once. The command writes JSON to stdout. It reads local files and Git metadata without fetching, switching branches, copying code, running tests or modifying repositories.
+
+1. Inspect each project's coverage, skipped files, unavailable sources and truncated signals. The same [scanner scope](static-audit.md) and per-signal evidence cap apply. Use `--max-files` and `--max-total-bytes` to cap each scan. Symbols can occur in comments or configuration. Recheck the actual implementation, integration and feature flags.
+2. Select a module by technology, project and path. Each signal gives its first observed line. Identical file bytes share one SHA-256 entry with separate origins and reviews. Different paths, licenses, interfaces and dependencies remain distinct. A shared hash proves byte equality within the scan, not behavioral equivalence or integration. The report includes absolute project paths, filenames, ref names and manifest declarations. Review before sharing.
+3. For Git roots the source revision is populated only when working-tree bytes match the same path's blob at HEAD. Uncommitted files, checkout transformations, unavailable Git and non-Git directories can leave it null. Confirm provenance separately. Inspect up to 200 locally known branch, remote-tracking and PR/merge-request refs, each with its revision. These references can be stale. The scanner analyzes only the specified checkout. To compare authorized branches or PRs, supply their individual reviewed worktree paths as inputs. Check live PR state with the authorized connector separately.
+4. Review package and license hints. Single SPDX identifiers in the first 4096 bytes take precedence over a simple package.json license hint. Complex expressions and missing identifiers need independent inspection. Root license file names and test directories are leads. License allowlists compare literal identifiers only. A matching declaration does not approve reuse. Check nested licenses, data, assets, attribution, project policy and dependency terms. The optional block list propagates through the registry prerequisite graph.
+5. Review each location's decisions. A blocked prerequisite or out-of-policy license hint marks that decision blocked. Exact matching content in the target can be marked already_present. Other files stay review_required. Inspect every prerequisite, conflicting engine or version hint, interface, test lead and relevant build. Test path detection is heuristic. Test success, compatibility, licensing and runtime support are never inferred.
+6. For geospatial modules, consider `darknigthmare/earth-centralisations` for coordinate conversions, tile handling, terrain and generic reusable components. Keep art, local gameplay and private assets in consumers. Propose reviewed upstream improvements and a versioned contract with consumer regression tests following the [reuse protocol](reuse.md). Do not publish private inventories or transfer code without authorization.
+
+A zero exit status means a registry was generated. It does not imply the results are complete or approved. Invalid arguments and unavailable roots exit with an error.
