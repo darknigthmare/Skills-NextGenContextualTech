@@ -6,6 +6,7 @@ from pathlib import Path
 from audit_technologies import audit
 from detect_project import detect
 from context_routes import infer, routes
+from hotspots import find
 from recommend import recommend
 from validate_registry import validate
 
@@ -50,7 +51,10 @@ def report(root, *, profiles=(), domains=(), capabilities=(), blocked=(), auto=T
         finding = by_id.get(row["technology"])
         row["audit_status"] = finding["status"] if finding else "unknown"
         row["static_match_lines"] = finding["match_lines"] if finding else 0
+    costs = find(root, max_files=min(5000, max_files))
     return {"project": str(root), "project_detection": detect(root),
+            "hotspots": costs["hotspots"],
+            "hotspot_scan": {k: costs[k] for k in ("scanned_files", "incomplete")},
             "candidates": candidates, "recommendations": recommendations,
             "routing": routes(root, context, profiles), "inference": context,
             "context": {"profiles": list(profiles), "selection": "explicit" if explicit else "auto" if auto else "all", "domains": list(domains),
@@ -87,11 +91,11 @@ def brief(result, limit=10, focus=None):
     for row in queue[:limit]:
         source=lookup[row["technology"]]
         selected.append({**row,"source":source["source"],"evidence":source["evidence"][:3]})
-    return {k:result[k] for k in ("project_detection","context","inference","coverage","routing","runtime_verified")} | {
+    return {k:result[k] for k in ("project_detection","hotspots","hotspot_scan","context","inference","coverage","routing","runtime_verified")} | {
         "focus":focus,"recommendations":selected,"more_for_review":len(queue)-len(selected),
         "blocked":[r["technology"] for r in rows if r["status"]=="blocked"],
         "declared_available":[r["technology"] for r in rows if r["declared_available"]],
-        "interpretation":"Review the selection and evidence before acting. Focus is supplied by the caller. Use the complete report for details."}
+        "interpretation":"Inspect and measure hotspots before considering recommendations, which are listed by context and not by the cause of a slowdown. Review the selection and evidence before acting. Focus is supplied by the caller. Use the complete report for details."}
 
 
 if __name__ == "__main__":

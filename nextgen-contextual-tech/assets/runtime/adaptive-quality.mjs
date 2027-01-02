@@ -65,17 +65,18 @@ export class AdaptiveQuality {
 
   constructor({targetMs, controls, memoryBudgetMiB = null, windowFrames = 60, downWindows = 2,
                upWindows = 5, cooldownFrames = 120, overloadRatio = 1.10,
-               recoveryRatio = 0.80, preferences}) {
+               recoveryRatio = 0.80, assumeAxis = null, preferences}) {
     if (!positive(targetMs) || !Number.isFinite(targetMs * overloadRatio) ||
         (memoryBudgetMiB !== null && !positive(memoryBudgetMiB)) ||
         !positive(overloadRatio) || overloadRatio <= 1 || !positive(recoveryRatio) || recoveryRatio >= 1 ||
         !positiveInt(windowFrames) || windowFrames > 10000 || !positiveInt(downWindows) ||
+        (assumeAxis !== null && !["cpu","gpu"].includes(assumeAxis)) ||
         !positiveInt(upWindows) || !Number.isSafeInteger(cooldownFrames) || cooldownFrames < 0)
       throw new RangeError("invalid quality policy");
     if (!Array.isArray(controls) || !controls.length || controls.length > 64) throw new RangeError("controls required");
     this.#controls = Array.from(controls,control);
     if (new Set(this.#controls.map(c => c.key)).size !== controls.length) throw new Error("duplicate control");
-    this.#policy = {targetMs,memoryBudgetMiB,windowFrames,downWindows,upWindows,cooldownFrames,overloadRatio,recoveryRatio};
+    this.#policy = {targetMs,memoryBudgetMiB,windowFrames,downWindows,upWindows,cooldownFrames,overloadRatio,recoveryRatio,assumeAxis};
     this.setPreferences(preferences === undefined ? {mode:"auto", ceilings:Object.fromEntries(
       this.#controls.map(c => [c.key,c.levels.length-1]))} : preferences);
   }
@@ -141,6 +142,11 @@ export class AdaptiveQuality {
     else if (metrics.frame_ms > p.targetMs * p.overloadRatio) {
       const cpu = metrics.cpu_ms ?? 0, gpu = metrics.gpu_ms ?? 0;
       reason = Math.max(cpu,gpu) < p.targetMs ? "unattributed" : (gpu >= cpu ? "gpu" : "cpu");
+      // Browsers often expose neither timer. Only an explicit host choice fills that gap.
+      if (p.assumeAxis && metrics.cpu_ms == null && metrics.gpu_ms == null) {
+        reason = p.assumeAxis;
+        report.assumed = true;
+      }
     } else if (this.#debt.length && metrics.frame_ms <= p.targetMs * 1.02) {
       // Only restore when the original pressure sensor confirms headroom.
       const last = this.#debt[this.#debt.length-1];
@@ -151,6 +157,8 @@ export class AdaptiveQuality {
         cpu: low(metrics.cpu_ms,p.targetMs),
         gpu: low(metrics.gpu_ms,p.targetMs)
       };
+      if (last.axis === p.assumeAxis && metrics.cpu_ms == null && metrics.gpu_ms == null)
+        margin[last.axis] = low(metrics.frame_ms,p.targetMs);
       if (margin[last.axis] && [metrics.cpu_ms,metrics.gpu_ms].every(v => v == null || low(v,p.targetMs)) &&
           (p.memoryBudgetMiB == null || metrics.memory_mib == null || low(metrics.memory_mib,p.memoryBudgetMiB)))
         reason = "recover";
