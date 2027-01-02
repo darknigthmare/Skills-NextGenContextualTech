@@ -15,7 +15,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine",
       "use_when": "GPU-bound scenes with temporal history",
-      "validation": "Inspect ghosting, disocclusion, stability and frame time"
+      "validation": "Inspect ghosting, disocclusion, stability and frame time",
+      "dimension": "3d"
     },
     {
       "id": "gpu-culling",
@@ -30,7 +31,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/performance/multi_draw_indirect/README.html",
       "use_when": "Scenes with many visibility tests or CPU submission pressure",
-      "validation": "Compare visible object lists including fast camera movement and GPU timing"
+      "validation": "Compare visible object lists including fast camera movement and GPU timing",
+      "dimension": "3d"
     },
     {
       "id": "world-streaming",
@@ -75,7 +77,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-texturing-in-unreal-engine",
       "use_when": "Large texture sets with sparse visible working sets",
-      "validation": "Measure cache misses, texture pop-in and memory"
+      "validation": "Measure cache misses, texture pop-in and memory",
+      "dimension": "3d"
     },
     {
       "id": "floating-origin",
@@ -103,7 +106,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "High geometry submission costs on supported hardware",
-      "validation": "Compare geometry throughput and conventional path"
+      "validation": "Compare geometry throughput and conventional path",
+      "dimension": "3d"
     },
     {
       "id": "variable-rate-shading",
@@ -117,7 +121,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "GPU shading bottleneck with appropriate spatial quality regions",
-      "validation": "Inspect boundaries, motion and readability"
+      "validation": "Inspect boundaries, motion and readability",
+      "dimension": "3d"
     },
     {
       "id": "clustered-shading",
@@ -131,7 +136,8 @@
       "maturity": "verify-per-engine",
       "source": "https://research.chalmers.se/en/publication/161725",
       "use_when": "Many lights affecting simultaneous objects",
-      "validation": "Check cluster overflow, transparency and GPU timing"
+      "validation": "Check cluster overflow, transparency and GPU timing",
+      "dimension": "3d"
     },
     {
       "id": "path-tracing",
@@ -146,7 +152,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine",
       "use_when": "Optional high-quality lighting or reference/offline renders",
-      "validation": "Measure temporal convergence, noise and hardware cost"
+      "validation": "Measure temporal convergence, noise and hardware cost",
+      "dimension": "3d"
     },
     {
       "id": "gpu-particles",
@@ -175,7 +182,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/community/learning/tutorials/npax/unreal-engine-debuter-avec-la-correspondance-des-mouvements",
       "use_when": "Characters requiring varied fluid locomotion",
-      "validation": "Inspect transitions, data coverage and foot sliding"
+      "validation": "Inspect transitions, data coverage and foot sliding",
+      "dimension": "3d"
     },
     {
       "id": "texture-streaming",
@@ -233,7 +241,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/xr/openxr_settings.html",
       "use_when": "Supported XR devices with constrained stereo render budgets",
-      "validation": "Test comfort, clarity and actual device support"
+      "validation": "Test comfort, clarity and actual device support",
+      "dimension": "3d"
     },
     {
       "id": "predictive-streaming",
@@ -336,7 +345,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine",
       "use_when": "Scenes with many objects outside view",
-      "validation": "Compare visible lists and CPU/GPU frame time across camera paths"
+      "validation": "Compare visible lists and CPU/GPU frame time across camera paths",
+      "dimension": "3d"
     },
     {
       "id": "occlusion-culling",
@@ -351,7 +361,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine",
       "use_when": "Dense urban or interior levels",
-      "validation": "Test fast camera changes and false-negative visibility"
+      "validation": "Test fast camera changes and false-negative visibility",
+      "dimension": "3d"
     },
     {
       "id": "backface-culling",
@@ -366,7 +377,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/spec/latest/chapters/primsrast.html",
       "use_when": "Opaque closed meshes",
-      "validation": "Verify mirrored transforms and intentionally two-sided materials"
+      "validation": "Verify mirrored transforms and intentionally two-sided materials",
+      "dimension": "3d"
     },
     {
       "id": "instanced-rendering",
@@ -396,7 +408,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine",
       "use_when": "Large scenes with extensive distant geometry",
-      "validation": "Test silhouette transitions and proxy memory"
+      "validation": "Test silhouette transitions and proxy memory",
+      "dimension": "3d"
     },
     {
       "id": "impostors",
@@ -411,7 +424,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine",
       "use_when": "Distant vegetation or repeated props",
-      "validation": "Inspect angle transitions and lighting mismatch"
+      "validation": "Inspect angle transitions and lighting mismatch",
+      "dimension": "3d"
     },
     {
       "id": "indirect-drawing",
@@ -441,7 +455,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine",
       "use_when": "Dense meshes on capable systems",
-      "validation": "Measure memory residency and compatibility across materials"
+      "validation": "Measure memory residency and compatibility across materials",
+      "dimension": "3d"
     },
     {
       "id": "probe-global-illumination",
@@ -456,7 +471,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
       "use_when": "Scenes needing indirect light with bounded cost",
-      "validation": "Check leakage and changing light response"
+      "validation": "Check leakage and changing light response",
+      "dimension": "3d"
     },
     {
       "id": "dynamic-global-illumination",
@@ -471,7 +487,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine",
       "use_when": "Dynamic lighting or environments",
-      "validation": "Compare temporal stability and GPU frame time"
+      "validation": "Compare temporal stability and GPU frame time",
+      "dimension": "3d"
     },
     {
       "id": "screen-space-reflections",
@@ -486,7 +503,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
       "use_when": "Visible glossy surfaces",
-      "validation": "Inspect offscreen gaps and roughness artifacts"
+      "validation": "Inspect offscreen gaps and roughness artifacts",
+      "dimension": "3d"
     },
     {
       "id": "volumetric-lighting",
@@ -501,7 +519,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html",
       "use_when": "Atmospheric beams and fog",
-      "validation": "Check sampling noise and fill-rate"
+      "validation": "Check sampling noise and fill-rate",
+      "dimension": "3d"
     },
     {
       "id": "virtual-shadow-maps",
@@ -516,7 +535,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/virtual-shadow-maps-in-unreal-engine",
       "use_when": "Detailed shadows in dense scenes",
-      "validation": "Measure cache invalidation and moving casters"
+      "validation": "Measure cache invalidation and moving casters",
+      "dimension": "3d"
     },
     {
       "id": "terrain-clipmaps",
@@ -531,7 +551,8 @@
       "maturity": "verify-per-engine",
       "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
       "use_when": "Large continuous terrains",
-      "validation": "Test seams and memory during travel"
+      "validation": "Test seams and memory during travel",
+      "dimension": "3d"
     },
     {
       "id": "asynchronous-asset-loading",
@@ -577,7 +598,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
       "use_when": "Planetary or outdoor environments",
-      "validation": "Test horizon color continuity and altitude transitions"
+      "validation": "Test horizon color continuity and altitude transitions",
+      "dimension": "3d"
     },
     {
       "id": "weather-simulation",
@@ -607,7 +629,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/gasgiant/FFT-Ocean",
       "use_when": "Large ocean surfaces",
-      "validation": "Test continuity, spectral artifacts and GPU cost"
+      "validation": "Test continuity, spectral artifacts and GPU cost",
+      "dimension": "3d"
     },
     {
       "id": "shallow-water-simulation",
@@ -637,7 +660,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/foliage-mode-in-unreal-engine",
       "use_when": "Large foliage populations",
-      "validation": "Test wind bounds, cell culling and draw counts"
+      "validation": "Test wind bounds, cell culling and draw counts",
+      "dimension": "3d"
     },
     {
       "id": "spatial-partitioning",
@@ -1104,7 +1128,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Large geometry transfers",
-      "validation": "Verify geometric error and decode latency"
+      "validation": "Verify geometric error and decode latency",
+      "dimension": "3d"
     },
     {
       "id": "asset-content-cache",
@@ -1180,7 +1205,8 @@
       "maturity": "verify-per-engine",
       "source": "https://cesium.com/learn/cesiumjs/ref-doc/CesiumTerrainProvider.html",
       "use_when": "Region-scale elevation models",
-      "validation": "Test seams and height datum consistency"
+      "validation": "Test seams and height datum consistency",
+      "dimension": "3d"
     },
     {
       "id": "virtualized-lists",
@@ -1285,7 +1311,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Large meshes need compact, individually cullable clusters",
-      "validation": "Measure cluster occupancy, false culls, index cost and silhouette stability"
+      "validation": "Measure cluster occupancy, false culls, index cost and silhouette stability",
+      "dimension": "3d"
     },
     {
       "id": "vertex-remapping",
@@ -1299,7 +1326,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Equivalent imported vertices inflate geometry",
-      "validation": "Check skin weights, seams and split normals survive remapping"
+      "validation": "Check skin weights, seams and split normals survive remapping",
+      "dimension": "3d"
     },
     {
       "id": "vertex-cache-reordering",
@@ -1313,7 +1341,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Repeated vertex shader work dominates indexed meshes",
-      "validation": "Measure post-transform reuse and vertex invocations on target GPUs"
+      "validation": "Measure post-transform reuse and vertex invocations on target GPUs",
+      "dimension": "3d"
     },
     {
       "id": "overdraw-reordering",
@@ -1328,7 +1357,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Opaque faces frequently hide one another",
-      "validation": "Compare fragment invocations, vertex locality and alpha exclusion"
+      "validation": "Compare fragment invocations, vertex locality and alpha exclusion",
+      "dimension": "3d"
     },
     {
       "id": "vertex-fetch-reordering",
@@ -1342,7 +1372,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Large vertex buffers saturate memory bandwidth",
-      "validation": "Measure bytes fetched and verify each remapped vertex stream"
+      "validation": "Measure bytes fetched and verify each remapped vertex stream",
+      "dimension": "3d"
     },
     {
       "id": "vertex-quantization",
@@ -1357,7 +1388,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Geometry downloads or vertex bandwidth exceed budget",
-      "validation": "Check normal and position error, UV seams and shared tile boundaries"
+      "validation": "Check normal and position error, UV seams and shared tile boundaries",
+      "dimension": "3d"
     },
     {
       "id": "degenerate-triangle-filtering",
@@ -1371,7 +1403,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Imported or quantized triangles collapse to zero area",
-      "validation": "Compare primitive count, winding, morph extremes and picking IDs"
+      "validation": "Compare primitive count, winding, morph extremes and picking IDs",
+      "dimension": "3d"
     },
     {
       "id": "shadow-index-buffer",
@@ -1385,7 +1418,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/zeux/meshoptimizer",
       "use_when": "Split UVs duplicate vertices in depth-only passes",
-      "validation": "Compare silhouette, skinned depth and alpha-cutout behavior"
+      "validation": "Compare silhouette, skinned depth and alpha-cutout behavior",
+      "dimension": "3d"
     },
     {
       "id": "mesh-distance-lod",
@@ -1400,7 +1434,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html",
       "use_when": "Individual distant meshes dominate triangle throughput",
-      "validation": "Inspect screen-space transition error at multiple resolutions and fields of view"
+      "validation": "Inspect screen-space transition error at multiple resolutions and fields of view",
+      "dimension": "3d"
     },
     {
       "id": "terrain-tessellation",
@@ -1415,7 +1450,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "Camera can approach terrain closer than the base mesh supports",
-      "validation": "Inspect edge factors and cracks across neighboring patches"
+      "validation": "Inspect edge factors and cracks across neighboring patches",
+      "dimension": "3d"
     },
     {
       "id": "descriptor-indexing",
@@ -1460,7 +1496,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/README.html",
       "use_when": "Mobile bandwidth is dominated by intermediate buffers",
-      "validation": "Compare tile stores, resolves and attachment lifetime"
+      "validation": "Compare tile stores, resolves and attachment lifetime",
+      "dimension": "3d"
     },
     {
       "id": "shader-specialization",
@@ -1533,7 +1570,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/api/oit_depth_peeling/README.html",
       "use_when": "Intersecting translucent surfaces sort incorrectly",
-      "validation": "Compare layered reference, maximum passes and GPU cost"
+      "validation": "Compare layered reference, maximum passes and GPU cost",
+      "dimension": "3d"
     },
     {
       "id": "per-pixel-linked-lists",
@@ -1548,7 +1586,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.vulkan.org/samples/latest/samples/api/oit_linked_lists/README.html",
       "use_when": "Overlapping particles or glass require order-independent compositing",
-      "validation": "Stress fragment pool overflow, ordering and bandwidth"
+      "validation": "Stress fragment pool overflow, ordering and bandwidth",
+      "dimension": "3d"
     },
     {
       "id": "sparse-textures",
@@ -1579,7 +1618,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIA-RTX/RTXDI/blob/main/Doc/Integration.md",
       "use_when": "Sampling many changing lights dominates direct illumination",
-      "validation": "Compare variance, bias, disocclusion and moving-light latency"
+      "validation": "Compare variance, bias, disocclusion and moving-light latency",
+      "dimension": "3d"
     },
     {
       "id": "restir-indirect",
@@ -1595,7 +1635,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIA-RTX/RTXDI/blob/main/Doc/RestirGI.md",
       "use_when": "Low-sample indirect lighting is noisy on moving scenes",
-      "validation": "Measure ghost trails, energy drift and temporal stability against reference"
+      "validation": "Measure ghost trails, energy drift and temporal stability against reference",
+      "dimension": "3d"
     },
     {
       "id": "ddgi",
@@ -1610,7 +1651,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
       "use_when": "Probe lighting must respond to geometry or lighting changes",
-      "validation": "Inspect wall leaks, update latency and irradiance under moving occluders"
+      "validation": "Inspect wall leaks, update latency and irradiance under moving occluders",
+      "dimension": "3d"
     },
     {
       "id": "probe-relocation",
@@ -1625,7 +1667,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
       "use_when": "Regular probe grids place samples inside solids",
-      "validation": "Inspect probe displacements, dark zones and thin-wall leaks"
+      "validation": "Inspect probe displacements, dark zones and thin-wall leaks",
+      "dimension": "3d"
     },
     {
       "id": "probe-classification",
@@ -1640,7 +1683,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/NVIDIAGameWorks/RTXGI-DDGI/blob/main/docs/DDGIVolume.md",
       "use_when": "Inactive irradiance probes consume tracing time",
-      "validation": "Track skipped probes and reactivation latency after geometry changes"
+      "validation": "Track skipped probes and reactivation latency after geometry changes",
+      "dimension": "3d"
     },
     {
       "id": "radiance-cascades",
@@ -1670,7 +1714,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
       "use_when": "Small-scale contact shadows lack definition",
-      "validation": "Inspect halos, edge loss, double-darkening and GPU time"
+      "validation": "Inspect halos, edge loss, double-darkening and GPU time",
+      "dimension": "3d"
     },
     {
       "id": "screen-space-indirect-lighting",
@@ -1686,7 +1731,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
       "use_when": "Visible nearby surfaces need local color bounce",
-      "validation": "Compare screen-edge disappearance and energy stability in motion"
+      "validation": "Compare screen-edge disappearance and energy stability in motion",
+      "dimension": "3d"
     },
     {
       "id": "signed-distance-field-gi",
@@ -1701,7 +1747,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html",
       "use_when": "Large dynamic lighting regions can afford distance-field updates",
-      "validation": "Inspect thin walls, moving regions, leaks and update spikes"
+      "validation": "Inspect thin walls, moving regions, leaks and update spikes",
+      "dimension": "3d"
     },
     {
       "id": "cascaded-shadow-maps",
@@ -1716,7 +1763,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
       "use_when": "Directional shadow coverage spans widely varying distances",
-      "validation": "Inspect split transitions, shimmering and contact detail during travel"
+      "validation": "Inspect split transitions, shimmering and contact detail during travel",
+      "dimension": "3d"
     },
     {
       "id": "contact-hardening-shadows",
@@ -1731,7 +1779,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
       "use_when": "Penumbra width should vary with occluder distance",
-      "validation": "Compare near contact, distant softness and sample costs"
+      "validation": "Compare near contact, distant softness and sample costs",
+      "dimension": "3d"
     },
     {
       "id": "shadow-atlas",
@@ -1746,7 +1795,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
       "use_when": "Many local lights require a shared shadow budget",
-      "validation": "Inspect light priority, atlas churn, bleed and page resolution"
+      "validation": "Inspect light priority, atlas churn, bleed and page resolution",
+      "dimension": "3d"
     },
     {
       "id": "shadow-distance-fade",
@@ -1761,7 +1811,8 @@
       "maturity": "verify-per-engine",
       "source": "https://docs.godotengine.org/en/4.3/tutorials/3d/lights_and_shadows.html",
       "use_when": "Distant local shadows are costly or switch off abruptly",
-      "validation": "Inspect both directions of travel and readable gameplay cues"
+      "validation": "Inspect both directions of travel and readable gameplay cues",
+      "dimension": "3d"
     },
     {
       "id": "hdr-tonemapping",
@@ -1805,7 +1856,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
       "use_when": "Painted vehicles need a distinct coating response",
-      "validation": "Inspect grazing highlights, roughness and normal-map orientation"
+      "validation": "Inspect grazing highlights, roughness and normal-map orientation",
+      "dimension": "3d"
     },
     {
       "id": "material-anisotropy",
@@ -1820,7 +1872,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
       "use_when": "Brushed surfaces need directional highlights",
-      "validation": "Rotate the asset and inspect tangent seams and lobe orientation"
+      "validation": "Rotate the asset and inspect tangent seams and lobe orientation",
+      "dimension": "3d"
     },
     {
       "id": "material-transmission",
@@ -1834,7 +1887,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
       "use_when": "Transparent surfaces need energy-aware light transmission",
-      "validation": "Compare opaque borders, nested surfaces and mobile fallback"
+      "validation": "Compare opaque borders, nested surfaces and mobile fallback",
+      "dimension": "3d"
     },
     {
       "id": "material-variants",
@@ -1849,7 +1903,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
       "use_when": "Selectable paint or character options share geometry",
-      "validation": "Check each variant, unsupported clients and material lifetime"
+      "validation": "Check each variant, unsupported clients and material lifetime",
+      "dimension": "3d"
     },
     {
       "id": "material-sheen",
@@ -1863,7 +1918,8 @@
       "maturity": "verify-per-engine",
       "source": "https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md",
       "use_when": "Cloth and fabric require a fabric-like grazing response",
-      "validation": "Check bright edges, roughness response and target renderer fallback"
+      "validation": "Check bright edges, roughness response and target renderer fallback",
+      "dimension": "3d"
     },
     {
       "id": "gerstner-waves",
@@ -1968,7 +2024,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
       "use_when": "Flyable skies need cloud volume and parallax",
-      "validation": "Check near entry, horizon banding and frame cost across altitude"
+      "validation": "Check near entry, horizon banding and frame cost across altitude",
+      "dimension": "3d"
     },
     {
       "id": "cloud-shadow-maps",
@@ -1983,7 +2040,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
       "use_when": "Cloud cover should affect terrain lighting over large distances",
-      "validation": "Inspect horizon drift, moving patch aliasing and shadow map updates"
+      "validation": "Inspect horizon drift, moving patch aliasing and shadow map updates",
+      "dimension": "3d"
     },
     {
       "id": "cloud-empty-space-skipping",
@@ -1998,7 +2056,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine",
       "use_when": "Sparse clouds spend excessive work sampling empty regions",
-      "validation": "Compare silhouettes and coverage with skipping disabled, record sample count"
+      "validation": "Compare silhouettes and coverage with skipping disabled, record sample count",
+      "dimension": "3d"
     },
     {
       "id": "aerial-perspective-lut",
@@ -2013,7 +2072,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine",
       "use_when": "Long sight lines need depth-dependent atmospheric attenuation",
-      "validation": "Compare horizon gradients, ground-to-orbit transitions and LUT update cost"
+      "validation": "Compare horizon gradients, ground-to-orbit transitions and LUT update cost",
+      "dimension": "3d"
     },
     {
       "id": "implicit-tileset-indexing",
@@ -2073,7 +2133,8 @@
       "maturity": "verify-per-engine",
       "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
       "use_when": "Elevation LOD boundaries create visible jumps",
-      "validation": "Measure edge displacement and cracks across zoom reversals"
+      "validation": "Measure edge displacement and cracks across zoom reversals",
+      "dimension": "3d"
     },
     {
       "id": "clipmap-incremental-refill",
@@ -2088,7 +2149,8 @@
       "maturity": "verify-per-engine",
       "source": "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry",
       "use_when": "Camera motion invalidates small bands of an elevation cache",
-      "validation": "Test wraparound, teleports, frame spikes and bytes uploaded per move"
+      "validation": "Test wraparound, teleports, frame spikes and bytes uploaded per move",
+      "dimension": "3d"
     },
     {
       "id": "tile-terrain-autoconnection",
@@ -2178,7 +2240,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/community/learning/tutorials/npax/unreal-engine-debuter-avec-la-correspondance-des-mouvements",
       "use_when": "Large motion databases need nearest pose selection",
-      "validation": "Measure query latency, candidate consistency and foot sliding"
+      "validation": "Measure query latency, candidate consistency and foot sliding",
+      "dimension": "3d"
     },
     {
       "id": "trajectory-features",
@@ -2193,7 +2256,8 @@
       "maturity": "verify-per-engine",
       "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/Animation/PoseSearch/PoseSearchGenerateTrajectory?application_version=5.4",
       "use_when": "Locomotion selection should anticipate turns and stops",
-      "validation": "Test abrupt reversals, start-stop responsiveness and history reset"
+      "validation": "Test abrupt reversals, start-stop responsiveness and history reset",
+      "dimension": "3d"
     },
     {
       "id": "animation-budgeting",
@@ -2809,7 +2873,8 @@
       "maturity": "verify-per-engine",
       "source": "https://www.gafferongames.com/post/snapshot_compression/",
       "use_when": "Many replicated rotations dominate snapshot size",
-      "validation": "Bound angular error over full turns and check sign discontinuities"
+      "validation": "Bound angular error over full turns and check sign discontinuities",
+      "dimension": "3d"
     },
     {
       "id": "replication-priority-accumulator",
@@ -3066,6 +3131,51 @@
       "source": "https://developer.android.com/games/optimize/adpf",
       "use_when": "Sustained device heat changes available performance",
       "validation": "Trace steady-state temperature, quality oscillations and recovery on real hardware"
+    },
+    {
+      "id": "fixed-timestep",
+      "domain": "simulation",
+      "prerequisites": [
+        "monotonic-clock",
+        "separate-simulation-step"
+      ],
+      "alternatives": [
+        "clamped-variable-timestep"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://gafferongames.com/post/fix_your_timestep/",
+      "use_when": "Game speed or physics changes with the display refresh rate or after a stall",
+      "validation": "Drive the loop at 60, 120 and 30 Hz for the same duration and compare final states; check the cap after a long pause"
+    },
+    {
+      "id": "prerendered-effect-sprites",
+      "domain": "2d",
+      "prerequisites": [
+        "profiled-effect-cost",
+        "bounded-effect-variants"
+      ],
+      "alternatives": [
+        "per-draw-effects",
+        "baked-sprite-art"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas",
+      "use_when": "The same glow, blur, shadow or composed shape is recomputed for many objects each frame",
+      "validation": "Compare pixels with the original effect in identical states, then measure frame time on the slowest target"
+    },
+    {
+      "id": "unified-pointer-input",
+      "domain": "web",
+      "prerequisites": [
+        "pointer-event-support"
+      ],
+      "alternatives": [
+        "separate-mouse-and-touch-handlers"
+      ],
+      "maturity": "verify-per-engine",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events",
+      "use_when": "A browser game must accept mouse, touch and pen with one code path",
+      "validation": "Drag with emulated and real touch, cancel the gesture, rotate the screen and check coordinate mapping"
     }
   ],
   "profiles": {
@@ -3214,6 +3324,7 @@
       "probe-global-illumination"
     ],
     "fighting-2d": [
+      "fixed-timestep",
       "sprite-batching",
       "sprite-atlas",
       "pixel-perfect-rendering",
@@ -3231,6 +3342,7 @@
       "offline-audio-rendering"
     ],
     "horde-survival": [
+      "fixed-timestep",
       "crowd-simulation",
       "spatial-partitioning",
       "object-pooling",
@@ -3378,14 +3490,17 @@
       "virtual-texturing"
     ],
     "web": [
-      "webgpu-backend",
-      "offscreen-canvas",
-      "web-workers",
-      "wasm-compute",
-      "texture-compression",
-      "mesh-compression",
-      "asset-content-cache",
       "frame-pacing-instrumentation",
+      "fixed-timestep",
+      "long-task-observation",
+      "unified-pointer-input",
+      "web-workers",
+      "offscreen-canvas",
+      "texture-compression",
+      "asset-content-cache",
+      "webgpu-backend",
+      "wasm-compute",
+      "mesh-compression",
       "vertex-remapping",
       "vertex-fetch-reordering",
       "vertex-quantization",
@@ -3400,8 +3515,7 @@
       "parallel-shader-compilation",
       "async-gpu-readback",
       "framebuffer-discard",
-      "service-worker-cache",
-      "long-task-observation"
+      "service-worker-cache"
     ],
     "general-app": [
       "virtualized-lists",
@@ -3447,13 +3561,15 @@
       "persistent-destruction"
     ],
     "mobile": [
+      "frame-pacing-instrumentation",
+      "fixed-timestep",
+      "unified-pointer-input",
+      "dynamic-resolution",
       "sprite-batching",
       "texture-compression",
       "mesh-compression",
       "instanced-rendering",
-      "dynamic-resolution",
       "shader-variant-reduction",
-      "frame-pacing-instrumentation",
       "vertex-remapping",
       "vertex-cache-reordering",
       "overdraw-reordering",
@@ -3468,11 +3584,14 @@
       "backface-culling"
     ],
     "2d-world": [
+      "fixed-timestep",
+      "spatial-partitioning",
+      "prerendered-effect-sprites",
+      "pixel-perfect-rendering",
       "sprite-atlas",
       "sprite-batching",
-      "tile-chunk-streaming",
-      "pixel-perfect-rendering",
       "object-pooling",
+      "tile-chunk-streaming",
       "audio-voice-virtualization",
       "radiance-cascades",
       "selective-bloom",

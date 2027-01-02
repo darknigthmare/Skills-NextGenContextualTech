@@ -21,10 +21,10 @@ CUES = {
     "geospatial": ("open ?street ?map|earth centralisations?|geospatial|geographique|map ?libre|geodetic|cesium|ecef|wgs84", "gps|osm|latitude", "longitude|map tiles?|cartographie|geolocalisation"),
     "web": ("web ?gl2?|web ?gpu|html5|html ?canvas ?element|request ?animation ?frame|jouer dans le navigateur|web hors ligne|jeu web|web game|web app|navigator gpu", "browser|navigateur", "javascript|typescript|canvas"),
     "general-app": ("application web|web application|desktop application|application mobile|productivity app|gestion de depenses|expense tracker|outil de gestion", "dashboard|tableau de bord", "forms?|formulaire|tables?|data grid"),
-    "multiplayer": ("multiplayer|multijoueur|mode cooperatif|cooperatif et solo|netcode|networkreconciliation|replicatedusing", "authoritative|serveur autoritaire|game server|serveur de jeu|server tick", "players?|joueurs?|matchmaking|replication"),
+    "multiplayer": ("multiplayer|multijoueur|mode cooperatif|cooperatif et solo|netcode|networkreconciliation|replicatedusing", "authoritative|serveur autoritaire|game server|serveur de jeu|server tick", "(?:[2-9]|[1-9][0-9]+) (?:players|joueurs)|online players|joueurs en ligne|matchmaking|replication"),
     "temporal-gameplay": ("time travel|voyage temporel|voyage dans le temps|temporal gameplay|time shift|time rewind|superposer plusieurs epoques", "past|passe|rewind|rembobinage", "future|futur|timelines?|chronologie"),
-    "mobile": ("android|iphone|ipad|ios|react native|jeu mobile|mobile game", "mobile|smartphone", "touch|tactile|battery|batterie"),
-    "2d-world": ("metroidvania|side scroller|platformer|plateforme 2d|2d world|monde 2d|tilemaplayer", "2d|tilemap|tile map", "sprites?|platforms?|plateformes?|tilesets?|tuiles?"),
+    "mobile": ("android|iphone|ipad|ios|react native|jeu mobile|mobile game|(?:navigateurs?|browsers?|mobiles?|desktop|pc) (?:et|and|or|ou) (?:phones?|smartphones?|telephones?|tablets?|tablettes?|mobiles?)|(?:mobiles?|phones?|smartphones?|telephones?) (?:et|and|or|ou) (?:navigateurs?|browsers?|tablets?|tablettes?|desktop|pc)|(?:phones?|smartphones?|telephones?) (?:d )?(?:entree|bas|milieu) de gamme|low end (?:phones?|mobiles?|smartphones?)", "mobile|smartphones?|phones?", "touch|tactile|battery|batterie"),
+    "2d-world": ("metroidvania|side scroller|platformer|plateforme 2d|2d world|monde 2d|tilemaplayer|jeu (?:video )?(?:en )?2d|2d (?:[a-z]+ ){0,2}game", "2d|tilemap|tile map|pixel art", "sprites?|platforms?|plateformes?|tilesets?|tuiles?"),
 }
 COMPILED = {k:[re.compile(r"\b(?:"+expr+r")\b",re.I) for expr in v] for k,v in CUES.items()}
 FORMATS = {".glb", ".gltf", ".fbx", ".obj", ".png", ".ktx2", ".webp", ".blend", ".aseprite"}
@@ -38,6 +38,8 @@ ROLES = [
     ("img2threejs", ("img2threejs",), "prepare authorized 3D assets and measure rendering"),
     ("earth-centralisations", ("earth-centralisations","earth-centralisation"), "reuse coordinate and tile infrastructure"),
 ]
+SPATIAL_3D = {"open-world", "fps-tps", "racing", "vr-xr", "geospatial"}
+ENGINES_3D = {"Unreal", "three", "@babylonjs/core", "@react-three/fiber", "playcanvas", "cesium"}
 GAME = set(CUES)-{"web","mobile","general-app","geospatial"}
 
 # These are renderer/design scope decisions, never inferred device capabilities.
@@ -248,7 +250,7 @@ def infer(root, max_files=1500, max_total_bytes=8*1024*1024):
                             hits[key][j]=location
                         elif key not in negative_hints and (term := _match(pattern, clauses, negated=True)):
                             negative_hints[key] = {"profile": key, "term": term, "location": location, "interpretation": "Negated mention; not positive profile or capability evidence"}
-                for attr,expr in (("2d",r"\b(2d|sprites?|tilemap)\b"),("3d",r"\b(3d|mesh|three js|gltf)\b"),
+                for attr,expr in (("2d",r"\b(2d|sprites?|tilemap)\b"),("3d",r"\b(3d|mesh|three js|from three|babylon|perspective camera|node3d|gltf)\b"),
                                   ("art",r"\b(pixel art|stylized|photorealistic|photor[e]?aliste|cel shading|low poly)\b"),
                                   ("density",r"\b[0-9]+ (units|entities|agents|pnj|unites|entites)\b"),
                                   ("narrative",r"\b(quests?|quetes?|missions?|dialogues?|storyline)\b")):
@@ -269,6 +271,14 @@ def infer(root, max_files=1500, max_total_bytes=8*1024*1024):
             "automatic_exclusions": proposals,
             "scope":{"files":scanned,"bytes":total,"skipped":skipped,"limited":limit or bool(skipped)},
             "runtime_verified":False}
+
+
+def is_2d_only(context, profiles, engines=()):
+    """A 2D profile with no 3D profile, engine, asset or wording. Any doubt keeps 3D candidates."""
+    profiles = set(profiles)
+    return bool(profiles & {"2d-world", "fighting-2d"}) and not (
+        profiles & SPATIAL_3D or set(engines) & ENGINES_3D or "3d" in context["context_signals"]
+        or {".glb", ".gltf", ".fbx", ".obj", ".blend"} & set(context["asset_extensions"]))
 
 
 def routes(root, context, profiles):

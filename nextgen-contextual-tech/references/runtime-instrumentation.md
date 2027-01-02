@@ -9,7 +9,7 @@
 ## CSV import
 Normalize each row to one comparable measured frame. Required frame_ms is a positive number in milliseconds. Optional cpu_ms, gpu_ms and load_ms are milliseconds; memory_mib is MiB of the chosen consistent memory scope; draw_calls, triangles and active_entities are non-negative counts. Missing optional values remain null; zero is a measured zero only. The numeric range is finite, non-negative and at most 1e12 (frame_ms strictly positive).
 
-Copy assets/runtime/runtime-config.example.json and replace all placeholders. Example commands from the skill directory:
+Copy assets/runtime/runtime-config.example.json and replace all placeholders. Every key is mandatory and non-empty: scene, hardware, resolution ([width, height] integers), settings (object), build_mode, camera_path, seed (integer or string), clock, measurement_scope. Use "none" or "not applicable" where a field has no meaning. frame-recorder.mjs accepts an incomplete config, but the evaluator then rejects the capture. Example commands from the skill directory:
 ```bash
 python scripts/capture_runtime.py capture.csv --config config.json --capture-id before-01 --source engine-profiler --revision BASE_COMMIT --origin runtime --warmup-frames 120 > before-01.json
 python scripts/capture_runtime.py exported.csv --config config.json --capture-id before-02 --source engine-profiler --revision BASE_COMMIT --origin runtime --column "Frame (us)=frame_ms" --column "GPU (us)=gpu_ms" --scale frame_ms=0.001 --scale gpu_ms=0.001 > before-02.json
@@ -17,6 +17,8 @@ python scripts/capture_runtime.py exported.csv --config config.json --capture-id
 For the second command, map exact source headers and explicitly convert units; unknown headers must not be guessed. Use the same column maps, unit conversions, warmup policy and measurement source across a comparison. The examples demonstrate alternatives, not comparable captures. A plain canonical CSV with no mappings must have only documented metric columns. For Unreal, Unity, Godot, native engines or custom profilers, inspect the installed version's official export APIs and normalize the actual recorded columns; A Godot 4.x opt-in interval recorder and native smoke test are available; see [native runtime collection](native-runtime.md). Unity and Unreal collection still require project-specific integration. Do not treat raw per-pass or per-thread timings as automatically additive; resolve aggregation and sampling policy first.
 
 ## Web loop recorder
+To measure a browser game without editing it, use `node scripts/bench_web.mjs capture` ([2D web guide](web-2d.md)); it writes complete captures. Use the recorder below when the measurement must live in the project's own loop.
+
 assets/runtime/frame-recorder.mjs is a standalone ES module; it has no dependency on a framework. Instantiate FrameRecorder with captureId, source, revision, config, origin, warmupFrames and maxFrames. Pass the existing frame-boundary timestamp in milliseconds to sample(timestampMs, metrics). The first timestamp anchors the interval; warmup intervals are skipped and the following measured intervals are buffered. Never mix clocks or sample multiple times per frame. Use invalidate() on an intentional interruption (visibility/background, debugger pause, etc.) and repeat the trial; long uninterrupted stalls remain recorded. finish() returns a JSON-compatible capture. Missing GPU/CPU counters stay absent or null.
 
 ```js

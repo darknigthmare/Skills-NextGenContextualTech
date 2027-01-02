@@ -7,7 +7,7 @@ from pathlib import Path
 import audit_technologies
 from audit_technologies import audit
 from detect_project import detect
-from context_routes import infer, routes
+from context_routes import infer, is_2d_only, routes
 from recommend import recommend, execution_plan
 from project_config import load_config, resolve_context
 from validate_registry import validate
@@ -58,9 +58,15 @@ def report(root, *, profiles=None, domains=None, capabilities=None, blocked=None
                                 profiles, exclusions=decisions["exclusions"], priorities=decisions["priorities"], strict=True)
     if auto and not profiles:
         recommendations = []
+    entries = {entry["id"]: entry for entry in registry["entries"]}
+    detection = detect(root)
+    excluded_3d = []
+    if auto and is_2d_only(context, profiles, [e.get("candidate") for e in detection["evidence"]]):
+        excluded_3d = [r["technology"] for r in recommendations if entries[r["technology"]].get("dimension") == "3d"
+                       and r["status"] != "excluded" and r["technology"] not in decisions["capability_evidence"]]
+        recommendations = [r for r in recommendations if r["technology"] not in excluded_3d]
     result = audit(root, max_files=max_files, max_total_bytes=max_total_bytes)
     by_id = {f["technology"]: f for f in result["findings"]}
-    entries = {entry["id"]: entry for entry in registry["entries"]}
     selected = {row["technology"] for row in recommendations}
     candidates = []
     for key in dict.fromkeys([*by_id, *entries]):
@@ -86,10 +92,10 @@ def report(root, *, profiles=None, domains=None, capabilities=None, blocked=None
              "scanner_sha256": hashlib.sha256(Path(audit_technologies.__file__).read_bytes()).hexdigest(),
              "max_files": max_files, "max_total_bytes": max_total_bytes,
              "interpretation": "Selected root and its descendants. Configuration is root-local; run discovered projects individually for separate decisions."}
-    return {"schema_version": 1, "project": str(root), "project_detection": detect(root),
+    return {"schema_version": 1, "project": str(root), "project_detection": detection,
             "candidates": candidates, "recommendations": recommendations,
             "routing": routes(root, context, profiles), "inference": context,
-            "context": decisions, "configuration": config_metadata, "audit_scope": scope,
+            "context": {**decisions, "excluded_3d": excluded_3d}, "configuration": config_metadata, "audit_scope": scope,
             "exclusions": [{"technology": key, **value, "origin": decisions["exclusion_origins"][key]} for key, value in sorted(decisions["exclusions"].items())],
             "execution_plan": execution_plan(registry, recommendations),
             "coverage": result["coverage"], "skipped_files": result["skipped_files"],
@@ -99,13 +105,13 @@ def report(root, *, profiles=None, domains=None, capabilities=None, blocked=None
 FOCUS = {
     "streaming": ["world-streaming", "tile-chunk-streaming", "geospatial-tiles", "predictive-streaming",
                   "asynchronous-asset-loading", "texture-streaming", "asset-content-cache", "terrain-clipmaps"],
-    "cpu": ["spatial-partitioning", "offscreen-simulation", "animation-budgeting", "object-pooling",
+    "cpu": ["spatial-partitioning", "prerendered-effect-sprites", "fixed-timestep", "offscreen-simulation", "animation-budgeting", "object-pooling",
             "web-workers", "sprite-batching", "job-system", "instanced-rendering", "virtualized-lists"],
     "gpu": ["frustum-culling","occlusion-culling","mesh-distance-lod","hierarchical-lod","sprite-batching",
             "dynamic-resolution","texture-compression","variable-rate-shading","impostors"],
     "memory": ["gpu-memory-budgeting","asset-content-cache","texture-compression","texture-streaming",
                "mesh-compression","sprite-atlas","object-pooling","animation-compression","world-streaming"],
-    "stutter": ["frame-pacing-instrumentation","long-task-observation","shader-precache","parallel-shader-compilation",
+    "stutter": ["frame-pacing-instrumentation","fixed-timestep","long-task-observation","shader-precache","parallel-shader-compilation",
                 "asynchronous-asset-loading","predictive-streaming","object-pooling","deterministic-replay"],
 }
 
@@ -123,7 +129,10 @@ def brief(result, limit=10, focus=None):
     for row in queue[:limit]:
         source=lookup[row["technology"]]
         selected.append({**row,"source":source["source"],"evidence":source["evidence"][:3]})
-    return {k:result[k] for k in ("schema_version", "project_detection","context","configuration","audit_scope","inference","coverage","routing","runtime_verified", "exclusions")} | {
+    found=[r for r in result["routing"] if r["status"]!="not_found"]
+    return {k:result[k] for k in ("schema_version", "project_detection","configuration","audit_scope","inference","coverage","runtime_verified", "exclusions")} | {
+        "context":{**result["context"],"excluded_3d":len(result["context"]["excluded_3d"])},
+        "routing":found,"missing_collaborators":[r["role"] for r in result["routing"] if r["status"]=="not_found"],
         "focus":focus,"recommendations":selected,"more_for_review":len(queue)-len(selected),
         "blocked":[r["technology"] for r in rows if r["status"]=="blocked"],
         "declared_available":[r["technology"] for r in rows if r["declared_available"]],

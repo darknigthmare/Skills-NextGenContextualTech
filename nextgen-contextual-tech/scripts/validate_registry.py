@@ -36,6 +36,8 @@ def validate(data):
         for field in ("use_when", "validation"):
             if field in entry and (not isinstance(entry[field], str) or not entry[field].strip()):
                 errors.append(f"{key}: invalid {field}")
+        if "dimension" in entry and entry["dimension"] != "3d":
+            errors.append(f"{key}: invalid dimension")
         deps = entry.get("prerequisites")
         graph[key] = [x for x in deps if isinstance(x,str)] if isinstance(deps,list) else []
     profiles = data.get("profiles", {})
