@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "timeline",
+  "parameters": {
+    "clock": {
+      "kind": "monotonic",
+      "id": "synthetic-fixture",
+      "unit": "ms"
+    },
+    "capture_start_ms": 0,
+    "capture_end_ms": 120,
+    "warmup_ms": 50,
+    "frames": [
+      {
+        "frame_id": "a",
+        "start_ms": 0,
+        "end_ms": 10
+      },
+      {
+        "frame_id": "stall",
+        "start_ms": 10,
+        "end_ms": 110
+      },
+      {
+        "frame_id": "b",
+        "start_ms": 110,
+        "end_ms": 120
+      }
+    ],
+    "intervals": [
+      {
+        "interval_id": "pause-1",
+        "start_ms": 60,
+        "end_ms": 80,
+        "kind": "pause",
+        "reason": "synthetic pause inside a retained stall"
+      }
+    ]
+  }
+}

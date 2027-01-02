@@ -1,0 +1,812 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NextGen descriptive runtime diagnostics request v1",
+  "description": "Structural contract. The Python validator additionally enforces timestamp ordering, unique identifiers, cross-record references, finite numbers, bounded nested configuration, consistent policies and total sample limits. No implicit filtering.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "stutters"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "samples_ms",
+            "budget_ms"
+          ],
+          "properties": {
+            "samples_ms": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000000.0
+              }
+            },
+            "budget_ms": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "repetitions"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "captures"
+          ],
+          "properties": {
+            "captures": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "items": {
+                "$ref": "#/$defs/capture"
+              }
+            },
+            "metric": {
+              "type": "string",
+              "pattern": "^(frame_ms|cpu_ms|gpu_ms|memory_mib|draw_calls|triangles|active_entities|load_ms)\\.(median|p95|p99|max)$"
+            },
+            "max_cv_percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "min_runs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 1000
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "paired"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "before",
+            "after",
+            "pairs"
+          ],
+          "properties": {
+            "before": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "items": {
+                "$ref": "#/$defs/capture"
+              }
+            },
+            "after": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "items": {
+                "$ref": "#/$defs/capture"
+              }
+            },
+            "pairs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pair_id",
+                  "before_capture_id",
+                  "after_capture_id"
+                ],
+                "properties": {
+                  "pair_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "before_capture_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "after_capture_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            },
+            "metric": {
+              "type": "string",
+              "pattern": "^(frame_ms|cpu_ms|gpu_ms|memory_mib|draw_calls|triangles|active_entities|load_ms)\\.(median|p95|p99|max)$"
+            },
+            "min_pairs": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 1000
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "timeline"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clock",
+            "capture_start_ms",
+            "capture_end_ms",
+            "frames",
+            "warmup_ms",
+            "intervals"
+          ],
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "capture_start_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "capture_end_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "frames": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "frame_id",
+                  "start_ms",
+                  "end_ms"
+                ],
+                "properties": {
+                  "frame_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "start_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  },
+                  "end_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  }
+                }
+              }
+            },
+            "warmup_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "intervals": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "interval_id",
+                  "start_ms",
+                  "end_ms",
+                  "kind",
+                  "reason"
+                ],
+                "properties": {
+                  "interval_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "start_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  },
+                  "end_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  },
+                  "kind": {
+                    "enum": [
+                      "pause",
+                      "invalid"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "memory_soak"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clock",
+            "capture_start_ms",
+            "capture_end_ms",
+            "samples",
+            "memory_scope",
+            "min_duration_ms",
+            "min_coverage_ratio",
+            "max_gap_ms",
+            "max_growth_mib_per_min"
+          ],
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "capture_start_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "capture_end_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "samples": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at_ms",
+                  "memory_mib"
+                ],
+                "properties": {
+                  "at_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  },
+                  "memory_mib": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000000000.0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "memory_scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "min_duration_ms": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "min_coverage_ratio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "max_gap_ms": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "max_growth_mib_per_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "min_samples": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 100000
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "outliers"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "samples_ms"
+          ],
+          "properties": {
+            "samples_ms": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000000000000.0
+              }
+            },
+            "iqr_multiplier": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "input_latency"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clock",
+            "inputs",
+            "presentations",
+            "input_source",
+            "presentation_source"
+          ],
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "inputs": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_id",
+                  "clock_id",
+                  "at_ms"
+                ],
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "clock_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "at_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  }
+                }
+              }
+            },
+            "presentations": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "event_id",
+                  "clock_id",
+                  "at_ms"
+                ],
+                "properties": {
+                  "event_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "clock_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "at_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  }
+                }
+              }
+            },
+            "input_source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "presentation_source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "min_events": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "kind",
+        "parameters"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "const": 1
+        },
+        "kind": {
+          "const": "network"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clock",
+            "packets",
+            "capture_end_ms",
+            "timeout_ms",
+            "observation_complete"
+          ],
+          "properties": {
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "packets": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "packet_id",
+                  "sequence",
+                  "clock_id",
+                  "sent_ms",
+                  "received_ms",
+                  "outcome"
+                ],
+                "properties": {
+                  "packet_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "sequence": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "clock_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "\\S"
+                  },
+                  "sent_ms": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000.0
+                  },
+                  "received_ms": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1000000000000.0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "outcome": {
+                    "enum": [
+                      "received",
+                      "timeout",
+                      "pending",
+                      "unknown"
+                    ]
+                  }
+                }
+              }
+            },
+            "capture_end_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "timeout_ms": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000000000.0
+            },
+            "observation_complete": {
+              "type": "boolean"
+            },
+            "min_packets": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 100000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "unit"
+      ],
+      "properties": {
+        "kind": {
+          "const": "monotonic"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "const": "ms"
+        }
+      }
+    },
+    "capture": {
+      "allOf": [
+        {
+          "$ref": "runtime-capture.schema.json"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "capture_id",
+            "source",
+            "revision",
+            "origin",
+            "config",
+            "warmup_frames",
+            "invalidated_intervals",
+            "frames"
+          ],
+          "properties": {
+            "version": {},
+            "capture_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "\\S"
+            },
+            "origin": {},
+            "config": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "scene",
+                "hardware",
+                "resolution",
+                "settings",
+                "build_mode",
+                "camera_path",
+                "seed",
+                "clock",
+                "measurement_scope"
+              ],
+              "properties": {
+                "scene": {},
+                "hardware": {},
+                "resolution": {},
+                "settings": {},
+                "build_mode": {},
+                "camera_path": {},
+                "seed": {},
+                "clock": {},
+                "measurement_scope": {}
+              }
+            },
+            "warmup_frames": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "invalidated_intervals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "frames": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100000,
+              "items": {
+                "type": "object"
+              }
+            },
+            "normalization": {}
+          }
+        }
+      ]
+    }
+  }
+}

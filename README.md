@@ -2,6 +2,30 @@
 
 Portable Agent Skill for context-sensitive AAA engineering, technology discovery, validation and cross-project reuse.
 
+## 3.0.0-rc.2 — 50 implemented improvements
+
+This release adds 50 traceable changes across project context, asset validation, runtime diagnostics, evidence tooling and distribution. See [the complete implementation ledger](docs/IMPROVEMENTS_50.md) and its [machine-readable source/test mapping](nextgen-contextual-tech/assets/improvements-50.json). Each item links to implementation files and named regression tests.
+
+Local release validation: **321 tests passed, zero skipped** (284 Python, 37 Node), with native Blender 4.3.2 and Godot 4.8 fixture tests. See [the validation record](docs/VALIDATION_3.0.0-rc.2.json). An independent fixture evaluation also checked non-game projects, constrained Canvas 2D, monorepo isolation and the report/evidence workflow. This does not establish consumer-game performance or native Codex/Claude activation.
+
+- Root-local `.nextgen.json` decisions, bounded monorepo discovery, sourced capability declarations, exclusions, prerequisite order and conservative before/after audits.
+- Deeper glTF geometry/material/rig/animation inspection, world bounds, mip-chain estimates, LOD comparison and explicit asset budgets.
+- Stutter, repeated-trial, paired-run, timeline, memory, outlier, input-latency and network diagnostics; resumable quality state and simulation backlog forecasts.
+- A unified CLI, local doctor, redacted HTML/Markdown/SARIF, evidence manifests, five-category acceptance and read-only workflow orchestration.
+- Reproducible ZIP packaging, session-pinned revisions, cooperative cache locks, protected pruning, two-client rollback, stronger resource validation and release checks.
+
+These are working skill tools, not claims that 50 technologies have already been activated in every consumer game. Static leads, estimates, supplied measurements and native tests have distinct meanings. The recorded deployment inventory is [132 merged / 7 open PRs at the 2027-01-02 snapshot](docs/deployment/central-bridge-inventory-2027-01-02.md); consumer bridges and native client activation still have their own validation scopes.
+
+```bash
+python -B nextgen-contextual-tech/scripts/nextgen.py doctor PROJECT
+python -B nextgen-contextual-tech/scripts/nextgen.py report PROJECT --brief
+python -B nextgen-contextual-tech/scripts/nextgen.py workflow PROJECT --output OUTPUT_OUTSIDE_PROJECT --revision PROJECT_REVISION
+python -B nextgen-contextual-tech/scripts/nextgen.py export OUTPUT_OUTSIDE_PROJECT/report.json report.html
+python -B nextgen-contextual-tech/scripts/nextgen.py release-check . --tests
+```
+
+Read the [toolkit guide](nextgen-contextual-tech/references/toolkit.md) for all formats, bounds, exit codes and evidence limitations. The core stays dependency-light and usable without access to the author's repositories.
+
 ## Start with the shared skill
 
 Use the central entry points for Codex and Claude Code to resolve the latest successful validation on main. Each task records one revision. The resolver checks local file integrity for offline use and supports rollback. Review [deployment](nextgen-contextual-tech/references/deployment.md) before installation.

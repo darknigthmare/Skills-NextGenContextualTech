@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "models",
+      "patterns": ["models/*.glb", "models/*.gltf"],
+      "limits": {"max_triangles": 240000, "max_materials": 24, "max_bytes": 67108864}
+    },
+    {
+      "name": "textures",
+      "patterns": ["textures/*.png", "textures/*.jpg", "textures/*.dds"],
+      "limits": {"max_texture_mip_bytes": 67108864, "max_bytes": 33554432}
+    }
+  ],
+  "totals": {"max_files": 100, "max_bytes": 134217728, "max_triangles": 240000},
+  "ignore": ["README.md"]
+}

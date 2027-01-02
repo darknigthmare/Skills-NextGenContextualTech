@@ -1,0 +1,2218 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2027-01-02T12:32:03Z",
+  "observed_at_paris": "2027-01-02T13:32:03+01:00",
+  "scope": {
+    "owner": "darknigthmare",
+    "exact_pr_title": "Codex et Claude Code – centraliser NextGen et conserver le mode hors ligne",
+    "query": "user:darknigthmare is:pr \"centraliser NextGen\" in:title",
+    "exclusions": [
+      "Other skill synchronization PRs",
+      "Unrelated GameFactory PRs",
+      "PRs whose title does not exactly match"
+    ],
+    "operation": "Read-only recovery audit; no changes, reruns, comments, or merges"
+  },
+  "search_evidence": {
+    "query_urls": [
+      "https://api.github.com/search/issues?q=user%3Adarknigthmare%20is%3Apr%20%22centraliser%20NextGen%22%20in%3Atitle&per_page=100&page=1",
+      "https://api.github.com/search/issues?q=user%3Adarknigthmare%20is%3Apr%20%22centraliser%20NextGen%22%20in%3Atitle&per_page=100&page=2"
+    ],
+    "page_item_counts": [
+      100,
+      39
+    ],
+    "total_counts": [
+      139,
+      139
+    ],
+    "incomplete_results": [
+      false,
+      false
+    ],
+    "duplicate_count": 0
+  },
+  "counts": {
+    "search_total": 139,
+    "fetched": 139,
+    "exact": 139,
+    "unique": 139,
+    "merged": 132,
+    "open": 7,
+    "closed_unmerged": 0
+  },
+  "requested_confirmations": [
+    {
+      "repository": "darknigthmare/Dead-World",
+      "number": 6,
+      "url": "https://github.com/darknigthmare/Dead-World/pull/6",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:05Z",
+      "created_at": "2027-01-01T05:27:29Z",
+      "updated_at": "2027-01-01T17:51:01Z",
+      "closed_at": "2027-01-01T17:47:05Z",
+      "merged": true,
+      "merge_commit_sha": "096c597f8e6754b974917a4a0fb15d53800bf4fc",
+      "source_url": "https://api.github.com/repos/darknigthmare/Dead-World/pulls/6"
+    },
+    {
+      "repository": "darknigthmare/yautja-la-longue-chasse",
+      "number": 501,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/501",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:28Z",
+      "created_at": "2027-01-01T05:34:08Z",
+      "updated_at": "2027-01-01T20:09:58Z",
+      "closed_at": "2027-01-01T17:49:28Z",
+      "merged": true,
+      "merge_commit_sha": "030a393d847106aa261f73dbd60b7f14c5bd21e3",
+      "source_url": "https://api.github.com/repos/darknigthmare/yautja-la-longue-chasse/pulls/501"
+    }
+  ],
+  "open_pull_requests": [
+    {
+      "repository": "darknigthmare/silent-hill-halo-of-flesh",
+      "number": 16,
+      "url": "https://github.com/darknigthmare/silent-hill-halo-of-flesh/pull/16",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:20Z",
+      "updated_at": "2027-01-01T05:28:26Z",
+      "closed_at": null,
+      "head_sha": "92092ad259048d3e0965b9b528965b8bf8390597",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "main",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 4,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/silent-hill-halo-of-flesh/commits/92092ad259048d3e0965b9b528965b8bf8390597/check-runs?per_page=100"
+        ],
+        "total_reported": 5,
+        "retrieved": 5,
+        "conclusion_counts": {
+          "skipped": 1,
+          "failure": 3,
+          "success": 1
+        },
+        "non_success": [
+          {
+            "id": 164413565255,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:28:26Z",
+            "url": "https://app.coderabbit.ai/change-stack/darknigthmare/silent-hill-halo-of-flesh/pull/16",
+            "title": "Review skipped: manual review required for this OSS repository"
+          },
+          {
+            "id": 164413551150,
+            "name": "test",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:50:50Z",
+            "url": "https://github.com/darknigthmare/silent-hill-halo-of-flesh/actions/runs/53094567343/job/164413551150",
+            "title": null
+          },
+          {
+            "id": 164413550916,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:40:52Z",
+            "url": "https://github.com/darknigthmare/silent-hill-halo-of-flesh/actions/runs/53094567285/job/164413550916",
+            "title": null
+          },
+          {
+            "id": 164413550704,
+            "name": "New artwork over HTTP",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:42:47Z",
+            "url": "https://github.com/darknigthmare/silent-hill-halo-of-flesh/actions/runs/53094567285/job/164413550704",
+            "title": null
+          }
+        ],
+        "success_names": [
+          "sprite-importer"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/silent-hill-halo-of-flesh/commits/92092ad259048d3e0965b9b528965b8bf8390597/status?per_page=100",
+        "state": "failure",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:28:17Z",
+            "updated_at": "2027-01-01T05:28:17Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/silent-hill-halo-of-flesh/pulls/16"
+    },
+    {
+      "repository": "darknigthmare/resident-evil-bow-protocol",
+      "number": 34,
+      "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/pull/34",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:19Z",
+      "updated_at": "2027-01-01T05:28:25Z",
+      "closed_at": null,
+      "head_sha": "d8231a8112d288c5c207fea43f5fb5f29a8d6a79",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "main",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 4,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/resident-evil-bow-protocol/commits/d8231a8112d288c5c207fea43f5fb5f29a8d6a79/check-runs?per_page=100",
+          "https://api.github.com/repos/darknigthmare/resident-evil-bow-protocol/commits/d8231a8112d288c5c207fea43f5fb5f29a8d6a79/check-runs?per_page=100&page=2"
+        ],
+        "total_reported": 126,
+        "retrieved": 126,
+        "conclusion_counts": {
+          "success": 101,
+          "skipped": 13,
+          "failure": 12
+        },
+        "non_success": [
+          {
+            "id": 164425139443,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:05:26Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564867/job/164425139443",
+            "title": null
+          },
+          {
+            "id": 164425139022,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:05:26Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564867/job/164425139022",
+            "title": null
+          },
+          {
+            "id": 164424739561,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:04:14Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555876/job/164424739561",
+            "title": null
+          },
+          {
+            "id": 164424739102,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:04:14Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555876/job/164424739102",
+            "title": null
+          },
+          {
+            "id": 164423400072,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:00:11Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564874/job/164423400072",
+            "title": null
+          },
+          {
+            "id": 164423399386,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T06:00:11Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564874/job/164423399386",
+            "title": null
+          },
+          {
+            "id": 164422470051,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:57:02Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555777/job/164422470051",
+            "title": null
+          },
+          {
+            "id": 164422469757,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:57:02Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555777/job/164422469757",
+            "title": null
+          },
+          {
+            "id": 164419076322,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:45:54Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094565042/job/164419076322",
+            "title": null
+          },
+          {
+            "id": 164419075864,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:45:54Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094565042/job/164419075864",
+            "title": null
+          },
+          {
+            "id": 164419027986,
+            "name": "browser",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:45:44Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555771/job/164419027986",
+            "title": null
+          },
+          {
+            "id": 164419026801,
+            "name": "build",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:45:44Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555771/job/164419026801",
+            "title": null
+          },
+          {
+            "id": 164413560957,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:28:26Z",
+            "url": "https://app.coderabbit.ai/change-stack/darknigthmare/resident-evil-bow-protocol/pull/34",
+            "title": "Review skipped: manual review required for this OSS repository"
+          },
+          {
+            "id": 164413543286,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:45:53Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094565042/job/164413543286",
+            "title": null
+          },
+          {
+            "id": 164413543071,
+            "name": "verify",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:04:10Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094565003/job/164413543071",
+            "title": null
+          },
+          {
+            "id": 164413542929,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:00:11Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564874/job/164413542929",
+            "title": null
+          },
+          {
+            "id": 164413542808,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:05:26Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564867/job/164413542808",
+            "title": null
+          },
+          {
+            "id": 164413542758,
+            "name": "Current tooling and engine, published R34 receipts",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:08:24Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564852/job/164413542758",
+            "title": null
+          },
+          {
+            "id": 164413542545,
+            "name": "current",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:50:48Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094564835/job/164413542545",
+            "title": null
+          },
+          {
+            "id": 164413515092,
+            "name": "Current tooling and engine, published R34 receipts",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:03:48Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555726/job/164413515092",
+            "title": null
+          },
+          {
+            "id": 164413514960,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T06:04:14Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555876/job/164413514960",
+            "title": null
+          },
+          {
+            "id": 164413514700,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:57:01Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555777/job/164413514700",
+            "title": null
+          },
+          {
+            "id": 164413514676,
+            "name": "provenance",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:45:44Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555771/job/164413514676",
+            "title": null
+          },
+          {
+            "id": 164413514519,
+            "name": "verify",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:34:34Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555851/job/164413514519",
+            "title": null
+          },
+          {
+            "id": 164413514451,
+            "name": "current",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:47:40Z",
+            "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/actions/runs/53094555772/job/164413514451",
+            "title": null
+          }
+        ],
+        "success_names": [
+          "browser (dashboard, tests/browser-fidelity-dashboard-r27.mjs, qa-fidelity-r27-dashboard, docs/R27...",
+          "browser (canonical, tests/browser-canonical-r27.mjs, qa-canonical-r27, docs/R27_CANONICAL_BROWSER...",
+          "browser (sprites, tests/browser-generated-sprites-r27.mjs, qa-generated-sprites-r27, docs/R27_SPR...",
+          "browser (combat, tests/browser-combat-sprites-r27.mjs, qa-combat-sprites-r27, docs/R27_COMBAT_BRO...",
+          "browser (sources, tests/browser-source-appearance-r27.mjs, qa-source-appearance-r27, docs/R27_SOU...",
+          "browser (persistence, tests/browser-persistence-r27.mjs, qa-persistence-r27-browser, docs/R27_PER...",
+          "browser (motion, tests/browser-motion-r27.mjs, qa-motion-r27-browser, docs/R27_MOTION_BROWSER.json)",
+          "browser (access, tests/browser-access-r27.mjs, qa-access-r27, docs/R27_ACCESS_BROWSER.json)",
+          "browser (audio, tests/browser-audio-r27.mjs, qa-audio-r27-browser, docs/R27_AUDIO_BROWSER.json)",
+          "build",
+          "browser (native-model-rerender, scripts/render-new-native-sources-r30.mjs, --verify, docs/R30_NEW...",
+          "browser (native-combat, tests/browser-native-runtime-r30.mjs, docs/R30_NATIVE_RUNTIME_BROWSER.json)",
+          "browser (selection-avatars, tests/browser-selection-avatars-r30.mjs, docs/R30_AVATARS_BROWSER.json)",
+          "browser (tracking-dossiers, tests/browser-fidelity-r30.mjs, docs/R30_DASHBOARD_BROWSER.json, docs...",
+          "browser (fidelity-and-dossiers, tests/browser-fidelity-r29.mjs, qa-fidelity-r29, docs/R29_DASHBOA...",
+          "browser (selection-replays, tests/browser-selection-boundaries-r29.mjs, qa-selection-r29, docs/R2...",
+          "browser (sprites, tests/browser-generated-sprites-r29.mjs, qa-generated-sprites-r29, docs/R29_SPR...",
+          "browser (native-frames, tests/browser-native-frames-r29.mjs, qa-native-frames-r29, docs/R29_NATIV...",
+          "Current R33 browser compatibility view - tracking-dossiers",
+          "Current R33 browser compatibility view - native",
+          "Current R33 browser compatibility view - evidence",
+          "Current R33 browser compatibility view - sprites",
+          "Current R33 browser compatibility view - runtime",
+          "Current R33 browser compatibility view - restore-replays",
+          "Published R31 static build",
+          "Current R31 browser compatibility view - motion-commands",
+          "Current R31 browser compatibility view - tracking-dossiers",
+          "Current R31 browser compatibility view - sprites",
+          "Current R31 browser compatibility view - audio",
+          "Current R31 browser compatibility view - performance-access",
+          "Current R31 browser compatibility view - restore-replays",
+          "Current R31 browser compatibility view - canonical",
+          "browser",
+          "provenance",
+          "verify",
+          "Published R33 source, integration and engine assertions",
+          "Current R34 default player view - generated-roster-runtime",
+          "Current R34 default player view - characters-arena-combat",
+          "Published R31 provenance",
+          "Current R34 default player view - generated-assets-gallery"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/resident-evil-bow-protocol/commits/d8231a8112d288c5c207fea43f5fb5f29a8d6a79/status?per_page=100",
+        "state": "failure",
+        "total_reported": 2,
+        "items": [
+          {
+            "context": "Vercel – resident-evil-bow-protocol",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:28:16Z",
+            "updated_at": "2027-01-01T05:28:16Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          },
+          {
+            "context": "Vercel – resident-evil-bow-protocol-live",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:28:16Z",
+            "updated_at": "2027-01-01T05:28:16Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/resident-evil-bow-protocol/pulls/34"
+    },
+    {
+      "repository": "darknigthmare/good-morning-hollowbrook",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/good-morning-hollowbrook/pull/11",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:32:40Z",
+      "updated_at": "2027-01-02T11:33:50Z",
+      "closed_at": null,
+      "head_sha": "7450885766655fe2ab080adc69dbeaf70607fbd4",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "main",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "clean",
+      "changed_files": 7,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/good-morning-hollowbrook/commits/7450885766655fe2ab080adc69dbeaf70607fbd4/check-runs?per_page=100"
+        ],
+        "total_reported": 3,
+        "retrieved": 3,
+        "conclusion_counts": {
+          "success": 2,
+          "neutral": 1
+        },
+        "non_success": [
+          {
+            "id": 165028171951,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "neutral",
+            "completed_at": "2027-01-02T11:07:40Z",
+            "url": "https://github.com/darknigthmare/good-morning-hollowbrook/pull/11",
+            "title": "Review rate limited"
+          }
+        ],
+        "success_names": [
+          "Vercel Preview Comments",
+          "test-build-e2e"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/good-morning-hollowbrook/commits/7450885766655fe2ab080adc69dbeaf70607fbd4/status?per_page=100",
+        "state": "success",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "success",
+            "description": "Deployment has completed",
+            "created_at": "2027-01-02T11:33:49Z",
+            "updated_at": "2027-01-02T11:33:49Z",
+            "url": "https://vercel.com/darknigthmares-projects/good-morning-hollowbrook/AmzSFgHxzkrV6Novooxwr8W4DDvD"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/good-morning-hollowbrook/pulls/11"
+    },
+    {
+      "repository": "darknigthmare/jawa-the-duskmen",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/jawa-the-duskmen/pull/11",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:33:34Z",
+      "updated_at": "2027-01-01T05:33:41Z",
+      "closed_at": null,
+      "head_sha": "1abe21264c366befcb420f17ae3f9d172e345789",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "main",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 6,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/jawa-the-duskmen/commits/1abe21264c366befcb420f17ae3f9d172e345789/check-runs?per_page=100"
+        ],
+        "total_reported": 2,
+        "retrieved": 2,
+        "conclusion_counts": {
+          "neutral": 1,
+          "failure": 1
+        },
+        "non_success": [
+          {
+            "id": 164415259319,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "neutral",
+            "completed_at": "2027-01-01T05:33:42Z",
+            "url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+            "title": "Review rate limited"
+          },
+          {
+            "id": 164415238267,
+            "name": "chromium",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:51:42Z",
+            "url": "https://github.com/darknigthmare/jawa-the-duskmen/actions/runs/53095114971/job/164415238267",
+            "title": null
+          }
+        ],
+        "success_names": []
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/jawa-the-duskmen/commits/1abe21264c366befcb420f17ae3f9d172e345789/status?per_page=100",
+        "state": "failure",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 5 minutes.",
+            "created_at": "2027-01-01T05:33:38Z",
+            "updated_at": "2027-01-01T05:33:38Z",
+            "url": "https://vercel.com/docs/limits#rate-limits"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/jawa-the-duskmen/pulls/11"
+    },
+    {
+      "repository": "darknigthmare/AngelOfTheDead",
+      "number": 12,
+      "url": "https://github.com/darknigthmare/AngelOfTheDead/pull/12",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:29:03Z",
+      "updated_at": "2027-01-01T05:29:09Z",
+      "closed_at": null,
+      "head_sha": "0c2e6d1d181f0490f64329eb0024fe88a79b4907",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "master",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 6,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/AngelOfTheDead/commits/0c2e6d1d181f0490f64329eb0024fe88a79b4907/check-runs?per_page=100"
+        ],
+        "total_reported": 3,
+        "retrieved": 3,
+        "conclusion_counts": {
+          "neutral": 1,
+          "failure": 1,
+          "success": 1
+        },
+        "non_success": [
+          {
+            "id": 164413796265,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "neutral",
+            "completed_at": "2027-01-01T05:29:10Z",
+            "url": "https://coderabbit.ai?utm_source=cr_app&utm_medium=github",
+            "title": "Review rate limited"
+          },
+          {
+            "id": 164413775828,
+            "name": "smoke",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:44:46Z",
+            "url": "https://github.com/darknigthmare/AngelOfTheDead/actions/runs/53094638154/job/164413775828",
+            "title": null
+          }
+        ],
+        "success_names": [
+          "smoke"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/AngelOfTheDead/commits/0c2e6d1d181f0490f64329eb0024fe88a79b4907/status?per_page=100",
+        "state": "failure",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:29:02Z",
+            "updated_at": "2027-01-01T05:29:02Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/AngelOfTheDead/pulls/12"
+    },
+    {
+      "repository": "darknigthmare/multiverse-breach",
+      "number": 40,
+      "url": "https://github.com/darknigthmare/multiverse-breach/pull/40",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:17Z",
+      "updated_at": "2027-01-01T05:28:23Z",
+      "closed_at": null,
+      "head_sha": "a1502441f6509068e13422c2668f9549cecc7eb3",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "master",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 4,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/multiverse-breach/commits/a1502441f6509068e13422c2668f9549cecc7eb3/check-runs?per_page=100"
+        ],
+        "total_reported": 8,
+        "retrieved": 8,
+        "conclusion_counts": {
+          "skipped": 1,
+          "success": 6,
+          "failure": 1
+        },
+        "non_success": [
+          {
+            "id": 164413550400,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:28:24Z",
+            "url": "https://app.coderabbit.ai/change-stack/darknigthmare/multiverse-breach/pull/40",
+            "title": "Review skipped: manual review required for this OSS repository"
+          },
+          {
+            "id": 164413531307,
+            "name": "production-build",
+            "status": "completed",
+            "conclusion": "failure",
+            "completed_at": "2027-01-01T05:50:10Z",
+            "url": "https://github.com/darknigthmare/multiverse-breach/actions/runs/53094561120/job/164413531307",
+            "title": null
+          }
+        ],
+        "success_names": [
+          "distribution (halo-reviewed)",
+          "distribution (base)",
+          "distribution (halo)",
+          "reliability",
+          "signatures",
+          "distribution (base-reviewed)"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/multiverse-breach/commits/a1502441f6509068e13422c2668f9549cecc7eb3/status?per_page=100",
+        "state": "failure",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:28:16Z",
+            "updated_at": "2027-01-01T05:28:16Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/multiverse-breach/pulls/40"
+    },
+    {
+      "repository": "darknigthmare/Yautja-hive-warriors",
+      "number": 21,
+      "url": "https://github.com/darknigthmare/Yautja-hive-warriors/pull/21",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:52Z",
+      "updated_at": "2027-01-01T05:28:57Z",
+      "closed_at": null,
+      "head_sha": "1d131b0037d89fe72e6a070fe78142452ebebcb3",
+      "head_ref": "codex/nextgen-central-v3",
+      "base_ref": "master",
+      "draft": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_files": 6,
+      "check_runs": {
+        "source_urls": [
+          "https://api.github.com/repos/darknigthmare/Yautja-hive-warriors/commits/1d131b0037d89fe72e6a070fe78142452ebebcb3/check-runs?per_page=100"
+        ],
+        "total_reported": 4,
+        "retrieved": 4,
+        "conclusion_counts": {
+          "cancelled": 1,
+          "skipped": 1,
+          "success": 2
+        },
+        "non_success": [
+          {
+            "id": 164417342285,
+            "name": "Chromium browser and complete test suite",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "completed_at": "2027-01-01T06:37:45Z",
+            "url": "https://github.com/darknigthmare/Yautja-hive-warriors/actions/runs/53094618065/job/164417342285",
+            "title": null
+          },
+          {
+            "id": 164413731068,
+            "name": "CodeRabbit",
+            "status": "completed",
+            "conclusion": "skipped",
+            "completed_at": "2027-01-01T05:28:58Z",
+            "url": "https://app.coderabbit.ai/change-stack/darknigthmare/Yautja-hive-warriors/pull/21",
+            "title": "Review skipped: manual review required for this OSS repository"
+          }
+        ],
+        "success_names": [
+          "Build and source-bound battle tests (Node 24)",
+          "verify"
+        ]
+      },
+      "statuses": {
+        "source_url": "https://api.github.com/repos/darknigthmare/Yautja-hive-warriors/commits/1d131b0037d89fe72e6a070fe78142452ebebcb3/status?per_page=100",
+        "state": "failure",
+        "total_reported": 1,
+        "items": [
+          {
+            "context": "Vercel",
+            "state": "failure",
+            "description": "Deployment rate limited — retry in 24 hours.",
+            "created_at": "2027-01-01T05:28:50Z",
+            "updated_at": "2027-01-01T05:28:50Z",
+            "url": "https://vercel.com/darknigthmares-projects?upgradeToPro=build-rate-limit"
+          }
+        ]
+      },
+      "source_url": "https://api.github.com/repos/darknigthmare/Yautja-hive-warriors/pulls/21"
+    }
+  ],
+  "inventory": [
+    {
+      "repository": "darknigthmare/ADHD-Rpg",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/ADHD-Rpg/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:55Z",
+      "created_at": "2027-01-01T05:29:01Z",
+      "updated_at": "2027-01-01T17:49:26Z",
+      "closed_at": "2027-01-01T17:46:55Z"
+    },
+    {
+      "repository": "darknigthmare/alien_base",
+      "number": 70,
+      "url": "https://github.com/darknigthmare/alien_base/pull/70",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:54Z",
+      "created_at": "2027-01-01T05:29:05Z",
+      "updated_at": "2027-01-01T17:49:29Z",
+      "closed_at": "2027-01-01T17:46:55Z"
+    },
+    {
+      "repository": "darknigthmare/Aliens-Survivor",
+      "number": 129,
+      "url": "https://github.com/darknigthmare/Aliens-Survivor/pull/129",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:04Z",
+      "created_at": "2027-01-01T05:27:43Z",
+      "updated_at": "2027-01-01T17:49:26Z",
+      "closed_at": "2027-01-01T17:47:04Z"
+    },
+    {
+      "repository": "darknigthmare/aliens-tantalus-frontier",
+      "number": 103,
+      "url": "https://github.com/darknigthmare/aliens-tantalus-frontier/pull/103",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:18:05Z",
+      "created_at": "2027-01-01T05:27:47Z",
+      "updated_at": "2027-01-01T20:08:34Z",
+      "closed_at": "2027-01-01T17:18:05Z"
+    },
+    {
+      "repository": "darknigthmare/AngelOfTheDead",
+      "number": 12,
+      "url": "https://github.com/darknigthmare/AngelOfTheDead/pull/12",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:29:03Z",
+      "updated_at": "2027-01-01T05:29:09Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/another-day-z",
+      "number": 20,
+      "url": "https://github.com/darknigthmare/another-day-z/pull/20",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:55Z",
+      "created_at": "2027-01-01T05:28:59Z",
+      "updated_at": "2027-01-01T20:08:43Z",
+      "closed_at": "2027-01-01T17:46:55Z"
+    },
+    {
+      "repository": "darknigthmare/apertire-enrichment-os",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/apertire-enrichment-os/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:54Z",
+      "created_at": "2027-01-01T05:29:16Z",
+      "updated_at": "2027-01-01T20:10:10Z",
+      "closed_at": "2027-01-01T17:46:54Z"
+    },
+    {
+      "repository": "darknigthmare/App-MSNMessengerRevival",
+      "number": 2,
+      "url": "https://github.com/darknigthmare/App-MSNMessengerRevival/pull/2",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:51Z",
+      "created_at": "2027-01-01T05:29:20Z",
+      "updated_at": "2027-01-01T17:49:29Z",
+      "closed_at": "2027-01-01T17:46:51Z"
+    },
+    {
+      "repository": "darknigthmare/arcade-null-high-score-protocol",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/arcade-null-high-score-protocol/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T19:50:38Z",
+      "created_at": "2027-01-01T05:29:19Z",
+      "updated_at": "2027-01-01T19:51:05Z",
+      "closed_at": "2027-01-01T19:50:38Z"
+    },
+    {
+      "repository": "darknigthmare/astral-dominion",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/astral-dominion/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:52Z",
+      "created_at": "2027-01-01T05:29:18Z",
+      "updated_at": "2027-01-01T17:49:29Z",
+      "closed_at": "2027-01-01T17:46:52Z"
+    },
+    {
+      "repository": "darknigthmare/avp-blood-arena",
+      "number": 20,
+      "url": "https://github.com/darknigthmare/avp-blood-arena/pull/20",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:50Z",
+      "created_at": "2027-01-01T05:29:29Z",
+      "updated_at": "2027-01-01T17:49:32Z",
+      "closed_at": "2027-01-01T17:46:50Z"
+    },
+    {
+      "repository": "darknigthmare/avp-hunt-hive-tcg",
+      "number": 16,
+      "url": "https://github.com/darknigthmare/avp-hunt-hive-tcg/pull/16",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:51Z",
+      "created_at": "2027-01-01T05:29:27Z",
+      "updated_at": "2027-01-01T20:09:03Z",
+      "closed_at": "2027-01-01T17:49:51Z"
+    },
+    {
+      "repository": "darknigthmare/aziz-la-lumiere-dort",
+      "number": 14,
+      "url": "https://github.com/darknigthmare/aziz-la-lumiere-dort/pull/14",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:51Z",
+      "created_at": "2027-01-01T05:29:26Z",
+      "updated_at": "2027-01-01T17:49:33Z",
+      "closed_at": "2027-01-01T17:46:51Z"
+    },
+    {
+      "repository": "darknigthmare/backrooms-liminal-escape",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/backrooms-liminal-escape/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:50Z",
+      "created_at": "2027-01-01T05:29:30Z",
+      "updated_at": "2027-01-01T17:49:35Z",
+      "closed_at": "2027-01-01T17:46:50Z"
+    },
+    {
+      "repository": "darknigthmare/BadgeSession-POC",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/BadgeSession-POC/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:48Z",
+      "created_at": "2027-01-01T05:29:36Z",
+      "updated_at": "2027-01-01T17:49:35Z",
+      "closed_at": "2027-01-01T17:46:48Z"
+    },
+    {
+      "repository": "darknigthmare/BasquesBattle",
+      "number": 6,
+      "url": "https://github.com/darknigthmare/BasquesBattle/pull/6",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:04Z",
+      "created_at": "2027-01-01T05:27:47Z",
+      "updated_at": "2027-01-01T17:51:01Z",
+      "closed_at": "2027-01-01T17:47:04Z"
+    },
+    {
+      "repository": "darknigthmare/black-case-inventory-protocol",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/black-case-inventory-protocol/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:46Z",
+      "created_at": "2027-01-01T05:29:40Z",
+      "updated_at": "2027-01-01T17:49:36Z",
+      "closed_at": "2027-01-01T17:46:46Z"
+    },
+    {
+      "repository": "darknigthmare/black-gospel-the-ninth-cadaver",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/black-gospel-the-ninth-cadaver/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T19:50:38Z",
+      "created_at": "2027-01-01T05:29:39Z",
+      "updated_at": "2027-01-01T19:51:05Z",
+      "closed_at": "2027-01-01T19:50:38Z"
+    },
+    {
+      "repository": "darknigthmare/black-signal-bastion-zero",
+      "number": 17,
+      "url": "https://github.com/darknigthmare/black-signal-bastion-zero/pull/17",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:50Z",
+      "created_at": "2027-01-01T05:29:39Z",
+      "updated_at": "2027-01-01T20:09:43Z",
+      "closed_at": "2027-01-01T17:49:50Z"
+    },
+    {
+      "repository": "darknigthmare/bounce-arena-prototype-fan-jouable",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/bounce-arena-prototype-fan-jouable/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:50Z",
+      "created_at": "2027-01-01T05:29:48Z",
+      "updated_at": "2027-01-01T20:09:35Z",
+      "closed_at": "2027-01-01T17:49:50Z"
+    },
+    {
+      "repository": "darknigthmare/breach-blitz-spinoff",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/breach-blitz-spinoff/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:45Z",
+      "created_at": "2027-01-01T05:29:51Z",
+      "updated_at": "2027-01-01T17:49:41Z",
+      "closed_at": "2027-01-01T17:46:45Z"
+    },
+    {
+      "repository": "darknigthmare/brigade-premier-degre",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/brigade-premier-degre/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:46Z",
+      "created_at": "2027-01-01T05:29:49Z",
+      "updated_at": "2027-01-01T17:49:42Z",
+      "closed_at": "2027-01-01T17:46:46Z"
+    },
+    {
+      "repository": "darknigthmare/BrokenPast",
+      "number": 5,
+      "url": "https://github.com/darknigthmare/BrokenPast/pull/5",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:04Z",
+      "created_at": "2027-01-01T05:27:49Z",
+      "updated_at": "2027-01-01T17:51:03Z",
+      "closed_at": "2027-01-01T17:47:04Z"
+    },
+    {
+      "repository": "darknigthmare/budgetia",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/budgetia/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:43Z",
+      "created_at": "2027-01-01T05:30:07Z",
+      "updated_at": "2027-01-01T17:49:41Z",
+      "closed_at": "2027-01-01T17:46:43Z"
+    },
+    {
+      "repository": "darknigthmare/CainOS",
+      "number": 24,
+      "url": "https://github.com/darknigthmare/CainOS/pull/24",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:41Z",
+      "created_at": "2027-01-01T05:30:09Z",
+      "updated_at": "2027-01-01T17:49:45Z",
+      "closed_at": "2027-01-01T17:46:41Z"
+    },
+    {
+      "repository": "darknigthmare/can-i-eat-it",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/can-i-eat-it/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:46Z",
+      "created_at": "2027-01-01T05:30:05Z",
+      "updated_at": "2027-01-01T17:49:45Z",
+      "closed_at": "2027-01-01T17:46:46Z"
+    },
+    {
+      "repository": "darknigthmare/carrion-walk-la-faim-des-rues",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/carrion-walk-la-faim-des-rues/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:42Z",
+      "created_at": "2027-01-01T05:30:08Z",
+      "updated_at": "2027-01-01T17:49:45Z",
+      "closed_at": "2027-01-01T17:46:42Z"
+    },
+    {
+      "repository": "darknigthmare/catrpg-neuf-royaumes",
+      "number": 15,
+      "url": "https://github.com/darknigthmare/catrpg-neuf-royaumes/pull/15",
+      "state": "closed",
+      "merged_at": "2027-01-01T20:23:51Z",
+      "created_at": "2027-01-01T05:30:14Z",
+      "updated_at": "2027-01-02T10:08:27Z",
+      "closed_at": "2027-01-01T20:23:51Z"
+    },
+    {
+      "repository": "darknigthmare/cells-at-work-immune-alert",
+      "number": 12,
+      "url": "https://github.com/darknigthmare/cells-at-work-immune-alert/pull/12",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:41Z",
+      "created_at": "2027-01-01T05:30:19Z",
+      "updated_at": "2027-01-01T17:49:47Z",
+      "closed_at": "2027-01-01T17:46:41Z"
+    },
+    {
+      "repository": "darknigthmare/chord-of-dread",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/chord-of-dread/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:48Z",
+      "created_at": "2027-01-01T05:30:18Z",
+      "updated_at": "2027-01-01T20:09:19Z",
+      "closed_at": "2027-01-01T17:49:48Z"
+    },
+    {
+      "repository": "darknigthmare/chroma-forge",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/chroma-forge/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:41Z",
+      "created_at": "2027-01-01T05:30:22Z",
+      "updated_at": "2027-01-01T17:49:48Z",
+      "closed_at": "2027-01-01T17:46:41Z"
+    },
+    {
+      "repository": "darknigthmare/chrono-recoil",
+      "number": 22,
+      "url": "https://github.com/darknigthmare/chrono-recoil/pull/22",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:45Z",
+      "created_at": "2027-01-01T05:30:29Z",
+      "updated_at": "2027-01-01T20:09:35Z",
+      "closed_at": "2027-01-01T17:49:45Z"
+    },
+    {
+      "repository": "darknigthmare/combine-administrator-simulator",
+      "number": 14,
+      "url": "https://github.com/darknigthmare/combine-administrator-simulator/pull/14",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:39Z",
+      "created_at": "2027-01-01T05:30:29Z",
+      "updated_at": "2027-01-01T20:10:14Z",
+      "closed_at": "2027-01-01T17:46:39Z"
+    },
+    {
+      "repository": "darknigthmare/croq-collect-le-tresor-au-fond-du-paquet",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/croq-collect-le-tresor-au-fond-du-paquet/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:37Z",
+      "created_at": "2027-01-01T05:30:32Z",
+      "updated_at": "2027-01-01T17:49:51Z",
+      "closed_at": "2027-01-01T17:46:37Z"
+    },
+    {
+      "repository": "darknigthmare/dead-feed",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/dead-feed/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:37Z",
+      "created_at": "2027-01-01T05:30:30Z",
+      "updated_at": "2027-01-01T17:49:51Z",
+      "closed_at": "2027-01-01T17:46:37Z"
+    },
+    {
+      "repository": "darknigthmare/Dead-Ground",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/Dead-Ground/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:37Z",
+      "created_at": "2027-01-01T05:30:47Z",
+      "updated_at": "2027-01-01T17:49:51Z",
+      "closed_at": "2027-01-01T17:46:37Z"
+    },
+    {
+      "repository": "darknigthmare/Dead-World",
+      "number": 6,
+      "url": "https://github.com/darknigthmare/Dead-World/pull/6",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:05Z",
+      "created_at": "2027-01-01T05:27:29Z",
+      "updated_at": "2027-01-01T17:51:01Z",
+      "closed_at": "2027-01-01T17:47:05Z"
+    },
+    {
+      "repository": "darknigthmare/deadline-outbreak",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/deadline-outbreak/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:45Z",
+      "created_at": "2027-01-01T05:30:48Z",
+      "updated_at": "2027-01-01T20:09:55Z",
+      "closed_at": "2027-01-01T17:49:45Z"
+    },
+    {
+      "repository": "darknigthmare/deadwall-last-enclosure",
+      "number": 69,
+      "url": "https://github.com/darknigthmare/deadwall-last-enclosure/pull/69",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:45Z",
+      "created_at": "2027-01-01T05:30:46Z",
+      "updated_at": "2027-01-01T20:10:38Z",
+      "closed_at": "2027-01-01T17:49:45Z"
+    },
+    {
+      "repository": "darknigthmare/Death-Stranding-2D",
+      "number": 15,
+      "url": "https://github.com/darknigthmare/Death-Stranding-2D/pull/15",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:45Z",
+      "created_at": "2027-01-01T05:30:45Z",
+      "updated_at": "2027-01-01T20:10:30Z",
+      "closed_at": "2027-01-01T17:49:45Z"
+    },
+    {
+      "repository": "darknigthmare/derriere-le-tain",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/derriere-le-tain/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:37Z",
+      "created_at": "2027-01-01T05:31:01Z",
+      "updated_at": "2027-01-01T17:49:54Z",
+      "closed_at": "2027-01-01T17:46:37Z"
+    },
+    {
+      "repository": "darknigthmare/dicebound-rpg",
+      "number": 14,
+      "url": "https://github.com/darknigthmare/dicebound-rpg/pull/14",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:40Z",
+      "created_at": "2027-01-01T05:31:05Z",
+      "updated_at": "2027-01-01T20:09:14Z",
+      "closed_at": "2027-01-01T17:49:40Z"
+    },
+    {
+      "repository": "darknigthmare/digirift-go",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/digirift-go/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:34Z",
+      "created_at": "2027-01-01T05:31:02Z",
+      "updated_at": "2027-01-01T17:49:54Z",
+      "closed_at": "2027-01-01T17:46:34Z"
+    },
+    {
+      "repository": "darknigthmare/Diva-Pulse",
+      "number": 19,
+      "url": "https://github.com/darknigthmare/Diva-Pulse/pull/19",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:44Z",
+      "created_at": "2027-01-01T05:31:03Z",
+      "updated_at": "2027-01-01T20:08:58Z",
+      "closed_at": "2027-01-01T17:49:44Z"
+    },
+    {
+      "repository": "darknigthmare/duel-spirits-worldbound",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/duel-spirits-worldbound/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:32Z",
+      "created_at": "2027-01-01T05:31:17Z",
+      "updated_at": "2027-01-01T17:49:55Z",
+      "closed_at": "2027-01-01T17:46:32Z"
+    },
+    {
+      "repository": "darknigthmare/dustline-last-convoy",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/dustline-last-convoy/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:33Z",
+      "created_at": "2027-01-01T05:31:15Z",
+      "updated_at": "2027-01-01T17:49:57Z",
+      "closed_at": "2027-01-01T17:46:33Z"
+    },
+    {
+      "repository": "darknigthmare/eager-curie",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/eager-curie/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:32Z",
+      "created_at": "2027-01-01T05:31:18Z",
+      "updated_at": "2027-01-01T17:49:57Z",
+      "closed_at": "2027-01-01T17:46:32Z"
+    },
+    {
+      "repository": "darknigthmare/earth-centralisations",
+      "number": 5,
+      "url": "https://github.com/darknigthmare/earth-centralisations/pull/5",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:53Z",
+      "created_at": "2027-01-01T05:27:56Z",
+      "updated_at": "2027-01-01T20:09:10Z",
+      "closed_at": "2027-01-01T17:49:53Z"
+    },
+    {
+      "repository": "darknigthmare/echelle-cosmique-evolution-totale",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/echelle-cosmique-evolution-totale/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:33Z",
+      "created_at": "2027-01-01T05:31:13Z",
+      "updated_at": "2027-01-01T17:49:57Z",
+      "closed_at": "2027-01-01T17:46:33Z"
+    },
+    {
+      "repository": "darknigthmare/echo-drive",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/echo-drive/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:39Z",
+      "created_at": "2027-01-01T05:31:29Z",
+      "updated_at": "2027-01-01T20:09:06Z",
+      "closed_at": "2027-01-01T17:49:39Z"
+    },
+    {
+      "repository": "darknigthmare/echo-forest",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/echo-forest/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:30Z",
+      "created_at": "2027-01-01T05:31:28Z",
+      "updated_at": "2027-01-01T17:50:00Z",
+      "closed_at": "2027-01-01T17:46:30Z"
+    },
+    {
+      "repository": "darknigthmare/echo-rift",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/echo-rift/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:29Z",
+      "created_at": "2027-01-01T05:31:27Z",
+      "updated_at": "2027-01-01T17:50:00Z",
+      "closed_at": "2027-01-01T17:46:29Z"
+    },
+    {
+      "repository": "darknigthmare/echo-weave",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/echo-weave/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:28Z",
+      "created_at": "2027-01-01T05:31:30Z",
+      "updated_at": "2027-01-01T17:50:00Z",
+      "closed_at": "2027-01-01T17:46:28Z"
+    },
+    {
+      "repository": "darknigthmare/echobound",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/echobound/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:28Z",
+      "created_at": "2027-01-01T05:31:40Z",
+      "updated_at": "2027-01-01T17:50:03Z",
+      "closed_at": "2027-01-01T17:46:28Z"
+    },
+    {
+      "repository": "darknigthmare/eclipse-frontline-afterfall",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/eclipse-frontline-afterfall/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:40Z",
+      "created_at": "2027-01-01T05:31:41Z",
+      "updated_at": "2027-01-01T20:09:29Z",
+      "closed_at": "2027-01-01T17:49:40Z"
+    },
+    {
+      "repository": "darknigthmare/elyra-grand-pas",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/elyra-grand-pas/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:39Z",
+      "created_at": "2027-01-01T05:31:42Z",
+      "updated_at": "2027-01-01T20:08:24Z",
+      "closed_at": "2027-01-01T17:49:39Z"
+    },
+    {
+      "repository": "darknigthmare/emu-simulator-la-longue-marche",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/emu-simulator-la-longue-marche/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:28Z",
+      "created_at": "2027-01-01T05:31:38Z",
+      "updated_at": "2027-01-01T17:50:04Z",
+      "closed_at": "2027-01-01T17:46:28Z"
+    },
+    {
+      "repository": "darknigthmare/encrevivante-le-livre-qui-vous-regarde",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/encrevivante-le-livre-qui-vous-regarde/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:23Z",
+      "created_at": "2027-01-01T05:31:58Z",
+      "updated_at": "2027-01-01T17:50:03Z",
+      "closed_at": "2027-01-01T17:46:23Z"
+    },
+    {
+      "repository": "darknigthmare/fallout-Marseille",
+      "number": 34,
+      "url": "https://github.com/darknigthmare/fallout-Marseille/pull/34",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:25Z",
+      "created_at": "2027-01-01T05:31:54Z",
+      "updated_at": "2027-01-01T17:50:05Z",
+      "closed_at": "2027-01-01T17:46:25Z"
+    },
+    {
+      "repository": "darknigthmare/feather-beat-parade-nuptiale",
+      "number": 14,
+      "url": "https://github.com/darknigthmare/feather-beat-parade-nuptiale/pull/14",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:39Z",
+      "created_at": "2027-01-01T05:31:55Z",
+      "updated_at": "2027-01-01T20:10:19Z",
+      "closed_at": "2027-01-01T17:49:39Z"
+    },
+    {
+      "repository": "darknigthmare/FollowTheWhiteRabbit",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/FollowTheWhiteRabbit/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:24Z",
+      "created_at": "2027-01-01T05:31:57Z",
+      "updated_at": "2027-01-01T20:08:17Z",
+      "closed_at": "2027-01-01T17:46:24Z"
+    },
+    {
+      "repository": "darknigthmare/fossil-frontier",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/fossil-frontier/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:22Z",
+      "created_at": "2027-01-01T05:32:09Z",
+      "updated_at": "2027-01-01T17:50:06Z",
+      "closed_at": "2027-01-01T17:46:22Z"
+    },
+    {
+      "repository": "darknigthmare/fractal-chaos-recursive-rift",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/fractal-chaos-recursive-rift/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:20Z",
+      "created_at": "2027-01-01T05:32:13Z",
+      "updated_at": "2027-01-01T17:50:06Z",
+      "closed_at": "2027-01-01T17:46:20Z"
+    },
+    {
+      "repository": "darknigthmare/fractal-chaos-studio",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/fractal-chaos-studio/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:34Z",
+      "created_at": "2027-01-01T05:32:11Z",
+      "updated_at": "2027-01-01T20:10:30Z",
+      "closed_at": "2027-01-01T17:49:34Z"
+    },
+    {
+      "repository": "darknigthmare/Franchise-Guide",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/Franchise-Guide/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:22Z",
+      "created_at": "2027-01-01T05:32:12Z",
+      "updated_at": "2027-01-01T17:50:08Z",
+      "closed_at": "2027-01-01T17:46:22Z"
+    },
+    {
+      "repository": "darknigthmare/gamevault-room-3d",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/gamevault-room-3d/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-02T11:03:38Z",
+      "created_at": "2027-01-01T05:32:23Z",
+      "updated_at": "2027-01-02T11:32:49Z",
+      "closed_at": "2027-01-02T11:03:38Z"
+    },
+    {
+      "repository": "darknigthmare/gear-of-wars-combats",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/gear-of-wars-combats/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:20Z",
+      "created_at": "2027-01-01T05:32:22Z",
+      "updated_at": "2027-01-01T17:50:09Z",
+      "closed_at": "2027-01-01T17:46:20Z"
+    },
+    {
+      "repository": "darknigthmare/gearstorm-boss-circuit",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/gearstorm-boss-circuit/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:33Z",
+      "created_at": "2027-01-01T05:32:24Z",
+      "updated_at": "2027-01-01T20:08:17Z",
+      "closed_at": "2027-01-01T17:49:33Z"
+    },
+    {
+      "repository": "darknigthmare/genescan-bioarena",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/genescan-bioarena/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:18Z",
+      "created_at": "2027-01-01T05:32:23Z",
+      "updated_at": "2027-01-01T17:50:09Z",
+      "closed_at": "2027-01-01T17:46:18Z"
+    },
+    {
+      "repository": "darknigthmare/GideonProject",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/GideonProject/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:17Z",
+      "created_at": "2027-01-01T05:32:38Z",
+      "updated_at": "2027-01-01T20:09:15Z",
+      "closed_at": "2027-01-01T17:46:17Z"
+    },
+    {
+      "repository": "darknigthmare/good-morning-hollowbrook",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/good-morning-hollowbrook/pull/11",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:32:40Z",
+      "updated_at": "2027-01-02T11:33:50Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/halo-combats-",
+      "number": 12,
+      "url": "https://github.com/darknigthmare/halo-combats-/pull/12",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:17Z",
+      "created_at": "2027-01-01T05:32:39Z",
+      "updated_at": "2027-01-01T17:50:12Z",
+      "closed_at": "2027-01-01T17:46:17Z"
+    },
+    {
+      "repository": "darknigthmare/harmonic-terraform",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/harmonic-terraform/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:34Z",
+      "created_at": "2027-01-01T05:32:37Z",
+      "updated_at": "2027-01-01T20:10:30Z",
+      "closed_at": "2027-01-01T17:49:34Z"
+    },
+    {
+      "repository": "darknigthmare/hearts-and-horns-maid-bar",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/hearts-and-horns-maid-bar/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:14Z",
+      "created_at": "2027-01-01T05:32:52Z",
+      "updated_at": "2027-01-01T17:50:13Z",
+      "closed_at": "2027-01-01T17:46:14Z"
+    },
+    {
+      "repository": "darknigthmare/hellbound-hotel-manager",
+      "number": 17,
+      "url": "https://github.com/darknigthmare/hellbound-hotel-manager/pull/17",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:14Z",
+      "created_at": "2027-01-01T05:32:50Z",
+      "updated_at": "2027-01-01T20:08:56Z",
+      "closed_at": "2027-01-01T17:46:14Z"
+    },
+    {
+      "repository": "darknigthmare/hellsync-choirbreach",
+      "number": 20,
+      "url": "https://github.com/darknigthmare/hellsync-choirbreach/pull/20",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:33Z",
+      "created_at": "2027-01-01T05:32:54Z",
+      "updated_at": "2027-01-01T20:08:47Z",
+      "closed_at": "2027-01-01T17:49:34Z"
+    },
+    {
+      "repository": "darknigthmare/HeroInWheelchair",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/HeroInWheelchair/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:13Z",
+      "created_at": "2027-01-01T05:32:53Z",
+      "updated_at": "2027-01-01T20:09:26Z",
+      "closed_at": "2027-01-01T17:46:13Z"
+    },
+    {
+      "repository": "darknigthmare/hive-ascension",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/hive-ascension/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:12Z",
+      "created_at": "2027-01-01T05:33:04Z",
+      "updated_at": "2027-01-01T17:50:13Z",
+      "closed_at": "2027-01-01T17:46:12Z"
+    },
+    {
+      "repository": "darknigthmare/ImperiumMarch",
+      "number": 22,
+      "url": "https://github.com/darknigthmare/ImperiumMarch/pull/22",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:33Z",
+      "created_at": "2027-01-01T05:33:04Z",
+      "updated_at": "2027-01-01T20:10:07Z",
+      "closed_at": "2027-01-01T17:49:33Z"
+    },
+    {
+      "repository": "darknigthmare/ImpossibleMission",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/ImpossibleMission/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:12Z",
+      "created_at": "2027-01-01T05:33:03Z",
+      "updated_at": "2027-01-01T20:10:46Z",
+      "closed_at": "2027-01-01T17:46:12Z"
+    },
+    {
+      "repository": "darknigthmare/INCURSIONS-MULTIVERSE-COLLAPSE",
+      "number": 5,
+      "url": "https://github.com/darknigthmare/INCURSIONS-MULTIVERSE-COLLAPSE/pull/5",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:09Z",
+      "created_at": "2027-01-01T05:33:06Z",
+      "updated_at": "2027-01-01T17:51:02Z",
+      "closed_at": "2027-01-01T17:46:09Z"
+    },
+    {
+      "repository": "darknigthmare/Infernal-City",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/Infernal-City/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:29Z",
+      "created_at": "2027-01-01T05:33:15Z",
+      "updated_at": "2027-01-01T20:10:20Z",
+      "closed_at": "2027-01-01T17:49:29Z"
+    },
+    {
+      "repository": "darknigthmare/intravore",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/intravore/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:09Z",
+      "created_at": "2027-01-01T05:33:17Z",
+      "updated_at": "2027-01-01T17:50:15Z",
+      "closed_at": "2027-01-01T17:46:09Z"
+    },
+    {
+      "repository": "darknigthmare/Invocation",
+      "number": 3,
+      "url": "https://github.com/darknigthmare/Invocation/pull/3",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:08Z",
+      "created_at": "2027-01-01T05:33:18Z",
+      "updated_at": "2027-01-01T17:50:15Z",
+      "closed_at": "2027-01-01T17:46:08Z"
+    },
+    {
+      "repository": "darknigthmare/IRON-CREW",
+      "number": 2,
+      "url": "https://github.com/darknigthmare/IRON-CREW/pull/2",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:50:56Z",
+      "created_at": "2027-01-01T05:28:00Z",
+      "updated_at": "2027-01-01T17:50:56Z",
+      "closed_at": "2027-01-01T17:50:56Z"
+    },
+    {
+      "repository": "darknigthmare/iron-tempest",
+      "number": 19,
+      "url": "https://github.com/darknigthmare/iron-tempest/pull/19",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:07Z",
+      "created_at": "2027-01-01T05:33:20Z",
+      "updated_at": "2027-01-01T17:50:16Z",
+      "closed_at": "2027-01-01T17:46:07Z"
+    },
+    {
+      "repository": "darknigthmare/jawa-the-duskmen",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/jawa-the-duskmen/pull/11",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:33:34Z",
+      "updated_at": "2027-01-01T05:33:41Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/JET-SET-RADIO-WORLD-REVOLUTION",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/JET-SET-RADIO-WORLD-REVOLUTION/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:00Z",
+      "created_at": "2027-01-01T05:27:59Z",
+      "updated_at": "2027-01-01T17:51:03Z",
+      "closed_at": "2027-01-01T17:47:00Z"
+    },
+    {
+      "repository": "darknigthmare/jigsaw-mastermind",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/jigsaw-mastermind/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:07Z",
+      "created_at": "2027-01-01T05:33:32Z",
+      "updated_at": "2027-01-01T20:09:47Z",
+      "closed_at": "2027-01-01T17:46:07Z"
+    },
+    {
+      "repository": "darknigthmare/jingle-duel",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/jingle-duel/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:04Z",
+      "created_at": "2027-01-01T05:33:33Z",
+      "updated_at": "2027-01-01T17:50:17Z",
+      "closed_at": "2027-01-01T17:46:04Z"
+    },
+    {
+      "repository": "darknigthmare/jurassic-arsenal",
+      "number": 33,
+      "url": "https://github.com/darknigthmare/jurassic-arsenal/pull/33",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:47:04Z",
+      "created_at": "2027-01-01T05:27:58Z",
+      "updated_at": "2027-01-01T17:50:18Z",
+      "closed_at": "2027-01-01T17:47:04Z"
+    },
+    {
+      "repository": "darknigthmare/kaiju-rupture",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/kaiju-rupture/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-02T10:47:02Z",
+      "created_at": "2027-01-01T05:33:30Z",
+      "updated_at": "2027-01-02T10:47:19Z",
+      "closed_at": "2027-01-02T10:47:02Z"
+    },
+    {
+      "repository": "darknigthmare/kidz-tv-after-hours",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/kidz-tv-after-hours/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:04Z",
+      "created_at": "2027-01-01T05:33:41Z",
+      "updated_at": "2027-01-01T17:50:18Z",
+      "closed_at": "2027-01-01T17:46:04Z"
+    },
+    {
+      "repository": "darknigthmare/l-envers-du-salut",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/l-envers-du-salut/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:28Z",
+      "created_at": "2027-01-01T05:33:46Z",
+      "updated_at": "2027-01-01T20:08:46Z",
+      "closed_at": "2027-01-01T17:49:28Z"
+    },
+    {
+      "repository": "darknigthmare/l-envers-service-de-nuit",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/l-envers-service-de-nuit/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:04Z",
+      "created_at": "2027-01-01T05:33:44Z",
+      "updated_at": "2027-01-01T17:50:20Z",
+      "closed_at": "2027-01-01T17:46:04Z"
+    },
+    {
+      "repository": "darknigthmare/la-petite-fiole",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/la-petite-fiole/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:02Z",
+      "created_at": "2027-01-01T05:33:47Z",
+      "updated_at": "2027-01-01T17:50:21Z",
+      "closed_at": "2027-01-01T17:46:02Z"
+    },
+    {
+      "repository": "darknigthmare/la-riviere-des-absents",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/la-riviere-des-absents/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:00Z",
+      "created_at": "2027-01-01T05:34:05Z",
+      "updated_at": "2027-01-01T17:50:21Z",
+      "closed_at": "2027-01-01T17:46:00Z"
+    },
+    {
+      "repository": "darknigthmare/launcher-applications",
+      "number": 32,
+      "url": "https://github.com/darknigthmare/launcher-applications/pull/32",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:02Z",
+      "created_at": "2027-01-01T05:34:04Z",
+      "updated_at": "2027-01-01T17:50:23Z",
+      "closed_at": "2027-01-01T17:46:02Z"
+    },
+    {
+      "repository": "darknigthmare/lazarus-assembly",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/lazarus-assembly/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:28Z",
+      "created_at": "2027-01-01T05:33:55Z",
+      "updated_at": "2027-01-01T20:10:46Z",
+      "closed_at": "2027-01-01T17:49:28Z"
+    },
+    {
+      "repository": "darknigthmare/le-registre-creux-les-epreuves-du-solde",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/le-registre-creux-les-epreuves-du-solde/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:00Z",
+      "created_at": "2027-01-01T05:34:07Z",
+      "updated_at": "2027-01-01T17:50:24Z",
+      "closed_at": "2027-01-01T17:46:00Z"
+    },
+    {
+      "repository": "darknigthmare/le-rocher-qui-te-connait",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/le-rocher-qui-te-connait/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:59Z",
+      "created_at": "2027-01-01T05:34:16Z",
+      "updated_at": "2027-01-01T17:50:24Z",
+      "closed_at": "2027-01-01T17:45:59Z"
+    },
+    {
+      "repository": "darknigthmare/le-seuil-noir-protocole-orphee",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/le-seuil-noir-protocole-orphee/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:57Z",
+      "created_at": "2027-01-01T05:34:18Z",
+      "updated_at": "2027-01-01T17:50:26Z",
+      "closed_at": "2027-01-01T17:45:57Z"
+    },
+    {
+      "repository": "darknigthmare/le-vide-doit-manger",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/le-vide-doit-manger/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:55Z",
+      "created_at": "2027-01-01T05:34:19Z",
+      "updated_at": "2027-01-01T17:50:27Z",
+      "closed_at": "2027-01-01T17:45:55Z"
+    },
+    {
+      "repository": "darknigthmare/malaise-party",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/malaise-party/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:58Z",
+      "created_at": "2027-01-01T05:34:16Z",
+      "updated_at": "2027-01-01T17:50:26Z",
+      "closed_at": "2027-01-01T17:45:58Z"
+    },
+    {
+      "repository": "darknigthmare/manga-break-le-dernier-brouillon",
+      "number": 14,
+      "url": "https://github.com/darknigthmare/manga-break-le-dernier-brouillon/pull/14",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:53Z",
+      "created_at": "2027-01-01T05:34:29Z",
+      "updated_at": "2027-01-01T17:50:28Z",
+      "closed_at": "2027-01-01T17:45:53Z"
+    },
+    {
+      "repository": "darknigthmare/MangaFinder",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/MangaFinder/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:53Z",
+      "created_at": "2027-01-01T05:34:31Z",
+      "updated_at": "2027-01-01T17:50:29Z",
+      "closed_at": "2027-01-01T17:45:53Z"
+    },
+    {
+      "repository": "darknigthmare/Mass-Effect-Relay-Chronicles",
+      "number": 20,
+      "url": "https://github.com/darknigthmare/Mass-Effect-Relay-Chronicles/pull/20",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:55Z",
+      "created_at": "2027-01-01T05:34:26Z",
+      "updated_at": "2027-01-01T17:50:29Z",
+      "closed_at": "2027-01-01T17:45:55Z"
+    },
+    {
+      "repository": "darknigthmare/massilia-cyberpunk",
+      "number": 22,
+      "url": "https://github.com/darknigthmare/massilia-cyberpunk/pull/22",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:55Z",
+      "created_at": "2027-01-01T05:34:27Z",
+      "updated_at": "2027-01-01T17:50:30Z",
+      "closed_at": "2027-01-01T17:45:55Z"
+    },
+    {
+      "repository": "darknigthmare/mecha-overdrive",
+      "number": 17,
+      "url": "https://github.com/darknigthmare/mecha-overdrive/pull/17",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:59Z",
+      "created_at": "2027-01-01T05:28:16Z",
+      "updated_at": "2027-01-01T17:50:31Z",
+      "closed_at": "2027-01-01T17:46:59Z"
+    },
+    {
+      "repository": "darknigthmare/media-gatherer",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/media-gatherer/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:50Z",
+      "created_at": "2027-01-01T05:34:41Z",
+      "updated_at": "2027-01-01T20:10:50Z",
+      "closed_at": "2027-01-01T17:45:50Z"
+    },
+    {
+      "repository": "darknigthmare/Melcreation",
+      "number": 7,
+      "url": "https://github.com/darknigthmare/Melcreation/pull/7",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:50Z",
+      "created_at": "2027-01-01T05:34:42Z",
+      "updated_at": "2027-01-01T17:50:31Z",
+      "closed_at": "2027-01-01T17:45:50Z"
+    },
+    {
+      "repository": "darknigthmare/meme-battle-internet-legends",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/meme-battle-internet-legends/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:49Z",
+      "created_at": "2027-01-01T05:34:44Z",
+      "updated_at": "2027-01-01T17:50:32Z",
+      "closed_at": "2027-01-01T17:45:49Z"
+    },
+    {
+      "repository": "darknigthmare/MGSVRmissions",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/MGSVRmissions/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:50Z",
+      "created_at": "2027-01-01T05:34:39Z",
+      "updated_at": "2027-01-01T20:09:50Z",
+      "closed_at": "2027-01-01T17:45:50Z"
+    },
+    {
+      "repository": "darknigthmare/miyabi-rhythm",
+      "number": 11,
+      "url": "https://github.com/darknigthmare/miyabi-rhythm/pull/11",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:46Z",
+      "created_at": "2027-01-01T05:34:55Z",
+      "updated_at": "2027-01-01T20:10:51Z",
+      "closed_at": "2027-01-01T17:45:46Z"
+    },
+    {
+      "repository": "darknigthmare/moonlit-maid-cafe-simulator",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/moonlit-maid-cafe-simulator/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:48Z",
+      "created_at": "2027-01-01T05:34:52Z",
+      "updated_at": "2027-01-01T17:50:33Z",
+      "closed_at": "2027-01-01T17:45:48Z"
+    },
+    {
+      "repository": "darknigthmare/moustique-the-video-game",
+      "number": 13,
+      "url": "https://github.com/darknigthmare/moustique-the-video-game/pull/13",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:46Z",
+      "created_at": "2027-01-01T05:34:56Z",
+      "updated_at": "2027-01-01T17:50:33Z",
+      "closed_at": "2027-01-01T17:45:46Z"
+    },
+    {
+      "repository": "darknigthmare/mr-bean-total-chaos-collection",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/mr-bean-total-chaos-collection/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:50:57Z",
+      "created_at": "2027-01-01T05:34:54Z",
+      "updated_at": "2027-01-01T17:51:49Z",
+      "closed_at": "2027-01-01T17:50:57Z"
+    },
+    {
+      "repository": "darknigthmare/multiverse-breach",
+      "number": 40,
+      "url": "https://github.com/darknigthmare/multiverse-breach/pull/40",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:17Z",
+      "updated_at": "2027-01-01T05:28:23Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/neon-clash-arena-protocol",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/neon-clash-arena-protocol/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:45Z",
+      "created_at": "2027-01-01T05:35:07Z",
+      "updated_at": "2027-01-01T17:50:34Z",
+      "closed_at": "2027-01-01T17:45:45Z"
+    },
+    {
+      "repository": "darknigthmare/neon-descent",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/neon-descent/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:44Z",
+      "created_at": "2027-01-01T05:35:08Z",
+      "updated_at": "2027-01-01T17:50:35Z",
+      "closed_at": "2027-01-01T17:45:44Z"
+    },
+    {
+      "repository": "darknigthmare/neon-rift-racers",
+      "number": 9,
+      "url": "https://github.com/darknigthmare/neon-rift-racers/pull/9",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:40Z",
+      "created_at": "2027-01-01T05:35:09Z",
+      "updated_at": "2027-01-01T17:50:36Z",
+      "closed_at": "2027-01-01T17:45:40Z"
+    },
+    {
+      "repository": "darknigthmare/Nexus",
+      "number": 2,
+      "url": "https://github.com/darknigthmare/Nexus/pull/2",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:45Z",
+      "created_at": "2027-01-01T05:35:05Z",
+      "updated_at": "2027-01-01T17:50:36Z",
+      "closed_at": "2027-01-01T17:45:45Z"
+    },
+    {
+      "repository": "darknigthmare/nexus-of-torment",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/nexus-of-torment/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T20:11:49Z",
+      "created_at": "2027-01-01T05:35:18Z",
+      "updated_at": "2027-01-01T20:12:22Z",
+      "closed_at": "2027-01-01T20:11:49Z"
+    },
+    {
+      "repository": "darknigthmare/nidou",
+      "number": 4,
+      "url": "https://github.com/darknigthmare/nidou/pull/4",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:39Z",
+      "created_at": "2027-01-01T05:35:21Z",
+      "updated_at": "2027-01-01T17:50:39Z",
+      "closed_at": "2027-01-01T17:45:39Z"
+    },
+    {
+      "repository": "darknigthmare/nocturne-dead-frequency",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/nocturne-dead-frequency/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:41Z",
+      "created_at": "2027-01-01T05:35:20Z",
+      "updated_at": "2027-01-01T17:50:39Z",
+      "closed_at": "2027-01-01T17:45:41Z"
+    },
+    {
+      "repository": "darknigthmare/nocturne-signal",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/nocturne-signal/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:28Z",
+      "created_at": "2027-01-01T05:35:17Z",
+      "updated_at": "2027-01-01T20:08:35Z",
+      "closed_at": "2027-01-01T17:49:28Z"
+    },
+    {
+      "repository": "darknigthmare/octo-arsenal",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/octo-arsenal/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:40Z",
+      "created_at": "2027-01-01T05:35:30Z",
+      "updated_at": "2027-01-01T17:50:42Z",
+      "closed_at": "2027-01-01T17:45:40Z"
+    },
+    {
+      "repository": "darknigthmare/ombre-geek",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/ombre-geek/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:45:39Z",
+      "created_at": "2027-01-01T05:35:29Z",
+      "updated_at": "2027-01-01T17:50:42Z",
+      "closed_at": "2027-01-01T17:45:39Z"
+    },
+    {
+      "repository": "darknigthmare/Parallaxe_Protocole9",
+      "number": 23,
+      "url": "https://github.com/darknigthmare/Parallaxe_Protocole9/pull/23",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:50:01Z",
+      "created_at": "2027-01-01T05:35:32Z",
+      "updated_at": "2027-01-01T20:10:34Z",
+      "closed_at": "2027-01-01T17:50:01Z"
+    },
+    {
+      "repository": "darknigthmare/resident-evil-bow-protocol",
+      "number": 34,
+      "url": "https://github.com/darknigthmare/resident-evil-bow-protocol/pull/34",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:19Z",
+      "updated_at": "2027-01-01T05:28:25Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/silent-hill-halo-of-flesh",
+      "number": 16,
+      "url": "https://github.com/darknigthmare/silent-hill-halo-of-flesh/pull/16",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:20Z",
+      "updated_at": "2027-01-01T05:28:26Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/Space-Baby-In-Disguise",
+      "number": 3,
+      "url": "https://github.com/darknigthmare/Space-Baby-In-Disguise/pull/3",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:50:57Z",
+      "created_at": "2027-01-01T05:28:26Z",
+      "updated_at": "2027-01-01T17:51:51Z",
+      "closed_at": "2027-01-01T17:50:57Z"
+    },
+    {
+      "repository": "darknigthmare/StargateNoLimitVR",
+      "number": 10,
+      "url": "https://github.com/darknigthmare/StargateNoLimitVR/pull/10",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:51Z",
+      "created_at": "2027-01-01T05:28:32Z",
+      "updated_at": "2027-01-01T20:10:06Z",
+      "closed_at": "2027-01-01T17:49:51Z"
+    },
+    {
+      "repository": "darknigthmare/SurvivalFromTheDead",
+      "number": 8,
+      "url": "https://github.com/darknigthmare/SurvivalFromTheDead/pull/8",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:59Z",
+      "created_at": "2027-01-01T05:28:30Z",
+      "updated_at": "2027-01-01T17:51:04Z",
+      "closed_at": "2027-01-01T17:46:59Z"
+    },
+    {
+      "repository": "darknigthmare/TchooTchoo",
+      "number": 4,
+      "url": "https://github.com/darknigthmare/TchooTchoo/pull/4",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:59Z",
+      "created_at": "2027-01-01T05:28:33Z",
+      "updated_at": "2027-01-01T17:51:06Z",
+      "closed_at": "2027-01-01T17:46:59Z"
+    },
+    {
+      "repository": "darknigthmare/TempoBountyHunter",
+      "number": 4,
+      "url": "https://github.com/darknigthmare/TempoBountyHunter/pull/4",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:59Z",
+      "created_at": "2027-01-01T05:28:48Z",
+      "updated_at": "2027-01-01T17:50:51Z",
+      "closed_at": "2027-01-01T17:46:59Z"
+    },
+    {
+      "repository": "darknigthmare/TimeWarp",
+      "number": 4,
+      "url": "https://github.com/darknigthmare/TimeWarp/pull/4",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:46:56Z",
+      "created_at": "2027-01-01T05:28:50Z",
+      "updated_at": "2027-01-01T17:51:06Z",
+      "closed_at": "2027-01-01T17:46:56Z"
+    },
+    {
+      "repository": "darknigthmare/Yautja-hive-warriors",
+      "number": 21,
+      "url": "https://github.com/darknigthmare/Yautja-hive-warriors/pull/21",
+      "state": "open",
+      "merged_at": null,
+      "created_at": "2027-01-01T05:28:52Z",
+      "updated_at": "2027-01-01T05:28:57Z",
+      "closed_at": null
+    },
+    {
+      "repository": "darknigthmare/yautja-la-longue-chasse",
+      "number": 501,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/501",
+      "state": "closed",
+      "merged_at": "2027-01-01T17:49:28Z",
+      "created_at": "2027-01-01T05:34:08Z",
+      "updated_at": "2027-01-01T20:09:58Z",
+      "closed_at": "2027-01-01T17:49:28Z"
+    }
+  ],
+  "limitations": [
+    "Snapshot of live GitHub state at audit time, not a future guarantee.",
+    "Observed mergeable=true does not mean branch protections, reviews, or required checks are all satisfied. Branch protection and review rules were not audited.",
+    "CI failures are observed on the current PR head; this audit does not establish that the central bridge change caused them.",
+    "GitHub connector rejects /check-runs/{id}/annotations (HTTP 400 INVALID_ARGUMENT); annotations/logs were not available, so no root-cause claim is made.",
+    "CodeRabbit neutral or skipped checks are not equivalent to substantive review approval.",
+    "Vercel rate-limit descriptions are recorded statuses dated 2027-01-01. The suggested retry delay is historical, not a claim that the limit remains active.",
+    "Multiple check runs sharing a name were preserved by check ID; they are not collapsed to a single pass or fail."
+  ]
+}

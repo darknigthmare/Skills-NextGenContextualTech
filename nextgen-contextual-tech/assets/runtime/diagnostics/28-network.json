@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "kind": "network",
+  "parameters": {
+    "clock": {
+      "kind": "monotonic",
+      "id": "synthetic-fixture",
+      "unit": "ms"
+    },
+    "packets": [
+      {
+        "packet_id": "probe-1",
+        "sequence": 1,
+        "clock_id": "synthetic-fixture",
+        "sent_ms": 0,
+        "received_ms": 10,
+        "outcome": "received"
+      },
+      {
+        "packet_id": "probe-2",
+        "sequence": 2,
+        "clock_id": "synthetic-fixture",
+        "sent_ms": 20,
+        "received_ms": 40,
+        "outcome": "received"
+      },
+      {
+        "packet_id": "probe-3",
+        "sequence": 3,
+        "clock_id": "synthetic-fixture",
+        "sent_ms": 50,
+        "received_ms": null,
+        "outcome": "timeout"
+      },
+      {
+        "packet_id": "probe-4",
+        "sequence": 4,
+        "clock_id": "synthetic-fixture",
+        "sent_ms": 80,
+        "received_ms": 120,
+        "outcome": "timeout"
+      },
+      {
+        "packet_id": "probe-5",
+        "sequence": 5,
+        "clock_id": "synthetic-fixture",
+        "sent_ms": 130,
+        "received_ms": 145,
+        "outcome": "received"
+      }
+    ],
+    "capture_end_ms": 200,
+    "timeout_ms": 25,
+    "observation_complete": true,
+    "min_packets": 3
+  }
+}

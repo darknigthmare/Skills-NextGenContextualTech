@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nextgen:project-context:1",
+  "title": "NextGen root-local project context v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "profiles": {"$ref": "#/$defs/identifiers"},
+    "domains": {"$ref": "#/$defs/identifiers"},
+    "capabilities": {
+      "type": "object", "maxProperties": 1024,
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {"$ref": "#/$defs/capability"}
+    },
+    "exclusions": {
+      "type": "object", "maxProperties": 1024,
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {"$ref": "#/$defs/justification"}
+    },
+    "priorities": {
+      "type": "object", "maxProperties": 1024,
+      "propertyNames": {"$ref": "#/$defs/identifier"},
+      "additionalProperties": {"$ref": "#/$defs/assessment"}
+    }
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "identifiers": {"type": "array", "maxItems": 256, "uniqueItems": true, "items": {"$ref": "#/$defs/identifier"}},
+    "text": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "\\S"},
+    "justification": {
+      "type": "object", "additionalProperties": false, "required": ["source", "reason"],
+      "properties": {"source": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}
+    },
+    "capability": {
+      "type": "object", "additionalProperties": false, "required": ["status", "source", "reason"],
+      "properties": {
+        "status": {"enum": ["available", "blocked", "unknown"]},
+        "source": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}
+      }
+    },
+    "assessment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["benefit", "confidence", "effort", "risk", "source", "reason"],
+      "properties": {
+        "benefit": {"type": "number", "minimum": 0, "maximum": 5},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "effort": {"type": "number", "minimum": 1, "maximum": 5},
+        "risk": {"type": "number", "minimum": 0, "maximum": 5},
+        "source": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}
+      }
+    }
+  },
+  "$comment": "The bundled Python validator additionally rejects duplicate JSON keys, unknown registry identifiers, nonfinite numbers, NUL text and available/excluded contradictions. It reads at most 128 KiB without following a configuration symlink. Source fields are caller provenance, not fetched or runtime verification."
+}
