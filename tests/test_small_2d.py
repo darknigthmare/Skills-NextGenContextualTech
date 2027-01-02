@@ -145,6 +145,41 @@ class WebBench(unittest.TestCase):
         self.assertEqual(self.run_tool("compare", "m0", "m40", "--pointer", "60,60").returncode, 1)
         self.assertEqual(self.run_tool("compare", "m0", "m40", "--pointer", "50%,60").returncode, 2)
 
+    def test_stray_mouse_event_is_ignored(self):
+        page = ("<canvas id=c width=100 height=100></canvas><script>let p=50;const x=c.getContext('2d');"
+                "addEventListener('pointermove',e=>p=e.clientX);STRAY"
+                "(function f(){x.clearRect(0,0,100,100);x.fillRect(p,0,2,2);requestAnimationFrame(f)})()</script>")
+        stray = "setTimeout(()=>c.dispatchEvent(new PointerEvent('pointermove',{clientX:0,bubbles:true})),20);"
+        pages = {"calm": page.replace("STRAY", ""), "stray": page.replace("STRAY", stray),
+                 "deaf": page.replace("STRAY", "").replace("p=e.clientX", "0")}
+        for name, html in pages.items():
+            (self.root/name).mkdir()
+            (self.root/name/"index.html").write_text(html)
+        # The deaf page ignores the mouse: it shows where the player must stay.
+        for name in ("calm", "stray"):
+            result = self.run_tool("compare", "deaf", name)
+            self.assertEqual(result.returncode, 0, name+result.stdout+result.stderr)
+        self.assertEqual(self.run_tool("compare", "deaf", "calm", "--pointer", "30,30").returncode, 1)
+
+    def test_offset_compares_equal_step_counts(self):
+        page = ("<canvas id=c width=100 height=9></canvas><script>let p=START;const x=c.getContext('2d');"
+                "(function f(){p++;x.clearRect(0,0,100,9);x.fillRect(p,0,2,2);requestAnimationFrame(f)})()</script>")
+        for name, start in (("ahead", "2"), ("behind", "0")):
+            (self.root/name).mkdir()
+            (self.root/name/"index.html").write_text(page.replace("START", start))
+        run = lambda *o: self.run_tool("compare", "ahead", "behind", "--seconds", "0.5", *o).returncode
+        self.assertEqual((run(), run("--offset", "2"), run("--offset", "1.5")), (1, 0, 2))
+
+    def test_raster_option_is_recorded_and_needs_a_2d_canvas(self):
+        options = ("--tag", "r", "--runs", "1", "--frames", "5", "--warmup", "1", "--raster", "yes")
+        self.assertEqual(self.run_tool("capture", "new", "--out", "cap", *options).returncode, 0)
+        data = json.loads((self.root/"cap/r-x1-raster-01.json").read_text())
+        self.assertEqual(data["config"]["settings"]["forced_raster"], "yes")
+        (self.root/"gl").mkdir()
+        (self.root/"gl/index.html").write_text("<canvas id=c></canvas><script>c.getContext('bitmaprenderer');"
+                                               "(function f(){requestAnimationFrame(f)})()</script>")
+        self.assertEqual(self.run_tool("capture", "gl", "--out", "cap", *options).returncode, 2)
+
     def test_phone_checks_layout_and_touch(self):
         (self.root/"touch").mkdir()
         (self.root/"touch/index.html").write_text(
