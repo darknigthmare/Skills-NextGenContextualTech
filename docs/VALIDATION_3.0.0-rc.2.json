@@ -1,0 +1,103 @@
+{
+  "release": "3.0.0-rc.2",
+  "date": "2027-01-02",
+  "base_commit": "a3d02bd331637ce381d37bbee59404560ca46e3a",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "blender": "Blender 4.3.2",
+    "godot": "4.8.stable.official.6b1d9928d"
+  },
+  "summary": {
+    "python_tests": 284,
+    "node_tests": 37,
+    "total_tests": 321,
+    "skipped_python": false,
+    "skipped_node": 0
+  },
+  "release_check": {
+    "checks": [
+      {
+        "check": "skill",
+        "errors": [],
+        "status": "pass"
+      },
+      {
+        "check": "registry",
+        "errors": [],
+        "status": "pass"
+      },
+      {
+        "check": "traceability",
+        "errors": [],
+        "status": "pass"
+      },
+      {
+        "check": "python-syntax",
+        "errors": [],
+        "status": "pass"
+      },
+      {
+        "check": "distribution",
+        "package": {
+          "extracted": false,
+          "files": 101,
+          "revision": "working-tree",
+          "sha256": "a64a07cf7d84a05826edffc841f6a6d51886ca4fae350e9218d51db27c4ab8e4",
+          "signature_verified": false,
+          "skill": "nextgen-contextual-tech",
+          "status": "pass"
+        },
+        "status": "pass"
+      },
+      {
+        "check": "python-tests",
+        "exit_code": 0,
+        "output_tail": "----------------------------------------------------------------------\nRan 284 tests in 4.462s\n\nOK\n",
+        "status": "pass"
+      },
+      {
+        "check": "node-tests",
+        "exit_code": 0,
+        "output_tail": "from frame time, partial sensor or steady data below target (0.29582ms)\n✔ sustained recovery at a frame cap, cooldown and control ceilings (0.343131ms)\n✔ alternating pressure and lost telemetry do not oscillate or recover early (0.355149ms)\n✔ explicit thermal and memory evidence lower distinct controls and recover in reverse order (0.415799ms)\n✔ manual lock, preference round trip, ceiling and isolated results (1.197812ms)\n✔ p95 ignores one outlier in a 20-frame window, counts sustained pressure (0.28262ms)\n✔ reject invalid samples, controls, bounds and preferences (0.617669ms)\n✔ full state round trip preserves settings, preferences, debt and cooldown (5.198575ms)\n✔ partial window and pressure streak survive JSON restore (0.508757ms)\n✔ missing sensor samples normalize to null without changing decisions (0.55798ms)\n✔ manual preferences remain locked and returned snapshots are isolated (0.242531ms)\n✔ resetWindow state with remaining adaptation debt restores (0.40985ms)\n✔ corrupt version, settings, debt, counters, samples and policy reject (1.665999ms)\n✔ restoring sample counter at safe integer limit cannot overflow on sample (0.484601ms)\n✔ warmup, bounded samples, missing optional metrics and copy (1.264341ms)\n✔ intentional pause invalidates intervals but keeps real stalls (0.199216ms)\n✔ reject invalid inputs (0.468808ms)\n✔ tier changes settle elapsed time once and retain hysteresis (1.864063ms)\n✔ fixed periods and exact flush across all five tiers (1.093207ms)\n✔ migration accounts for both sides on the same instant even offscreen (0.825418ms)\n✔ out of order scheduling, deterministic tie break and shortages (0.285945ms)\n✔ persist partial intervals, tier near boundary, pending and consumed transfers (1.203781ms)\n✔ step budget failure rolls back events and clock, retry with slices (0.519693ms)\n✔ failing reducer, nested mutation, invalid data and reentry cannot commit (1.708722ms)\n✔ copies returned states, settings and transfer arguments (0.156793ms)\n✔ invalid migration, time, counts, save corruption and boundaries rejected (0.946207ms)\n✔ restore requires the same reducer policy and preserves a count-only world (0.476169ms)\n✔ persistent large jumps preserve timeline after migration across multiple zones (2.992603ms)\n✔ forecast matches real reducer steps across transfers, tiers, partial intervals and flush (3.426639ms)\n✔ over-budget forecast preserves transfers, clock and population without invoking reducer (0.491061ms)\n✔ deferred unloaded backlog is explicit and flush prediction settles one interval (0.331984ms)\n✔ huge forecast is bounded arithmetic and reports exact counts beyond safe number range (0.536934ms)\n✔ same-timestamp transfers and transition-to-loaded forecasts match execution (0.342429ms)\n✔ invalid diagnostics inputs reject without modifying state (0.321369ms)\nℹ tests 37\nℹ suites 0\nℹ pass 37\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 117.785392\n",
+        "status": "pass"
+      }
+    ],
+    "native_clients_verified": false,
+    "scope": "Bundled tools and tests on this host; not consumers, every platform, or native agent activation",
+    "status": "pass",
+    "version": 1
+  },
+  "independent_review": {
+    "scope": "Local fixtures and source review only",
+    "findings_corrected": [
+      "unmanaged cache sidecars",
+      "malformed acceptance evidence",
+      "verified byte parsing",
+      "archive manifest validation",
+      "malformed remote metadata fallback",
+      "bounded traversal",
+      "workflow output contamination",
+      "nested-root/auth redaction",
+      "conflicting client copies",
+      "empty SARIF from invalid report types",
+      "contextual Canvas 2D filtering"
+    ]
+  },
+  "deployment_snapshot": {
+    "file": "docs/deployment/central-bridge-inventory-2027-01-02.json",
+    "observed_at": "2027-01-02T12:32:03Z",
+    "total": 139,
+    "merged": 132,
+    "open": 7
+  },
+  "limitations": [
+    "No native Codex/Claude session activation claimed.",
+    "Unity/Unreal and consumer project runtimes were not exercised.",
+    "Synthetic diagnostics do not establish measured project gains.",
+    "Native Blender and Godot tests cover only their bundled small fixtures.",
+    "Source-date metadata remains unverified until individually reviewed.",
+    "Consumer helper upgrades are distinct from central skill snapshot selection."
+  ]
+}

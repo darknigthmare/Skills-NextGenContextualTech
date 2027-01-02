@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "kind": "memory_soak",
+  "parameters": {
+    "clock": {
+      "kind": "monotonic",
+      "id": "synthetic-fixture",
+      "unit": "ms"
+    },
+    "capture_start_ms": 0,
+    "capture_end_ms": 360000,
+    "samples": [
+      {
+        "at_ms": 0,
+        "memory_mib": 120
+      },
+      {
+        "at_ms": 60000,
+        "memory_mib": 121
+      },
+      {
+        "at_ms": 120000,
+        "memory_mib": 122
+      },
+      {
+        "at_ms": 180000,
+        "memory_mib": 123
+      },
+      {
+        "at_ms": 240000,
+        "memory_mib": 124
+      },
+      {
+        "at_ms": 300000,
+        "memory_mib": 125
+      },
+      {
+        "at_ms": 360000,
+        "memory_mib": 126
+      }
+    ],
+    "memory_scope": "synthetic resident-set fixture",
+    "min_duration_ms": 300000,
+    "min_coverage_ratio": 0.9,
+    "max_gap_ms": 60000,
+    "max_growth_mib_per_min": 0.5,
+    "min_samples": 3
+  }
+}

@@ -2,6 +2,34 @@
 
 Portable Agent Skill for context-sensitive AAA engineering, technology discovery, validation and cross-project reuse.
 
+## 3.1.0-rc.1 — small 2D and web games
+
+Short routes and a decision ladder now open the skill, so that a small game gets the right fix before a long list of technologies. The [2D web guide](nextgen-contextual-tech/references/web-2d.md) covers fixed timestep, neighbor search, pre-rendered effects, touch and scaling. `scripts/bench_web.mjs` measures an unmodified browser game, compares two versions, checks that its speed does not depend on the refresh rate, and tests phone layout and touch. Profiles now recognize phone targets and 2D games, and 3D-only candidates leave the 2D recommendations.
+
+## 3.0.0-rc.2 — 50 implemented improvements
+
+This release adds 50 traceable changes across project context, asset validation, runtime diagnostics, evidence tooling and distribution. See [the complete implementation ledger](docs/IMPROVEMENTS_50.md) and its [machine-readable source/test mapping](nextgen-contextual-tech/assets/improvements-50.json). Each item links to implementation files and named regression tests.
+
+Local release validation: **321 tests passed, zero skipped** (284 Python, 37 Node), with native Blender 4.3.2 and Godot 4.8 fixture tests. See [the validation record](docs/VALIDATION_3.0.0-rc.2.json). An independent fixture evaluation also checked non-game projects, constrained Canvas 2D, monorepo isolation and the report/evidence workflow. This does not establish consumer-game performance or native Codex/Claude activation.
+
+- Root-local `.nextgen.json` decisions, bounded monorepo discovery, sourced capability declarations, exclusions, prerequisite order and conservative before/after audits.
+- Deeper glTF geometry/material/rig/animation inspection, world bounds, mip-chain estimates, LOD comparison and explicit asset budgets.
+- Stutter, repeated-trial, paired-run, timeline, memory, outlier, input-latency and network diagnostics; resumable quality state and simulation backlog forecasts.
+- A unified CLI, local doctor, redacted HTML/Markdown/SARIF, evidence manifests, five-category acceptance and read-only workflow orchestration.
+- Reproducible ZIP packaging, session-pinned revisions, cooperative cache locks, protected pruning, two-client rollback, stronger resource validation and release checks.
+
+These are working skill tools, not claims that 50 technologies have already been activated in every consumer game. Static leads, estimates, supplied measurements and native tests have distinct meanings. The recorded deployment inventory is [132 merged / 7 open PRs at the 2027-01-02 snapshot](docs/deployment/central-bridge-inventory-2027-01-02.md); consumer bridges and native client activation still have their own validation scopes.
+
+```bash
+python -B nextgen-contextual-tech/scripts/nextgen.py doctor PROJECT
+python -B nextgen-contextual-tech/scripts/nextgen.py report PROJECT --brief
+python -B nextgen-contextual-tech/scripts/nextgen.py workflow PROJECT --output OUTPUT_OUTSIDE_PROJECT --revision PROJECT_REVISION
+python -B nextgen-contextual-tech/scripts/nextgen.py export OUTPUT_OUTSIDE_PROJECT/report.json report.html
+python -B nextgen-contextual-tech/scripts/nextgen.py release-check . --tests
+```
+
+Read the [toolkit guide](nextgen-contextual-tech/references/toolkit.md) for all formats, bounds, exit codes and evidence limitations. The core stays dependency-light and usable without access to the author's repositories.
+
 ## Start with the shared skill
 
 Use the central entry points for Codex and Claude Code to resolve the latest successful validation on main. Each task records one revision. The resolver checks local file integrity for offline use and supports rollback. Review [deployment](nextgen-contextual-tech/references/deployment.md) before installation.
@@ -23,6 +51,7 @@ The [context guide](nextgen-contextual-tech/references/context-routing.md) cover
 
 | Engineering task | Resource |
 | --- | --- |
+| Improve a small 2D or Canvas browser game, prove its speed and behavior | [2D web guide and bench](nextgen-contextual-tech/references/web-2d.md) |
 | Find reusable modules, check revisions and group exact duplicates | [Local reuse index](nextgen-contextual-tech/references/reuse-index.md) |
 | Inspect models, textures and LODs, generate new Blender proxies | [Asset analysis and export](nextgen-contextual-tech/references/asset-tools.md) |
 | Carry populations across distance bands, restore a session and adapt visual settings | [Optional JavaScript controllers](nextgen-contextual-tech/references/runtime-controllers.md) |
@@ -60,7 +89,7 @@ Static matches are not runtime evidence; a recommendation is a candidate, not an
 
 ### Combine contextual profiles
 
-The registry includes 205 structured candidate techniques and 14 combinable profiles: open-world, fps-tps, fighting-2d, horde-survival, racing, vr-xr, city-builder-rts, geospatial, web, general-app, multiplayer, temporal-gameplay, mobile, 2d-world.
+The registry includes 208 structured candidate techniques and 14 combinable profiles: open-world, fps-tps, fighting-2d, horde-survival, racing, vr-xr, city-builder-rts, geospatial, web, general-app, multiplayer, temporal-gameplay, mobile, 2d-world.
 
 Example for a browser game with large terrain:
 ```bash
@@ -74,7 +103,7 @@ This reports the profile shortlist (including internal prerequisites) and propag
 
 ### Combined static audit
 
-The scanner searches 211 lexical signal categories (205 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:
+The scanner searches 214 lexical signal categories (208 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:
 ```bash
 python nextgen-contextual-tech/scripts/report.py PROJECT --profile open-world --profile web --blocked asset-lifetime
 python nextgen-contextual-tech/scripts/audit_technologies.py PROJECT --max-files 5000 --max-total-bytes 33554432

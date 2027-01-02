@@ -1,0 +1,614 @@
+{
+  "version": 1,
+  "release": "3.0.0-rc.2",
+  "date": "2027-01-02",
+  "scope": "Central skill and bundled tooling. No claim that all consumer games implement these technologies.",
+  "improvements": [
+    {
+      "id": 1,
+      "title": "Contrat de contexte versionné",
+      "description": ".nextgen.json conserve profils, décisions et sources avec validation stricte.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/project_config.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_strict_version_and_unknown_fields"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Découverte des projets d’un monorepo",
+      "description": "Racines indépendantes, dépendances ignorées, liens non suivis et limites visibles.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/discover_projects.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_discovery_excludes_dependencies_and_external_symlinks"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Versions et pipelines déclarés",
+      "description": "Lecture sourcée des manifestes Godot, Unity et Unreal sans inférer le pipeline actif.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/detect_project.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_godot_and_unity_versions_and_pipelines_remain_declarations"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Capacités avec provenance",
+      "description": "Disponible, bloqué et inconnu conservent source, raison et origine.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/project_config.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_report_config_and_static_symbols_never_infer_hardware"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Priorité et portée du contexte",
+      "description": "Déclarations explicites avant configuration locale, puis inférence ; aucun héritage caché.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/project_config.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_root_scope_does_not_inherit_parent_config"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Rejet des contradictions",
+      "description": "Profils inconnus, capacités contradictoires et configurations invalides échouent clairement.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/project_config.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_conflicting_explicit_declarations_and_exclusions"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Exclusions justifiées",
+      "description": "Les choix refusés gardent leur motif et bloquent les technologies dépendantes. Les contraintes explicites Canvas 2D et de fidélité filtrent aussi la file automatique avec preuves, sans inventer de matériel.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/recommend.py",
+        "nextgen-contextual-tech/scripts/context_routes.py",
+        "nextgen-contextual-tech/scripts/report.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_exclusion_reason_survives_and_blocks_dependents",
+        "tests/test_context_v3.py#test_browser_fighting_contract_filters_incompatible_auto_queue",
+        "tests/test_context_v3.py#test_negated_renderer_mentions_are_not_positive_evidence",
+        "tests/test_context_v3.py#test_mixed_2d_3d_leads_prevent_root_wide_exclusions",
+        "tests/test_context_v3.py#test_profile_selection_keeps_design_constraints_and_local_replay"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Ordre des prérequis",
+      "description": "Plan d’exécution distinct du classement, dépendances et cycles contrôlés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/recommend.py#execution_plan"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_prerequisites_precede_higher_ranked_dependents"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Priorités explicites",
+      "description": "Bénéfice, confiance, effort et risque estimés séparément des gains mesurés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/recommend.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_priority_is_explicit_and_never_a_measured_gain"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Comparaison des audits",
+      "description": "Périmètres et scanners comparés ; une absence de données reste inconnue.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/compare_audits.py"
+      ],
+      "tests": [
+        "tests/test_context_v3.py#test_missing_scope_missing_row_or_incomplete_scans_stay_unknown"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Ressources externes glTF locales",
+      "description": "Buffers et images résolus dans la racine autorisée, sans réseau ni échappement.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_escape_and_symlink_are_rejected_without_reading_target"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Bounds mondiales et hiérarchie",
+      "description": "Transformations imbriquées, rotations, échelles négatives, cycles et scènes contrôlés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_nested_translation_and_negative_scale"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Géométrie binaire inspectée",
+      "description": "Positions finies, indices, strides et bounds vérifiés sur les buffers décodables.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_index_range_and_nonfinite_positions_are_detected"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Mémoire des mipmaps",
+      "description": "Chaîne complète avec dimensions non puissances de deux et blocs DDS connus ; estimation explicite.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_dds_compressed_mips_and_cube_faces_are_accounted"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Rôles et couleurs des textures",
+      "description": "Conflits sRGB/linéaire, alpha, UV et matériaux examinés sans imposer du PBR au stylisé.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_alpha_and_conflicting_color_roles"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Intégrité des squelettes et poids",
+      "description": "Joints, inverse bind matrices, influences et poids normalisés vérifiés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_invalid_joint_weight_sum_and_duplicate_influence"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Intégrité des animations",
+      "description": "Temps croissants, formes des sorties, cubic spline, rotations et cibles contrôlés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_inspection.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_animation_monotonic_time_and_output_count"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Comparaison des chaînes LOD",
+      "description": "Réduction géométrique, matériaux, pivots et enveloppes sur une liste explicitement ordonnée.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/lod_tools.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_explicit_lod_chain_identity_and_monotonicity"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "LOD selon la projection",
+      "description": "FOV horizontal/vertical, résolution, render scale, importance, hystérésis et orthographique.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/lod_tools.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_orthographic_zoom_and_render_scale"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Budgets d’assets",
+      "description": "Seuils globaux et par catégorie ; fichiers inconnus ou incomplets empêchent un passage complet.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/asset_budgets.py"
+      ],
+      "tests": [
+        "tests/test_assets_v3.py#test_unknown_files_missing_categories_and_truncation_never_full_pass"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Mesure des saccades",
+      "description": "Nombre, ratio, temps excédentaire et rafales au-delà d’un budget explicite.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#analyze_stutters"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_explicit_budget_counts_ratio_bursts_and_exact_boundary"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Variabilité entre essais",
+      "description": "Dispersion et coefficient de variation des statistiques de chaque run, sans mélanger les frames.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#summarize_repetitions"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_unbalanced_frame_counts_do_not_pool_and_warning_is_configurable"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Comparaisons appariées",
+      "description": "Paires explicites, uniques et exhaustives, configurations et seeds contrôlés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#compare_paired_runs"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_explicit_pairs_ignore_list_order_and_use_paired_effects"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Chronologie et échauffement temporel",
+      "description": "Horloge, pauses déclarées, warmup et trous de couverture sans supprimer un stall.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#analyze_timeline"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_warmup_and_pause_do_not_clip_boundary_crossing_stall"
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Tendance mémoire longue durée",
+      "description": "Pente, durée réellement observée et couverture ; aucune fuite affirmée par simple tendance.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#analyze_memory_soak"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_known_slope_duration_coverage_and_no_leak_claim"
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Annotation des valeurs atypiques",
+      "description": "Bornes interquartiles explicites et échantillons conservés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#annotate_outliers"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_iqr_zero_strict_fence_and_all_samples_retained"
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Latence entrée-présentation",
+      "description": "Appariement par identifiant et horloge monotone, distinct du frame time.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#analyze_input_latency"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_id_matching_not_positional_and_distinct_from_frame_time"
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Diagnostic réseau",
+      "description": "RTT, variation entre RTT et pertes avec timeout, dénominateur et couverture explicites.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/runtime_diagnostics.py#analyze_network"
+      ],
+      "tests": [
+        "tests/test_runtime_v3_diagnostics.py#test_missing_data_pending_or_sequence_gaps_are_insufficient_not_loss"
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Reprise de la qualité adaptative",
+      "description": "Snapshot/restore versionné avec préférences, réglages, fenêtre, dette et cooldown.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/assets/runtime/adaptive-quality.mjs"
+      ],
+      "tests": [
+        "tests/test_adaptive_quality_v3.mjs#full state round trip preserves settings, preferences, debt and cooldown"
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Prévision de simulation distante",
+      "description": "Budget de steps et backlog calculés sans exécuter le reducer ni modifier les populations.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/assets/runtime/zone-simulation.mjs"
+      ],
+      "tests": [
+        "tests/test_zone_simulation_v3.mjs#over-budget forecast preserves transfers, clock and population without invoking reducer"
+      ]
+    },
+    {
+      "id": 31,
+      "title": "CLI unifiée",
+      "description": "Commandes nommées et arguments transmis sans interprétation shell.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/nextgen.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_dispatch_is_fixed_and_preserves_arguments"
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Diagnostic d’environnement",
+      "description": "Disponibilité Python/outils/entrées clients, sans invention de support GPU.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/doctor.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_doctor_does_not_infer_runtime"
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Masquage pour le partage",
+      "description": "Racines absolues, extraits et champs sensibles courants retirés ; revue humaine requise.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/export_report.py#redact"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_redaction_uses_nested_roots_and_common_auth_fields"
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Rapports autonomes",
+      "description": "HTML sans ressources externes et Markdown échappé, sans écrasement de fichier.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/export_report.py#render"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_html_and_markdown_are_inert"
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Export SARIF",
+      "description": "Indices statiques informatifs et chemins relatifs ; rapports compacts ou sans candidats refusés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/export_report.py#sarif"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_sarif_rejects_compact_or_unrelated_reports"
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Acceptation à cinq catégories",
+      "description": "Performance, assets, visuel, scénarios et revue humaine sur une même révision.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/acceptance.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_acceptance_requires_five_independent_categories"
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Manifestes de preuves",
+      "description": "Fichiers choisis, tailles et empreintes ; altération détectée sans exécuter les commandes enregistrées.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/evidence_bundle.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_evidence_tamper_private_files_and_no_execution"
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Orchestration des audits",
+      "description": "Étapes connues en lecture seule et sortie extérieure au projet pour éviter l’auto-contamination.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/run_workflow.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_workflow_ignores_project_scripts_and_preserves_output"
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Revue de fraîcheur des sources",
+      "description": "Date choisie, métadonnées manquantes/périmées/futures distinguées ; aucune compatibilité inventée.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/registry_health.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_registry_freshness_is_metadata_not_support"
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Coordination des skills",
+      "description": "Rôles, ordre de revue, absences et copies divergentes signalés sans installation.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/coordinate_skills.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_coordination_surfaces_conflicting_client_copies"
+      ]
+    },
+    {
+      "id": 41,
+      "title": "ZIP reproductible",
+      "description": "Contenu autorisé trié, dates et permissions fixes, manifeste complet.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/package_skill.py#build"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_package_is_reproducible_without_cache_files"
+      ]
+    },
+    {
+      "id": 42,
+      "title": "Vérification d’archive",
+      "description": "Contrôle sans extraction : chemins, doublons, tailles, version, révision et intégrité.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/package_skill.py#verify"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_package_rejects_traversal_and_tamper"
+      ]
+    },
+    {
+      "id": 43,
+      "title": "Révision verrouillée par session",
+      "description": "Même commit et même inventaire pour toute une tâche, y compris hors ligne.",
+      "status": "implemented",
+      "sources": [
+        "bridge/resolve.py#resolve"
+      ],
+      "tests": [
+        "tests/test_bridge_v3.py#test_session_keeps_exact_revision_offline_and_online"
+      ]
+    },
+    {
+      "id": 44,
+      "title": "Concurrence du cache",
+      "description": "Verrou de processus coopérants, attente bornée et historique publié atomiquement.",
+      "status": "implemented",
+      "sources": [
+        "bridge/resolve.py#cache_lock"
+      ],
+      "tests": [
+        "tests/test_bridge_v3.py#test_contention_and_lock_cleanup"
+      ]
+    },
+    {
+      "id": 45,
+      "title": "Purge contrôlée",
+      "description": "Prévisualisation, protection current/previous/sessions déclarées et préservation des fichiers personnels.",
+      "status": "implemented",
+      "sources": [
+        "bridge/resolve.py#prune"
+      ],
+      "tests": [
+        "tests/test_bridge_v3.py#test_prune_preserves_unmanaged_sidecar_files"
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Installation transactionnelle des deux clients",
+      "description": "Rollback de ses nouvelles écritures si le second client échoue, modifications concurrentes préservées.",
+      "status": "implemented",
+      "sources": [
+        "bridge/install.py#install"
+      ],
+      "tests": [
+        "tests/test_bridge_v3.py#test_two_client_install_rolls_back_second_write_failure"
+      ]
+    },
+    {
+      "id": 47,
+      "title": "Validation des ressources et métadonnées UI",
+      "description": "Liens locaux, chemins et frontmatter contrôlés ; interface OpenAI facultative incluse.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/validate_skill.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_skill_validator_rejects_escaping_link_and_duplicate_key"
+      ]
+    },
+    {
+      "id": 48,
+      "title": "Traçabilité des 50 améliorations",
+      "description": "Identifiants ordonnés et correspondance code/tests nommés vérifiés.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/validate_improvements.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_traceability_rejects_missing_case_and_duplicate_id"
+      ]
+    },
+    {
+      "id": 49,
+      "title": "Contrôle de publication reproductible",
+      "description": "Structure, registre, code, paquet et suites Python/Node ; absence d’exécution signalée.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/release_check.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_release_does_not_claim_unrun_tests"
+      ]
+    },
+    {
+      "id": 50,
+      "title": "Bilan de distribution vérifiable",
+      "description": "Pagination, unicité, fusion et checks des HEAD enregistrés ; jamais une autorisation de fusion.",
+      "status": "implemented",
+      "sources": [
+        "nextgen-contextual-tech/scripts/rollout_report.py"
+      ],
+      "tests": [
+        "tests/test_toolkit_v3.py#test_rollout_snapshot_never_authorizes_merge"
+      ]
+    }
+  ]
+}

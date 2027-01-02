@@ -37,9 +37,9 @@ def nonblank(value, name):
 def validate_config(config):
     if not isinstance(config, dict):
         raise ValueError("config must be an object")
-    for key in CONFIG_FIELDS:
-        if key not in config or config[key] is None or config[key] == "":
-            raise ValueError("missing configuration: " + key)
+    missing = [key for key in CONFIG_FIELDS if config.get(key) in (None, "")]
+    if missing:
+        raise ValueError("missing configuration: " + ", ".join(missing))
     for key in ("scene", "hardware", "build_mode", "camera_path", "clock", "measurement_scope"):
         nonblank(config[key], key)
     resolution = config["resolution"]

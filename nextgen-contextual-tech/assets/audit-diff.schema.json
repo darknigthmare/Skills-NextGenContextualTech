@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nextgen:audit-diff:1",
+  "title": "NextGen static audit diff v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "kind", "comparable", "scope_reasons", "before_scope", "after_scope", "summary", "changes", "runtime_verified", "interpretation"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "nextgen-static-audit-diff"},
+    "comparable": {"type": "boolean"},
+    "scope_reasons": {"type": "array", "items": {"type": "string"}},
+    "before_scope": {"$ref": "#/$defs/scope"},
+    "after_scope": {"$ref": "#/$defs/scope"},
+    "summary": {
+      "type": "object", "additionalProperties": false, "required": ["technologies", "returned_changes", "counts"],
+      "properties": {
+        "technologies": {"type": "integer", "minimum": 0, "maximum": 20000},
+        "returned_changes": {"type": "integer", "minimum": 0, "maximum": 20000},
+        "counts": {
+          "type": "object", "additionalProperties": false,
+          "required": ["lead_added", "lead_no_longer_detected", "evidence_changed", "unchanged", "unknown"],
+          "properties": {
+            "lead_added": {"type": "integer", "minimum": 0},
+            "lead_no_longer_detected": {"type": "integer", "minimum": 0},
+            "evidence_changed": {"type": "integer", "minimum": 0},
+            "unchanged": {"type": "integer", "minimum": 0},
+            "unknown": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "changes": {"type": "array", "maxItems": 20000, "items": {"$ref": "#/$defs/change"}},
+    "runtime_verified": {"const": false},
+    "interpretation": {"type": "string"}
+  },
+  "$defs": {
+    "scope": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["project_id", "scanner_sha256"],
+         "properties": {"project_id": {"type": "string", "minLength": 1}, "scanner_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}
+      ]
+    },
+    "status": {"enum": ["static_lead", "not_detected", "unknown"]},
+    "evidence": {"type": "array", "maxItems": 30, "items": {"type": "string", "maxLength": 4096}},
+    "change": {
+      "type": "object", "additionalProperties": false,
+      "required": ["technology", "change", "reasons", "before_status", "after_status", "before_match_lines", "after_match_lines", "before_evidence", "after_evidence", "evidence_truncated"],
+      "properties": {
+        "technology": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 256},
+        "change": {"enum": ["lead_added", "lead_no_longer_detected", "evidence_changed", "unchanged", "unknown"]},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "before_status": {"$ref": "#/$defs/status"}, "after_status": {"$ref": "#/$defs/status"},
+        "before_match_lines": {"type": ["integer", "null"], "minimum": 0},
+        "after_match_lines": {"type": ["integer", "null"], "minimum": 0},
+        "before_evidence": {"$ref": "#/$defs/evidence"}, "after_evidence": {"$ref": "#/$defs/evidence"},
+        "evidence_truncated": {"type": "boolean"}
+      }
+    }
+  }
+}

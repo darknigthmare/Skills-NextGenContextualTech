@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "kind": "repetitions",
+  "parameters": {
+    "captures": [
+      {
+        "version": 1,
+        "capture_id": "run-1",
+        "source": "synthetic example",
+        "revision": "fixture",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 42,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 10
+          },
+          {
+            "frame_ms": 10
+          },
+          {
+            "frame_ms": 10
+          },
+          {
+            "frame_ms": 10
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "run-2",
+        "source": "synthetic example",
+        "revision": "fixture",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 42,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "run-3",
+        "source": "synthetic example",
+        "revision": "fixture",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 42,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          }
+        ]
+      }
+    ],
+    "metric": "frame_ms.p95",
+    "max_cv_percent": 10,
+    "min_runs": 3
+  }
+}

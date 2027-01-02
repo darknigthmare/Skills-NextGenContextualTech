@@ -102,6 +102,67 @@ export class ZoneSimulation {
     this.#queue.sort(order);
   }
 
+  /** Forecast reducer-call counts arithmetically, never invoke a reducer or
+   * consume transfers. Work is bounded by zones plus pending events, not by
+   * simulated elapsed time. This predicts step counts, not CPU milliseconds. */
+  diagnostics(toMs = this.#clock, distances = {}, options = {}) {
+    integer(toMs,this.#clock); record(options);
+    if (this.#busy || Object.keys(options).some(k => k !== "flush") ||
+        (Object.hasOwn(options,"flush") && typeof options.flush !== "boolean"))
+      throw new TypeError("invalid diagnostics or re-entry");
+    const flush = options.flush ?? false;
+    for (const [id,d] of Object.entries(record(distances))) {
+      if (!this.#zones.has(id)) throw new RangeError("unknown zone");
+      distance(d);
+    }
+    const state = new Map([...this.#zones].map(([id,z]) => [id,{
+      id,tier:z.tier,distanceM:z.distanceM,integratedMs:z.integratedMs,steps:0n,
+      lagBeforeMs:this.#clock - z.integratedMs
+    }]));
+    let required = 0n, dueTransfers = 0;
+    const settle = (id,target,exact) => {
+      const zone = state.get(id), delta = BigInt(target - zone.integratedMs);
+      if (!delta) return;
+      const period = this.#settings.periodsMs[TIERS.indexOf(zone.tier)];
+      let steps;
+      if (period === undefined) {
+        steps = exact ? 1n : 0n;
+        if (exact) zone.integratedMs = target;
+      } else {
+        const p = BigInt(period);
+        steps = delta / p + (exact && delta % p ? 1n : 0n);
+        zone.integratedMs = exact ? target : Number(BigInt(zone.integratedMs) + steps * p);
+      }
+      zone.steps += steps; required += steps;
+    };
+    for (const event of this.#queue) {
+      if (event.atMs > toMs) break;
+      settle(event.from,event.atMs,true); settle(event.to,event.atMs,true);
+      dueTransfers++;
+    }
+    const count = value => value <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(value) : null;
+    const zones = [];
+    let currentLag = 0n, remainingLag = 0n;
+    for (const [id,z] of state) {
+      const nextDistance = Object.hasOwn(distances,id) ? distances[id] : z.distanceM;
+      const nextTier = TIERS[classify(nextDistance,TIERS.indexOf(z.tier),this.#settings)];
+      settle(id,toMs,flush || nextTier !== z.tier);
+      const lagAfterMs = toMs - z.integratedMs;
+      currentLag += BigInt(z.lagBeforeMs); remainingLag += BigInt(lagAfterMs);
+      zones.push({id,tierBefore:z.tier,tierAfter:nextTier,lagBeforeMs:z.lagBeforeMs,lagAfterMs,
+                  integratedMsAfter:z.integratedMs,requiredSteps:count(z.steps),requiredStepsDecimal:String(z.steps)});
+    }
+    const budget = BigInt(this.#settings.maxSteps);
+    return {nowMs:this.#clock,toMs,flush,zoneCount:state.size,dueTransfers,
+      remainingPendingTransfers:this.#queue.length - dueTransfers,
+      nextPendingTransferMs:this.#queue[dueTransfers]?.atMs ?? null,
+      maxSteps:this.#settings.maxSteps,requiredSteps:count(required),requiredStepsDecimal:String(required),
+      overBudget:required > budget,remainingBudgetSteps:count(required < budget ? budget-required : 0n),
+      currentBacklogMs:count(currentLag),currentBacklogMsDecimal:String(currentLag),
+      remainingBacklogMs:count(remainingLag),remainingBacklogMsDecimal:String(remainingLag),zones,
+      note:"Exact reducer-call forecast if callbacks succeed, not a CPU-duration forecast. Unloaded lag is deferred work, not lost population. No reducer or transfer executed."};
+  }
+
   /** New distances take effect at toMs. Boundary changes settle all residual
    * elapsed time in the previous tier. Unloaded zones settle in one interval. */
   advance(toMs, distances = {}, {flush = false} = {}) {

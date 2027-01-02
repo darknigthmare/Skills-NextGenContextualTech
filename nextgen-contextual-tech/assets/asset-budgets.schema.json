@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit local asset budget policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "categories", "totals"],
+  "properties": {
+    "version": {"const": 1, "type": "integer"},
+    "categories": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "patterns", "limits"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1, "maxLength": 80},
+          "patterns": {"$ref": "#/$defs/patterns"},
+          "limits": {"$ref": "#/$defs/limits"}
+        }
+      }
+    },
+    "totals": {"$ref": "#/$defs/limits"},
+    "ignore": {"$ref": "#/$defs/patterns"}
+  },
+  "$defs": {
+    "patterns": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {"type": "string", "minLength": 1, "maxLength": 512,
+                "description": "Case-sensitive fnmatch path pattern. Absolute, parent traversal and backslash patterns are refused by the CLI."}
+    },
+    "limit": {"type": "number", "minimum": 0, "maximum": 1000000000000000},
+    "limits": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "max_files": {"$ref": "#/$defs/limit"},
+        "max_bytes": {"$ref": "#/$defs/limit"},
+        "max_triangles": {"$ref": "#/$defs/limit"},
+        "max_materials": {"$ref": "#/$defs/limit"},
+        "max_texture_mip_bytes": {"$ref": "#/$defs/limit"}
+      }
+    }
+  }
+}

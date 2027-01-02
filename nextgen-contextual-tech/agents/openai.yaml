@@ -1,0 +1,6 @@
+interface:
+  display_name: "NextGen Contextual Tech"
+  short_description: "Choose and validate technology for each project"
+  default_prompt: "Use $nextgen-contextual-tech to audit this project's constraints and implement the most relevant verified improvements."
+policy:
+  allow_implicit_invocation: true

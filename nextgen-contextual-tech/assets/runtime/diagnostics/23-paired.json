@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "kind": "paired",
+  "parameters": {
+    "before": [
+      {
+        "version": 1,
+        "capture_id": "b1",
+        "source": "synthetic example",
+        "revision": "base",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 1,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          },
+          {
+            "frame_ms": 20
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "b2",
+        "source": "synthetic example",
+        "revision": "base",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 2,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          },
+          {
+            "frame_ms": 30
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "b3",
+        "source": "synthetic example",
+        "revision": "base",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 3,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 40
+          },
+          {
+            "frame_ms": 40
+          },
+          {
+            "frame_ms": 40
+          },
+          {
+            "frame_ms": 40
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "version": 1,
+        "capture_id": "a3",
+        "source": "synthetic example",
+        "revision": "candidate",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 3,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 35
+          },
+          {
+            "frame_ms": 35
+          },
+          {
+            "frame_ms": 35
+          },
+          {
+            "frame_ms": 35
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "a1",
+        "source": "synthetic example",
+        "revision": "candidate",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 1,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 18
+          },
+          {
+            "frame_ms": 18
+          },
+          {
+            "frame_ms": 18
+          },
+          {
+            "frame_ms": 18
+          }
+        ]
+      },
+      {
+        "version": 1,
+        "capture_id": "a2",
+        "source": "synthetic example",
+        "revision": "candidate",
+        "origin": "synthetic",
+        "config": {
+          "scene": "synthetic-arena",
+          "hardware": "fixture",
+          "resolution": [
+            1280,
+            720
+          ],
+          "settings": {
+            "quality": "fixture"
+          },
+          "build_mode": "test",
+          "camera_path": "fixture-route",
+          "seed": 2,
+          "clock": "synthetic-fixture",
+          "measurement_scope": "frame interval"
+        },
+        "warmup_frames": 0,
+        "invalidated_intervals": 0,
+        "frames": [
+          {
+            "frame_ms": 26
+          },
+          {
+            "frame_ms": 26
+          },
+          {
+            "frame_ms": 26
+          },
+          {
+            "frame_ms": 26
+          }
+        ]
+      }
+    ],
+    "pairs": [
+      {
+        "pair_id": "seed-1",
+        "before_capture_id": "b1",
+        "after_capture_id": "a1"
+      },
+      {
+        "pair_id": "seed-2",
+        "before_capture_id": "b2",
+        "after_capture_id": "a2"
+      },
+      {
+        "pair_id": "seed-3",
+        "before_capture_id": "b3",
+        "after_capture_id": "a3"
+      }
+    ],
+    "metric": "frame_ms.p95",
+    "min_pairs": 3
+  }
+}

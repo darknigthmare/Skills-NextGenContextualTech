@@ -1,4 +1,24 @@
 # Deployment and updates
+
+## Revision-locked sessions and cache maintenance (rc.2)
+
+The central repository's `bridge/resolve.py` now supports an explicit task lock:
+
+```bash
+python -I -B bridge/resolve.py --session TASK_DIRECTORY/nextgen-session.json
+python -I -B bridge/resolve.py --offline --session TASK_DIRECTORY/nextgen-session.json
+python -I -B bridge/resolve.py --inspect --protect-session TASK_DIRECTORY/nextgen-session.json
+python -I -B bridge/resolve.py --prune --protect-session TASK_DIRECTORY/nextgen-session.json
+```
+
+The lock stores the exact repository revision and file inventory. Reusing it keeps one snapshot across task steps. An explicit mismatched pin or rollback cannot silently change the session. A missing pinned cache cannot fall back to another revision. An existing older consumer helper remains usable; it will not acquire the new flags until explicitly updated. Central skill updates and consumer helper updates are distinct operations.
+
+Cache operations use a cooperating-process lock, bounded metadata and atomic history publication. The default fails immediately on contention; `--lock-wait` allows at most 10 seconds. An old lock is never deleted automatically: inspect whether its process still runs before manual removal. This is not a defense against a malicious concurrent local user.
+
+Pruning is a preview until `--apply` is passed. It keeps current and previous snapshots, all explicitly supplied session lockfiles, damaged snapshots and unindexed directories. Pass **every session to preserve** with repeated `--protect-session`. Old unmanaged session files are not searched across your machine. Snapshots containing sidecar files are never purged. Only verified indexed snapshots can be removed, with rollback if history publication fails. Do not edit the private cache while maintenance runs.
+
+The bridge installer stages both client payloads and rolls back its own new entries if either write fails. Existing/customized skills are preserved. If another process edits a newly created entry mid-install, that edit is kept and a recovery error identifies it. Do not run competing installers or editors against the same target.
+
 Install the complete skill from a reviewed commit into each agent's supported project directory. Verify current client documentation. Inventory existing installations and local modifications first. Never overwrite customized skills silently. For updates compare old upstream, installed copy and new upstream; preserve local changes or report conflicts. Use a separate branch and PR for each authorized consumer repository, run its tests, record source commit and installed version. Do not copy private project code into this public repository. Verify discovery with activation-tests.md. Roll back by reverting the installation commit.
 
 

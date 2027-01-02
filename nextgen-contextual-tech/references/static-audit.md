@@ -1,5 +1,5 @@
 # Static audit and contextual report
-Use the lexical scanner as an investigation accelerator, not a feature detector. It searches 205 canonical registry identifiers through curated generic symbol/API/name patterns plus six legacy categories. Patterns are not version-specific support checks; a match in a declaration, comment, test, disabled flag or configuration is not runtime activation. Conversely a custom implementation may not use any of these names. Inspect real code paths and runtime before assigning stronger statuses.
+Use the lexical scanner as an investigation accelerator, not a feature detector. It searches 208 canonical registry identifiers through curated generic symbol/API/name patterns plus six legacy categories. Patterns are not version-specific support checks; a match in a declaration, comment, test, disabled flag or configuration is not runtime activation. Conversely a custom implementation may not use any of these names. Inspect real code paths and runtime before assigning stronger statuses.
 
 Run the scanner or combined report from the reviewed skill directory:
 ```bash

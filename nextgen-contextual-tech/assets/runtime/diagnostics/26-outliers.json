@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "kind": "outliers",
+  "parameters": {
+    "samples_ms": [
+      16,
+      16,
+      16,
+      17,
+      16,
+      16,
+      16,
+      120
+    ],
+    "iqr_multiplier": 1.5
+  }
+}

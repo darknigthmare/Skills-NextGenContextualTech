@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "stutters",
+  "parameters": {
+    "samples_ms": [
+      16,
+      17,
+      50,
+      16,
+      16,
+      30
+    ],
+    "budget_ms": 16.666666666666668
+  }
+}

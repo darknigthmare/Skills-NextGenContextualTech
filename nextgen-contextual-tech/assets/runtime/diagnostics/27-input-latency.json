@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "input_latency",
+  "parameters": {
+    "clock": {
+      "kind": "monotonic",
+      "id": "synthetic-fixture",
+      "unit": "ms"
+    },
+    "inputs": [
+      {
+        "event_id": "a",
+        "clock_id": "synthetic-fixture",
+        "at_ms": 0
+      },
+      {
+        "event_id": "b",
+        "clock_id": "synthetic-fixture",
+        "at_ms": 3
+      }
+    ],
+    "presentations": [
+      {
+        "event_id": "a",
+        "clock_id": "synthetic-fixture",
+        "at_ms": 15
+      },
+      {
+        "event_id": "b",
+        "clock_id": "synthetic-fixture",
+        "at_ms": 20
+      }
+    ],
+    "input_source": "synthetic input fixture",
+    "presentation_source": "synthetic presentation fixture",
+    "min_events": 2
+  }
+}

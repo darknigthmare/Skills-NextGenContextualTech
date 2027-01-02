@@ -225,6 +225,9 @@ EXTENDED_ALIASES = {
     "service-worker-cache": "CacheStorage skipWaiting",
     "long-task-observation": "PerformanceLongTaskTiming longtask",
     "thermal-headroom-scaling": "GetThermalHeadroom AThermal_getThermalHeadroom",
+    "fixed-timestep": "FixedUpdate fixedDeltaTime _physics_process fixedStep timeAccumulator",
+    "prerendered-effect-sprites": "glowSprite prerenderedGlow bakeGlow prerenderEffect",
+    "unified-pointer-input": "pointerdown pointermove pointercancel setPointerCapture onpointerdown",
 }
 for _key, _names in EXTENDED_ALIASES.items():
     _forms = [_key, _key.replace("-", "_"), _key.replace("-", ""), *_names.split()]

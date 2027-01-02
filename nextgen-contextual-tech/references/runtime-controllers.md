@@ -93,6 +93,8 @@ For capability semantics see [processor count](https://developer.mozilla.org/en-
 
 ## Acceptance
 
+For versioned `AdaptiveQuality.snapshot()` / `AdaptiveQuality.restore()` and read-only `ZoneSimulation.diagnostics()` step-budget forecasts, see [runtime diagnostics and resumable controllers](runtime-diagnostics.md). That reference also defines retained stutter/outlier analysis, repeated/paired runs, temporal warmup, memory trends, input presentation latency and network probe diagnostics.
+
 Run from the repository root with Node 22 or compatible ES module support.
 
 ```bash
