@@ -82,3 +82,13 @@ test("restoring sample counter at safe integer limit cannot overflow on sample",
   assert.deepEqual(q.snapshot(),before);
 });
 
+
+test("assumed axis survives restore and older snapshots without it stay readable",()=>{
+  const controls=[{key:"scale",levels:[0.5,1],affects:["gpu"]}];
+  const saved=new AdaptiveQuality({targetMs:16,controls,assumeAxis:"gpu"}).snapshot();
+  assert.equal(AdaptiveQuality.restore(saved).snapshot().policy.assumeAxis,"gpu");
+  delete saved.policy.assumeAxis;
+  assert.equal(AdaptiveQuality.restore(saved).snapshot().policy.assumeAxis,null);
+  saved.policy.assumeAxis="memory";
+  assert.throws(()=>AdaptiveQuality.restore(saved));
+});

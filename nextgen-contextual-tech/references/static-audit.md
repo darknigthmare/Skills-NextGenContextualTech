@@ -10,6 +10,12 @@ python scripts/scan_projects.py PROJECT_A PROJECT_B
 ```
 Pass only authorized local project roots. On each scan, the default search cap is 20,000 eligible files, 20,000 visited directories, 1 MB per file and 128 MiB total source bytes. CLI flags can lower or raise file and total-byte caps for a deliberate scope. The audit never executes project code or contacts the network; use stable local read-only snapshots and do not assume safety against concurrent filesystem mutations. It excludes common generated directories, hidden directories, lockfiles, skill directories and symlink/special files. Binary, oversized and unreadable eligible files are counted. The manifest detector additionally reads up to 1 MB plus a size-check byte of root package.json.
 
+## Frame cost hotspots
+`python -B scripts/hotspots.py PROJECT` inspects JavaScript, TypeScript, C# and GDScript for eight patterns, from the usual largest cost to the smallest: one object per draw in a large loop, shadow-casting lights in a loop when the renderer enables shadows, real-time lights in a loop, a geometry or material per object, uncapped pixel ratio, scene lookups per frame, allocations per frame and motion without elapsed time. Each entry gives evidence, the likely cost, a first fix and the check that confirms it. `report.py` prints the same list before technology recommendations.
+
+Every entry is a `static_lead`. The scan reads text, ignores comments and strings, and cannot see dynamic calls, engine scenes or shader code. Confirm in a profiler. `incomplete: true` means that files were skipped.
+
+## Coverage and statuses
 Interpret coverage and statuses:
 - static_lead: one or more lexical matches in the scanned scope. Evidence gives relative file/line, at most 30 per rule; match_lines counts all matching lines, not unique features. evidence_truncated signals omitted hits.
 - not_detected: no match for that rule within the selected readable scope; not evidence that the feature is missing.

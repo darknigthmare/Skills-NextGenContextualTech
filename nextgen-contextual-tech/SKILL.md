@@ -22,6 +22,8 @@ Read only the first row that matches, whatever superlatives the request uses: a 
 | Choosing or sequencing technologies | [genres](references/genres.md), [dependencies](references/dependencies.md) | `report PROJECT --brief --limit 20` |
 | Several projects, reuse, installation, skill upkeep | the matching row of the resource table | as listed there |
 
+If the project does not start, or its first frame is blank or unreadable, fix that before any optimization. Then run `python -B scripts/hotspots.py PROJECT`: it lists common frame costs by file and line, in the order to inspect them. A lead is not a measurement, and an empty list does not mean the project is fast.
+
 `report` means `python -B scripts/nextgen.py report`; the bench runs with `node` and Playwright.
 
 ## Climb the decision ladder
@@ -56,6 +58,7 @@ Stop when budgets pass on the targets you can test and no rung has a proven prob
 - Coordinate with relevant installed skills such as Fidelity Followers, LevelDesignMaster or Sprite Forge. `scripts/coordinate_skills.py` only proposes a dependency-aware review plan; it neither installs nor invokes them.
 - For real-world mapping, inspect the project's declared shared geographic infrastructure. When authorized and relevant, `darknigthmare/earth-centralisations` is one candidate. Keep project art and gameplay separate from shared coordinates and tile systems.
 - Prefer explicit capability evidence over engine-name inference. Unknown, unsupported, blocked and not applicable are different outcomes. A denied prerequisite cannot become available because its dependent technology ranks highly.
+- Without the target device or a real GPU, report the work removed (draw calls, lights, allocations) and write "frame rate not measured on target". Never use fog or a new camera angle to hide a reduction.
 - Do not shrink maps, delete objectives, reduce required populations or omit content to satisfy performance thresholds. No invented measurements or placeholder successes.
 
 ## Load references only as needed

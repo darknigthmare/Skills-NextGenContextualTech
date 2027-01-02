@@ -97,6 +97,10 @@ python nextgen-contextual-tech/scripts/recommend.py --profile open-world --profi
 ```
 This reports the profile shortlist (including internal prerequisites) and propagates blocked requirements through the dependency graph. Use `--capability NAME` only with evidence for that capability; a profile does not imply hardware support. An explicit `--domain` narrows the returned rows. Review use cases, acceptance tests and alternatives, and verify documentation for the exact engine version. The registry is an investigation seed, not a closed list.
 
+### Frame cost hotspots
+
+`python -B nextgen-contextual-tech/scripts/hotspots.py PROJECT` lists likely per-frame costs by file and line, with a first fix and a check. These are static leads to confirm in a profiler.
+
 ### Combined static audit
 
 The scanner searches 214 lexical signal categories (208 canonical technologies and six legacy categories), reports file/line evidence, and explicitly reports incomplete scan scope. The combined report keeps static leads separate from capability checks:

@@ -107,3 +107,15 @@ test("reject invalid samples, controls, bounds and preferences",()=>{
     assert.throws(()=>setup(opts));
   assert.throws(()=>q.setPreferences({mode:"auto",ceilings:{}}));
 });
+test("host may assume an axis when the platform exposes no timer",()=>{
+  const q=setup({assumeAxis:"gpu"});
+  const r=sample(q,{frame_ms:25},8);
+  assert.deepEqual([r.action,r.reason,r.assumed,r.key],["lower","gpu",true,"reflectionSamples"]);
+  // A capped frame gives no evidence of headroom. A much faster frame does.
+  assert.equal(sample(q,{frame_ms:16.67},40).action,"hold");
+  assert.equal(sample(q,{frame_ms:8},12).action,"raise");
+  // A real timer always wins over the assumption.
+  assert.equal(sample(q,cpu,8).key,"decorativePoseRate");
+  assert.equal(sample(setup({assumeAxis:"gpu"}),{frame_ms:25,cpu_ms:5},8).reason,"unattributed");
+  assert.throws(()=>setup({assumeAxis:"memory"}));
+});

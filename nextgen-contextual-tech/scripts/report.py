@@ -8,6 +8,7 @@ import audit_technologies
 from audit_technologies import audit
 from detect_project import detect
 from context_routes import infer, is_2d_only, routes
+from hotspots import find
 from recommend import recommend, execution_plan
 from project_config import load_config, resolve_context
 from validate_registry import validate
@@ -88,11 +89,14 @@ def report(root, *, profiles=None, domains=None, capabilities=None, blocked=None
         row["audit_status"] = finding["status"] if finding else "unknown"
         row["static_match_lines"] = finding["match_lines"] if finding else 0
         row["exclusion_origin"] = decisions["exclusion_origins"].get(row["technology"])
+    costs = find(root, max_files=min(5000, max_files))
     scope = {"root": str(root.resolve()), "project_id": config.get("project_id", str(root.resolve())),
              "scanner_sha256": hashlib.sha256(Path(audit_technologies.__file__).read_bytes()).hexdigest(),
              "max_files": max_files, "max_total_bytes": max_total_bytes,
              "interpretation": "Selected root and its descendants. Configuration is root-local; run discovered projects individually for separate decisions."}
     return {"schema_version": 1, "project": str(root), "project_detection": detection,
+            "hotspots": costs["hotspots"],
+            "hotspot_scan": {k: costs[k] for k in ("scanned_files", "incomplete")},
             "candidates": candidates, "recommendations": recommendations,
             "routing": routes(root, context, profiles), "inference": context,
             "context": {**decisions, "excluded_3d": excluded_3d}, "configuration": config_metadata, "audit_scope": scope,
@@ -130,14 +134,14 @@ def brief(result, limit=10, focus=None):
         source=lookup[row["technology"]]
         selected.append({**row,"source":source["source"],"evidence":source["evidence"][:3]})
     found=[r for r in result["routing"] if r["status"]!="not_found"]
-    return {k:result[k] for k in ("schema_version", "project_detection","configuration","audit_scope","inference","coverage","runtime_verified", "exclusions")} | {
+    return {k:result[k] for k in ("schema_version", "project_detection","hotspots","hotspot_scan","configuration","audit_scope","inference","coverage","runtime_verified", "exclusions")} | {
         "context":{**result["context"],"excluded_3d":len(result["context"]["excluded_3d"])},
         "routing":found,"missing_collaborators":[r["role"] for r in result["routing"] if r["status"]=="not_found"],
         "focus":focus,"recommendations":selected,"more_for_review":len(queue)-len(selected),
         "blocked":[r["technology"] for r in rows if r["status"]=="blocked"],
         "declared_available":[r["technology"] for r in rows if r["declared_available"]],
         "execution_order": [step["technology"] for step in result["execution_plan"]["steps"] if step["technology"] in {row["technology"] for row in selected}],
-        "interpretation":"Review the selection and evidence before acting. Focus and priority estimates are supplied by the caller. The complete report preserves prerequisites outside the compact queue. Static leads never establish measured gains."}
+        "interpretation":"Inspect and measure hotspots before considering recommendations. Review the selection and evidence before acting. Focus and priority estimates are supplied by the caller. The complete report preserves prerequisites outside the compact queue. Static leads never establish measured gains."}
 
 
 if __name__ == "__main__":
